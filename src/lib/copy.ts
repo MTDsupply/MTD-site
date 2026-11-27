@@ -13,5 +13,5 @@ export const taglines: Record<string, string> = {
   "MTD-CUP-12H": "the standard latte and drip size.",
   "MTD-CUP-16H": "the large, with room for milk.",
   "MTD-LID-HOT": "fits all three cups.",
-  "MTD-STRAW-BAMBOO": "a bamboo straw. Not a cup, not paper, no lining.",
+  "MTD-STRAW-BAMBOO": "bamboo drinking straws, sold in packs to anyone who wants them.",
 };

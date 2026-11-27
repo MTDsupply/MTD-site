@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[categor
     title: hasCase(p) ? `${p.name}, certified home-compostable (${p.sku})` : `${p.name} (${p.sku})`,
     description: hasCase(p)
       ? `${p.name} in ${p.material}${p.specs.capacity ? `, ${p.specs.capacity}` : ""}. 100% certified home-compostable material, TÜV Austria. ${money(p.casePrice)} per case of ${count(p.caseCount)} (${unitMoney(p.unitPrice)} each).${volume} ${packLine} Ships to Canada and the US.`
-      : `${p.name}, ${p.material.toLowerCase()}. ${packLine} Ships to Canada and the US.`,
+      : `${p.name} are bamboo drinking straws sold in packs of ${packs.map((u) => count(u.count)).join(", ")}, from ${money(p.packPrice)}, shipped anywhere in Canada and the US.`,
     path: productPath(p),
     image: p.photo ?? null,
     imageAlt: p.name,
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[categor
 /** True of every product; the row under the description. */
 const CUP_FACTS = ["paper with a PHA lining", "100% certified home-compostable material", "certified by TÜV Austria"];
 const LID_FACTS = ["PHA, the same material as the lining", "100% certified home-compostable material", "certified by TÜV Austria"];
-const STRAW_FACTS = ["bamboo", "packs of 50, 100 and 200", "for anyone, not only cafés"];
+const STRAW_FACTS = ["bamboo", "packs of 50, 100 and 200", "anyone can order"];
 
 export default async function ProductPage({ params }: PageProps<"/products/[category]/[sku]">) {
   const { category, sku } = await params;
@@ -134,8 +134,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
           </p>
           <h1 className="t-section mt-3 text-ink">{name}.</h1>
           <p className="t-lead mt-4 max-w-[40ch] text-ink">
-            {tagline ? `${tagline.charAt(0).toUpperCase()}${tagline.slice(1)} ` : ""}
-            {product.material}, {hasCase(product) ? `${count(product.caseCount)} to a case.` : `in packs of ${unitsFor(product).map((u) => count(u.count)).join(", ")}.`}
+            {isStraw
+              ? `Bamboo drinking straws, sold in packs of ${unitsFor(product).map((u) => count(u.count)).join(", ")} to anyone who wants them.`
+              : `${tagline ? `${tagline.charAt(0).toUpperCase()}${tagline.slice(1)} ` : ""}${product.material}, ${count(product.caseCount)} to a case.`}
           </p>
           {cert ? (
             <div className="mt-3">

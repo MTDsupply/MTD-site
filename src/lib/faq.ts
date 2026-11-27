@@ -75,7 +75,7 @@ export function productFaq(p: Product, catalog: Catalog): [string, string][] {
     ? `${money(p.casePrice)} per case of ${count(p.caseCount)} (${unitMoney(p.unitPrice)} each)${
         p.bulkUnitPrice != null ? `, or ${unitMoney(p.bulkUnitPrice)} each on orders of ${count(BULK_MIN_UNITS)} cups or more (${count(bulkCasesFor(p))} cases)` : ""
       }. ${packLine}`
-    : `${packLine} There is no case size; a pack is the biggest unit.`;
+    : `${packLine} They come in packs only, so the pack of ${count(packs[packs.length - 1]?.count ?? 0)} is the biggest size.`;
   const out: [string, string][] = [];
   if (p.categorySlug === "cups") {
     out.push([
@@ -91,8 +91,8 @@ export function productFaq(p: Product, catalog: Catalog): [string, string][] {
   }
   out.push([`How much does the ${lc(p.name)} cost?`, price]);
   if (p.categorySlug === "straws") {
-    out.push([`Can the ${lc(p.name)} go in a home compost pile?`, `Yes. They are bamboo. Snap them up and bury them in the pile with food scraps.`]);
-    out.push([`What are the ${lc(p.name)} made of?`, `${p.material}. ${p.specs.length ? `Each one is ${p.specs.length} long. ` : ""}Not a cup, not paper, and there is no lining.`]);
+    out.push([`Can the ${lc(p.name)} go in a home compost pile?`, `Yes, they are bamboo, so you can snap them up and bury them in the pile with your food scraps.`]);
+    out.push([`What are the ${lc(p.name)} made of?`, `Bamboo${p.specs.length ? `, and each one is about ${p.specs.length} long` : ""}.`]);
     return out;
   }
   out.push([

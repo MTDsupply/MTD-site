@@ -299,7 +299,7 @@ export default async function HomePage() {
                 {/* Absolutely placed so the drawing can never set the tile's height (it set the whole grid row once). */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={c.lineDrawing} alt="" width={200} height={200} className="pointer-events-none absolute inset-x-[22%] top-[28%] h-[40%] w-[56%] object-contain opacity-30 grayscale" loading="lazy" />
-                <p className="absolute inset-x-4 bottom-4 text-[13px] leading-[1.4]">Same material. Not yet.</p>
+                <p className="absolute inset-x-4 bottom-4 text-[13px] leading-[1.4]">We&rsquo;re working on these and will add them here when they&rsquo;re ready.</p>
               </article>
             )),
           ]}
