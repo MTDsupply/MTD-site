@@ -129,8 +129,8 @@ export default async function HomePage() {
             <h2 id="asked-h" className="t-section max-w-[9ch]">
               We asked Victoria.
             </h2>
-            <p className="mt-6 max-w-[38ch] text-[18px] leading-[1.45]">Before we ordered a single case we stood on the Inner Harbour with a sign, a cooler of freezies and one question: would you pay 15&cent; more for your coffee if the cup composted at home and had no microplastics?</p>
-            <p className="mt-4 max-w-[38ch] text-[18px] leading-[1.45]">167 people answered. 98% said yes. Then asked for a freezie. So this is not us telling you what the city wants. This is the city telling you.</p>
+            <p className="mt-6 max-w-[38ch] text-[18px] leading-[1.45]">Would you pay 15&cent; more for your coffee if the cup composted at home and had no microplastics?</p>
+            <p className="mt-4 max-w-[38ch] text-[18px] leading-[1.45]">167 people answered. 98% said yes. So this is not us telling you what the city wants. This is the city telling you.</p>
             <ul className="mt-6 grid max-w-[38ch] grid-cols-3 gap-4 border-t border-line pt-4" aria-label="What 167 people said">
               {SURVEY.map(([n, label]) => (
                 <li key={label}>
