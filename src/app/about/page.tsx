@@ -48,41 +48,35 @@ export default function AboutPage() {
           <p className="mt-4">A cup you use for twenty minutes should be gone a few months later, not sitting around for two hundred years. Everything we sell is made from material certified to break down in a home compost pile, which is the only kind of composting most people actually have. Made to disappear. That is the whole promise, and the certifications page is the whole claim.</p>
         </Reveal>
 
-        {/* Victoria first, with the lookout beside it */}
-        <Reveal as="section" className="grid gap-8 md:grid-cols-[minmax(0,62ch)_1fr] md:items-start md:gap-16">
-          <div>
-            <h2 className="t-page">Victoria first.</h2>
-            <ol className="mt-5 space-y-4">
-              {site.locations.map((l, i) => (
-                <li key={l.city} className="flex gap-4">
-                  <span className="t-label shrink-0 pt-1 tnum">0{i + 1}</span>
-                  <div>
-                    <p className="font-bold">
-                      {l.city}
-                      {l.status === "live" ? "" : `, ${l.when}`}
-                    </p>
-                    <p className="mt-1 text-[15px] leading-[1.5] text-stone">{l.status === "live" ? "Now. Café by café, starting downtown." : "After Victoria works."}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-5">{LINES.mission}</p>
-            {street.length === 2 ? (
-              <div className="mt-10">
-                <div className="grid grid-cols-2 gap-4">
-                  {street.map((p) => (
-                    <PostImage key={p.id} post={p} sizes="(min-width: 768px) 30vw, 50vw" />
-                  ))}
+        {/* Victoria first, with the lookout photo wide beneath it */}
+        <Reveal as="section" className="max-w-[62ch]">
+          <h2 className="t-page">Victoria first.</h2>
+          <ol className="mt-5 space-y-4">
+            {site.locations.map((l, i) => (
+              <li key={l.city} className="flex gap-4">
+                <span className="t-label shrink-0 pt-1 tnum">0{i + 1}</span>
+                <div>
+                  <p className="font-bold">
+                    {l.city}
+                    {l.status === "live" ? "" : `, ${l.when}`}
+                  </p>
+                  <p className="mt-1 text-[15px] leading-[1.5] text-stone">{l.status === "live" ? "Now. Café by café, starting downtown." : "After Victoria works."}</p>
                 </div>
-                <p className="mt-4">We stood outside the Legislature with a cooler of freezies and asked people about their cups.</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-5">{LINES.mission}</p>
+          {street.length === 2 ? (
+            <div className="mt-10">
+              <div className="grid grid-cols-2 gap-4">
+                {street.map((p) => (
+                  <PostImage key={p.id} post={p} sizes="(min-width: 768px) 30vw, 50vw" />
+                ))}
               </div>
-            ) : null}
-          </div>
-          {lookout ? (
-            <div className="md:pt-2">
-              <PostImage post={lookout} sizes="(min-width: 1120px) 380px, (min-width: 768px) 36vw, 100vw" className="mx-auto max-w-[380px] md:ml-auto md:mr-0" />
+              <p className="mt-4">We stood outside the Legislature with a cooler of freezies and asked people about their cups.</p>
             </div>
           ) : null}
+          {lookout ? <PostImage post={lookout} sizes="(min-width: 768px) 62ch, 100vw" className="mt-10 w-full" /> : null}
         </Reveal>
 
         <section className="poster max-w-[62ch] p-5 text-[15px]">

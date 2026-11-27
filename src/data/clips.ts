@@ -24,7 +24,7 @@ export const INTERVIEWS: Clip[] = [
 ];
 
 /** Sulli, to camera, on the word "compostable" (captions burnt in). */
-export const LIED_TO: Clip = { id: "lied-to", title: "Listen up, coffee", line: "Sulli on what “compostable” on a cup actually means. Captions on.", mp4: "/media/interviews/lied-to.mp4", poster: "/media/interviews/lied-to.jpg", seconds: 49 };
+export const LIED_TO: Clip = { id: "lied-to", title: "Listen up, coffee", line: "Sulli on what “compostable” on a cup actually means. Captions on.", mp4: "/media/interviews/lied-to.mp4", poster: "/media/interviews/lied-to.jpg", seconds: 47 };
 
 /** Jack, with pliers and a lighter, setting the lining from a paper cup on fire. */
 export const LINING: Clip = { id: "lining", title: "Jack", line: "Pulls the lining out of a paper cup and lights it.", mp4: "/media/interviews/lining.mp4", poster: "/media/interviews/lining.jpg", seconds: 26 };
