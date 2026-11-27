@@ -5,14 +5,14 @@ import { PageHeader } from "@/components/PageHeader";
 
 export const metadata = pageMeta({
   title: "Contact",
-  description: `Questions about compostable cups, case pricing or an order: email ${site.email} or use the form. Monday to Friday, 8 am to 8 pm Pacific. We reply within one business day.`,
+  description: `For questions about compostable cups, case pricing or an order, email ${site.email} or use the form, Monday to Friday from 8 am to 8 pm Pacific, and we reply within one business day.`,
   path: "/contact",
 });
 
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 pb-8">
-      <PageHeader eyebrow="Get in touch" title="contact." description="Email, or use the form. We reply within one business day." image="/atmosphere/peaks-alt.jpg" imageAlt="Morning light on a mountain range" objectPosition="center 35%" />
+      <PageHeader eyebrow="Get in touch" title="contact." description="Email us or use the form, and we reply within one business day." image="/atmosphere/peaks-alt.jpg" imageAlt="Morning light on a mountain range" objectPosition="center 35%" />
       <div className="mt-8 grid gap-8 md:grid-cols-[1fr_320px]">
         <ContactForm />
         <aside className="hairline self-start border-y border-line text-sm">

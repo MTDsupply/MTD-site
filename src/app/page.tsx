@@ -65,13 +65,12 @@ export default async function HomePage() {
   const captions: Record<string, React.ReactNode> = {
     "01": (
       <>
-        Victoria runs on takeaway coffee. <Claim verified={false}>Thousands of cups a day,</Claim> and almost none of them go where the label says.
+        Victoria runs on takeaway coffee<Claim verified={false}>, thousands of cups a day,</Claim> and almost none of those cups go where the label says.
       </>
     ),
     "tastes-nice": (
       <>
-        Most takeaway cups say &ldquo;compostable.&rdquo; <Claim verified={false}>Most need an industrial facility that Victoria&rsquo;s curbside compost doesn&rsquo;t send them to.</Claim>
-        {SHOW_UNVERIFIED ? null : " Most need an industrial facility to break down."}
+        Most takeaway cups say compostable on the side, but most of them need an industrial facility to break down<Claim verified={false}>, and Victoria&rsquo;s curbside compost doesn&rsquo;t send them to one</Claim>.
       </>
     ),
     "then-what": <>Most paper cups are lined with a thin layer of plastic so they hold liquid. That plastic is why they can&rsquo;t go in the compost, so they end up in the garbage. Or on Fort Street.</>,
@@ -153,9 +152,9 @@ export default async function HomePage() {
               No cup left <span className="hl">behind.</span>
             </h2>
             <p className="mt-6 max-w-[42ch] text-[18px] leading-[1.45] md:text-[20px]">
-              PHA is made by microbes and eaten by microbes. In a home compost, our cup goes back to soil. <Claim verified={false}>Within a year, which is what the home-compost certification tests for.</Claim>
+              PHA is made by microbes and eaten by microbes, so in a home compost our cup goes back to soil<Claim verified={false}> within a year, which is what the home-compost certification tests for</Claim>.
             </p>
-            <p className="mt-5 max-w-[42ch] text-[14px] leading-[1.5] text-paper/85">Shown sped up. Breaks down in home compost conditions, so please don&rsquo;t litter.</p>
+            <p className="mt-5 max-w-[42ch] text-[14px] leading-[1.5] text-paper/85">This is sped up. The cup breaks down in home compost conditions, so please don&rsquo;t litter.</p>
             <p className="mt-7">
               <Link href="/why-pha" className="btn btn-outline">
                 Why PHA
@@ -201,7 +200,7 @@ export default async function HomePage() {
           <ol className="mt-6 max-w-[44ch] space-y-3 border-t border-line pt-5 text-[16px] leading-[1.45]">
             <li className="flex gap-4">
               <span className="t-label pt-1 tnum">01</span>
-              <span>Ask us for pricing. We quote by the case and we reply within a day.</span>
+              <span>Ask us for pricing and we will quote by the case and reply within a day.</span>
             </li>
             {SHOW_UNVERIFIED ? (
               <Claim verified={false} as="li" className="flex gap-4">
@@ -211,7 +210,7 @@ export default async function HomePage() {
             ) : null}
             <li className="flex gap-4">
               <span className="t-label pt-1 tnum">{SHOW_UNVERIFIED ? "03" : "02"}</span>
-              <span>We help you tell customers: a counter sign and a social post template come with your first case.</span>
+              <span>We help you tell your customers, with a counter sign and a social post template that come with your first case.</span>
             </li>
           </ol>
           <p className="mt-7">
@@ -373,8 +372,8 @@ export default async function HomePage() {
         </div>
         <div className="mt-12 grid gap-8 md:grid-cols-[1fr_2fr] md:items-center md:gap-14">
           <Reveal>
-            <h3 className="t-page">A couple more.</h3>
-            <p className="mt-4 max-w-[36ch] text-[17px] leading-[1.45]">These didn&rsquo;t fit anywhere else but we like them. Sound on.</p>
+            <h3 className="t-page">A couple more clips.</h3>
+            <p className="mt-4 max-w-[36ch] text-[17px] leading-[1.45]">These didn&rsquo;t fit anywhere else but we like them, so turn your sound on.</p>
           </Reveal>
           <div className="md:max-w-[560px]">
             <ClipRow items={OUTTAKES} cols={2} label="Outtakes" />

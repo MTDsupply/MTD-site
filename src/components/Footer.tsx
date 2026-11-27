@@ -92,7 +92,7 @@ export async function Footer() {
 
           <div>
             <p className="t-label">Get updates</p>
-            <p className="mt-2 max-w-[36ch] text-[15px]">One email when the first cups land in Victoria, and when something new is ready. Nothing else.</p>
+            <p className="mt-2 max-w-[36ch] text-[15px]">We send one email when the first cups land in Victoria and one when something new is ready, and nothing else.</p>
             <div className="mt-3 max-w-sm">
               <NotifyForm categorySlug="all" compact buttonLabel="Get updates" />
             </div>

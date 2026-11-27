@@ -136,7 +136,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
           <p className="t-lead mt-4 max-w-[40ch] text-ink">
             {isStraw
               ? `Bamboo drinking straws, sold in packs of ${unitsFor(product).map((u) => count(u.count)).join(", ")} to anyone who wants them.`
-              : `${tagline ? `${tagline.charAt(0).toUpperCase()}${tagline.slice(1)} ` : ""}${product.material}, ${count(product.caseCount)} to a case.`}
+              : `${tagline ? `${tagline.charAt(0).toUpperCase()}${tagline.slice(1)}, in ${product.material.toLowerCase()}` : product.material}, ${count(product.caseCount)} to a case.`}
           </p>
           {cert ? (
             <div className="mt-3">

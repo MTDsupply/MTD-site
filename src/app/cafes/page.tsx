@@ -18,7 +18,7 @@ import { v } from "@/lib/asset-version";
 
 export const metadata = pageMeta({
   title: "For cafés · your brand on the side, ours on the bottom",
-  description: `Switch your Victoria café to a hot cup that composts at home. Your logo stays on the cup, ours sits on the base. Case pricing, free sample packs, custom printing from ${count(PRINT_MIN_UNITS)} cups. Ask and we reply within a day.`,
+  description: `Switch your Victoria café to a hot cup that composts at home, with your logo on the side and ours on the base. We price by the case, send cafés a free sample pack, print custom runs from ${count(PRINT_MIN_UNITS)} cups, and reply to every ask within a day.`,
   path: "/cafes",
 });
 
@@ -35,9 +35,9 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
 
   const faq: [string, string][] = [
     ["Price?", `${cheapest != null ? `From ${unitMoney(cheapest)} a cup by the case of 1,000` : "By the case of 1,000"}${lid ? `, and ${unitMoney(lid.unitPrice)} a lid` : ""}.${volume ? ` Order ${count(BULK_MIN_UNITS)} cups at once and every case of cups drops a cent.` : ""} The table above has every number.`],
-    ["Minimum order?", "One case of 1,000. No contract, no commitment to the next one. If you want to run them on your machines first, ask for a sample pack and we send it free."],
-    ["Can I still put my logo on the cup?", `Yes, and please do. Your brand on the side, ours small on the base. Printed runs start at ${count(PRINT_MIN_UNITS)} cups and we send a proof before anything is made. Under that, the cups come plain white and you keep using your sleeves and stamps.`],
-    ["Lead time?", `${catalog.categories.find((c) => c.slug === "cups")?.restockWhen ? `We are taking orders now for ${catalog.categories.find((c) => c.slug === "cups")?.restockWhen} delivery.` : "Cases ship from stock."} We tell you the date before you pay.`],
+    ["Minimum order?", "One case of 1,000, with no contract and no commitment to the next one. If you want to run them on your machines first, ask for a sample pack and we send it free."],
+    ["Can I still put my logo on the cup?", `Yes, and please do. Your brand goes on the side and ours sits small on the base. Printed runs start at ${count(PRINT_MIN_UNITS)} cups and we send a proof before anything is made, and under that the cups come plain white and you keep using your sleeves and stamps.`],
+    ["Lead time?", `${catalog.categories.find((c) => c.slug === "cups")?.restockWhen ? `We are taking orders now for ${catalog.categories.find((c) => c.slug === "cups")?.restockWhen} delivery, and we tell you the date before you pay.` : "Cases ship from stock, and we tell you the date before you pay."}`],
     ["What do I tell customers?", "That the cup goes in their home compost, lid and all, and that it is made from material certified home-compostable by TÜV Austria. A counter sign and a social post template come with your first case, so you do not have to write it yourself."],
   ];
 
@@ -65,12 +65,12 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
           </div>
         </Reveal>
         <Reveal>
-          <h2 className="t-page max-w-[12ch]">We&rsquo;re the Gore-Tex. You&rsquo;re the brand.</h2>
-          <p className="mt-5 max-w-[44ch] text-[17px] leading-[1.5]">Nobody orders a coffee because of the cup company. They order it because of you. So the outside of the cup is yours: your logo, your colours, your sleeve, your stamp. The inside is ours, and that is the part that decides where the cup ends up.</p>
+          <h2 className="t-page max-w-[14ch]">We&rsquo;re the Gore-Tex and you&rsquo;re the brand.</h2>
+          <p className="mt-5 max-w-[44ch] text-[17px] leading-[1.5]">Nobody orders a coffee because of the cup company, they order it because of you, so the outside of the cup is yours, with your logo, your colours, your sleeve and your stamp. The inside is ours, and that is the part that decides where the cup ends up.</p>
           <ol className="mt-6 max-w-[44ch] space-y-3 border-t border-line pt-5 text-[16px] leading-[1.45]">
             <li className="flex gap-4">
               <span className="t-label pt-1 tnum">01</span>
-              <span>Ask us for pricing. We quote by the case and reply within a day.</span>
+              <span>Ask us for pricing and we will quote by the case and reply within a day.</span>
             </li>
             {SHOW_UNVERIFIED ? (
               <Claim verified={false} as="li" className="flex gap-4">
@@ -80,7 +80,7 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
             ) : null}
             <li className="flex gap-4">
               <span className="t-label pt-1 tnum">{SHOW_UNVERIFIED ? "03" : "02"}</span>
-              <span>We help you tell customers: a counter sign and a social post template.</span>
+              <span>We help you tell your customers, with a counter sign and a social post template.</span>
             </li>
           </ol>
         </Reveal>
@@ -92,8 +92,8 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
         </Reveal>
         <div className="mt-8 grid border-t-2 border-ink md:grid-cols-3">
           {[
-            ["Try them.", "Ask for a sample pack: each cup size and the lid, free for cafés. Run them on your machines for a week."],
-            ["Order a case.", "Cases of 1,000, by the case, no contract. Approved accounts get net-30 and reorder from their account page."],
+            ["Try them.", "Ask for a sample pack with each cup size and the lid, which is free for cafés, and run them on your machines for a week."],
+            ["Order a case.", "Cups come in cases of 1,000 with no contract, and approved accounts get net-30 terms and reorder from their account page."],
             ["Tell people.", "Put the counter sign up, post once, and let your customers take the cup home to the compost."],
           ].map(([h, t], i) => (
             <div key={h} className="border-b border-line py-6 md:border-b-0 md:border-r md:pr-6 md:last:border-r-0 md:[&:not(:first-child)]:pl-6">
@@ -125,7 +125,7 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
         <Reveal>
           <h2 className="t-section">What it costs.</h2>
           <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.5]">
-            By the case of 1,000.{volume ? ` Order ${count(BULK_MIN_UNITS)} cups at once and every case of cups drops a cent.` : ""} Prices in CAD before tax.
+            Prices are by the case of 1,000, in Canadian dollars before tax{volume ? `, and if you order ${count(BULK_MIN_UNITS)} cups at once every case of cups drops a cent` : ""}.
           </p>
         </Reveal>
         <div className="mt-8 overflow-x-auto">
@@ -184,7 +184,7 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
           <h2 className="t-section max-w-[12ch]">
             Switch your <span className="hl">café.</span>
           </h2>
-          <p className="mt-4 max-w-[48ch] text-[17px] leading-[1.5]">Tell us about the café and we reply within a day. No contract, no sales call, just a price and a date.</p>
+          <p className="mt-4 max-w-[48ch] text-[17px] leading-[1.5]">Tell us about the café and we reply within a day with a price and a date, with no contract and no sales call.</p>
         </Reveal>
         <div className="mt-6 grid gap-10 md:grid-cols-[1fr_300px] md:items-start md:gap-14">
           <div>

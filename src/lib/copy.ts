@@ -9,9 +9,9 @@ export const claims = {
 
 /** One line per SKU on what it is for; used on the home tiles and the catalogue cards. */
 export const taglines: Record<string, string> = {
-  "MTD-CUP-8H": "for cortados, flat whites and short americanos.",
-  "MTD-CUP-12H": "the standard latte and drip size.",
-  "MTD-CUP-16H": "the large, with room for milk.",
-  "MTD-LID-HOT": "fits all three cups.",
+  "MTD-CUP-8H": "made for cortados, flat whites and short americanos",
+  "MTD-CUP-12H": "the standard latte and drip size",
+  "MTD-CUP-16H": "the large, with room for milk",
+  "MTD-LID-HOT": "fits all three cups",
   "MTD-STRAW-BAMBOO": "bamboo drinking straws, sold in packs to anyone who wants them.",
 };

@@ -81,9 +81,9 @@ export async function submitCafeInquiry(_prev: CafeState, formData: FormData): P
   });
 
   const reply = {
-    bulk: "Got it. One of us will be in touch within a day with pricing and what switching looks like.",
-    sample: "Got it. We'll check the café details and get a sample pack on its way within a day.",
-    printing: "Got it. We'll reply within a day with what printing your logo on the cup involves.",
+    bulk: "Got it, one of us will be in touch within a day with pricing and what switching looks like.",
+    sample: "Got it, we'll check the café details and get a sample pack on its way within a day.",
+    printing: "Got it, we'll reply within a day with what printing your logo on the cup involves.",
   }[q.kind];
   return { ok: true, message: reply };
 }

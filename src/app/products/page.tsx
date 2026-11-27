@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/JsonLd";
 export const metadata = pageMeta({
   title: "Products · hot cups, lids and straws",
   description:
-    "Every hot cup and lid we make: 8, 12 and 16 oz PHA-lined paper cups and the one lid that fits all three, all 100% certified home-compostable material (TÜV Austria). Packs of 100 to 500 or cases of 1,000, CAD pricing shown.",
+    "Every hot cup and lid we make, the 8, 12 and 16 oz PHA-lined paper cups and the one lid that fits all three, all in 100% certified home-compostable material (TÜV Austria), sold in packs of 100 to 500 or cases of 1,000 with CAD pricing shown.",
   path: "/products",
 });
 
@@ -44,7 +44,7 @@ export default async function ProductsPage() {
           / products
         </nav>
         <h1 className="t-section mt-3 text-ink">products.</h1>
-        <p className="t-lead mt-3 max-w-[52ch] text-ink">The whole range, with where each one stands. Cups and lids by the case for cafés, straws for anyone. Nothing here can be bought before we can ship it.</p>
+        <p className="t-lead mt-3 max-w-[52ch] text-ink">The whole range and where each one stands, with cups and lids by the case for cafés and straws for anyone. Nothing here can be bought before we can ship it.</p>
       </div>
       <Suspense fallback={<p className="mt-8 text-sm text-stone">Loading catalogue…</p>}>
         <CatalogGrid

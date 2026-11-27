@@ -28,7 +28,7 @@ export function homeFaq(catalog: Catalog): [string, string][] {
   return [
     [
       "Are these cups compostable at home?",
-      `Yes. The cups and the lid are made from 100% certified home-compostable material, certified by ${site.certifier}. Home-compostable material breaks down in a home compost pile at ambient temperature, so the whole cup, lining included, goes in with the food scraps.`,
+      `Yes, the cups and the lid are made from 100% certified home-compostable material, certified by ${site.certifier}. Home-compostable material breaks down in a home compost pile at ambient temperature, so the whole cup, lining included, goes in with the food scraps.`,
     ],
     [
       "What is the cup lined with?",
@@ -44,14 +44,14 @@ export function homeFaq(catalog: Catalog): [string, string][] {
     ],
     [
       "Do you ship to the United States?",
-      `Yes. We ship from ${site.city}, ${site.province} to addresses in Canada and the United States by courier. Packs ship for ${money(SHIPPING.CA.pack)} in Canada (free over ${money(SHIPPING.CA.packFreeOver)}) and ${money(SHIPPING.US.pack)} to the US (free over ${money(SHIPPING.US.packFreeOver)}); cases ship for ${money(SHIPPING.CA.perCase)} each in Canada and ${money(SHIPPING.US.perCase)} each to the US. Shipping is shown in the cart before you pay.`,
+      `Yes, we ship from ${site.city}, ${site.province} to addresses in Canada and the United States by courier. Packs ship for ${money(SHIPPING.CA.pack)} in Canada (free over ${money(SHIPPING.CA.packFreeOver)}) and ${money(SHIPPING.US.pack)} to the US (free over ${money(SHIPPING.US.packFreeOver)}); cases ship for ${money(SHIPPING.CA.perCase)} each in Canada and ${money(SHIPPING.US.perCase)} each to the US. Shipping is shown in the cart before you pay.`,
     ],
     [
       "Is there a minimum order?",
-      `No. Anyone can buy a pack of ${count(cheapestPack?.packCount ?? 100)}; cafés usually buy by the case of ${count(cups[0]?.caseCount ?? 1000)}. Verified cafés can ask for a free sample pack first. Business accounts get net-30 on approval, and custom printing is offered on orders of ${count(PRINT_MIN_UNITS)} cups or more.`,
+      `No, anyone can buy a pack of ${count(cheapestPack?.packCount ?? 100)}; cafés usually buy by the case of ${count(cups[0]?.caseCount ?? 1000)}. Verified cafés can ask for a free sample pack first. Business accounts get net-30 on approval, and custom printing is offered on orders of ${count(PRINT_MIN_UNITS)} cups or more.`,
     ],
     ...(lid
-      ? ([["Does one lid fit every cup size?", `Yes. One PHA lid fits the ${list(cups.map((p) => p.size))} cups, so there is one lid SKU to stock.`]] as [string, string][])
+      ? ([["Does one lid fit every cup size?", `Yes, one PHA lid fits the ${list(cups.map((p) => p.size))} cups, so there is one lid SKU to stock.`]] as [string, string][])
       : []),
     ...(restock
       ? ([["Are the cups and lids in stock?", `${stockSentence(catalog.categories)} You can order now and the order is filled from that stock.`]] as [string, string][])
@@ -97,7 +97,7 @@ export function productFaq(p: Product, catalog: Catalog): [string, string][] {
   }
   out.push([
     `Can the ${lc(p.name)} go in a home compost pile?`,
-    `Yes. It is made from 100% certified home-compostable material, certified by ${site.certifier}. Tear it up, bury it in the pile with food scraps and turn the pile as usual.`,
+    `Yes, it is made from 100% certified home-compostable material, certified by ${site.certifier}. Tear it up, bury it in the pile with food scraps and turn the pile as usual.`,
   ]);
   if (cat) out.push([`What is the ${lc(p.name)} made of?`, `${p.material}.${p.specs.lining ? ` The lining is ${p.specs.lining}, made by fermentation, not a plastic film.` : ""} No microplastics.`]);
   return out;

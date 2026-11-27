@@ -15,7 +15,7 @@ import { LIED_TO, LINING } from "@/data/clips";
 
 export const metadata = pageMeta({
   title: "Why PHA · PLA vs PHA, explained simply",
-  description: `Every paper cup has a lining. Most are plastic or PLA, which needs an industrial facility. Ours is PHA: made by microbes, eaten by microbes, certified home-compostable by ${site.certifier}. The whole difference in plain words, with sources.`,
+  description: `Every paper cup has a lining, and most are plastic or PLA, which needs an industrial facility. Ours is PHA, made by microbes and eaten by microbes, and certified home-compostable by ${site.certifier}. Here is the whole difference in plain words, with sources.`,
   path: "/why-pha",
 });
 
@@ -26,10 +26,10 @@ export const metadata = pageMeta({
  */
 
 const FAQ: [string, string][] = [
-  ["Is PHA a plastic?", "It does the job of one in the cup: it holds hot coffee and seals the seam. But it is made by microbes, and microbes break it down. Under the European definition it counts as a plastic because it is made in a factory by fermentation. We would rather tell you that than dodge it."],
-  ["Will it hold up to hot coffee?", "Yes. These are hot cups, built for coffee and tea. They work like any other paper cup until you are done with them."],
+  ["Is PHA a plastic?", "It does the job of one in the cup, holding hot coffee and sealing the seam, but it is made by microbes and microbes break it down. Under the European definition it counts as a plastic because it is made in a factory by fermentation, and we would rather tell you that than dodge it."],
+  ["Will it hold up to hot coffee?", "Yes, these are hot cups built for coffee and tea, and they work like any other paper cup until you are done with them."],
   ["What is the difference between home and industrial compostable?", "Industrial compost runs hot, around 58 °C, in a managed facility. Home compost is a pile in a backyard at whatever temperature the weather gives it. A material certified home-compostable has been tested to break down in the second one. Most 'compostable' cups are only certified for the first."],
-  ["Do I need a special bin?", "No. A normal backyard compost works. Tear the cup up so there is more edge for the microbes to get at, and bury it with the food scraps."],
+  ["Do I need a special bin?", "No, a normal backyard compost works. Tear the cup up so there is more edge for the microbes to get at and bury it with the food scraps."],
   ["Can I see the certificate?", "Email us and we send it over. The certifications page lists what each certificate covers."],
 ];
 
@@ -44,8 +44,8 @@ export default function WhyPhaPage() {
         <div className="max-w-[62ch] space-y-12 text-[17px] leading-[1.6]">
           <Reveal as="section">
             <h2 className="t-page">Every cup has a lining.</h2>
-            <p className="mt-4">Paper on its own soaks up coffee. So every hot cup gets a thin coat on the inside. You cannot see it, but it is there, and it is the part that matters.</p>
-            <p className="mt-3">Most cups use ordinary plastic for that coat. That cup will never compost, anywhere. Some cups use PLA. Some use a water-based coating. Ours use PHA.</p>
+            <p className="mt-4">Paper on its own soaks up coffee, so every hot cup gets a thin coat on the inside. You cannot see it, but it is there and it is the part that matters.</p>
+            <p className="mt-3">Most cups use ordinary plastic for that coat, and that cup will never compost anywhere. Some cups use PLA, some use a water-based coating, and ours use PHA.</p>
             <div className="mt-6 grid grid-cols-2 gap-4 md:max-w-xl">
               {lining ? <PostImage post={lining} sizes="(min-width: 768px) 20vw, 50vw" /> : null}
               <ClipRow items={[LINING]} cols={1} label="The lining, pulled out and lit" />
@@ -54,15 +54,15 @@ export default function WhyPhaPage() {
 
           <Reveal as="section">
             <h2 className="t-page">What PLA is.</h2>
-            <p className="mt-4">PLA is made from plant sugar, usually corn or sugar cane. The sugar is fermented and then turned into a plastic. It is the lining in most cups that say &ldquo;compostable&rdquo; on the side.</p>
-            <p className="mt-3">PLA only breaks down when it is kept hot, around 58 °C, for weeks. That happens inside an industrial compost facility. It does not happen in a backyard pile, and it does not happen on the side of the road. <Claim verified={false}>Many facilities will not take cups at all, so a PLA cup usually goes to the dump.</Claim></p>
+            <p className="mt-4">PLA is made from plant sugar, usually corn or sugar cane, which is fermented and then turned into a plastic. It is the lining in most cups that say compostable on the side.</p>
+            <p className="mt-3">PLA only breaks down when it is kept at around 58 °C for weeks, which happens inside an industrial compost facility and not in a backyard pile or on the side of the road. <Claim verified={false}>Many facilities will not take cups at all, so a PLA cup usually goes to the dump.</Claim></p>
           </Reveal>
 
           <Reveal as="section">
             <h2 className="t-page">What PHA is.</h2>
-            <p className="mt-4">PHA is made by microbes. Feed them, and they store energy as PHA the way we store fat. That PHA is collected and used as the lining in our cups.</p>
-            <p className="mt-3">The same kinds of microbes that make it can eat it. So when the cup lands in a compost pile, the lining is food, not litter. That is the whole trick. It holds your coffee like plastic does, then it goes back to soil.</p>
-            <p className="mt-3">Our cups are made from material certified home-compostable by {site.certifier}. Home-compostable means tested in the conditions of a backyard pile, not a factory. <Claim verified={false}>The certification requires the material to break down within twelve months in those conditions.</Claim></p>
+            <p className="mt-4">PHA is made by microbes, which store energy as PHA the way we store fat, and that PHA is collected and used as the lining in our cups.</p>
+            <p className="mt-3">The same kinds of microbes that make it can eat it, so when the cup lands in a compost pile the lining is food rather than litter. It holds your coffee the way plastic does and then it goes back to soil.</p>
+            <p className="mt-3">Our cups are made from material certified home-compostable by {site.certifier}, which means it was tested in the conditions of a backyard pile rather than a factory. <Claim verified={false}>The certification requires the material to break down within twelve months in those conditions.</Claim></p>
           </Reveal>
 
           <Reveal as="section">
@@ -75,7 +75,7 @@ export default function WhyPhaPage() {
 
           <Reveal as="section">
             <h2 className="t-page">What happens in Victoria.</h2>
-            <p className="mt-4">Take a cup home and put it in the compost with the grounds. Tear it up first. Lid too, it is the same material. <Claim verified={false}>The curbside compost in the Capital Region does not accept most &ldquo;compostable&rdquo; cups, because they need the industrial heat.</Claim></p>
+            <p className="mt-4">Take the cup home, tear it up and put it in the compost with the grounds, and the lid can go in too because it is the same material. <Claim verified={false}>The curbside compost in the Capital Region does not accept most &ldquo;compostable&rdquo; cups, because they need the industrial heat.</Claim></p>
             <p className="mt-3">
               <Link href="/compost" className="font-bold underline underline-offset-4">
                 How to compost it, step by step →
@@ -88,7 +88,7 @@ export default function WhyPhaPage() {
             <ol className="mt-5 space-y-4">
               {[
                 ["What is the lining made of?", "If the answer is a brand name and not a material, ask again."],
-                ["What does the certificate cover?", "Home or industrial composting? The finished cup, or just the material?"],
+                ["What does the certificate cover?", "Ask whether it covers home or industrial composting, and whether it covers the finished cup or just the material."],
               ].map(([h, t], i) => (
                 <li key={h} className="flex gap-4">
                   <span className="t-label shrink-0 pt-1 tnum">0{i + 1}</span>
@@ -99,7 +99,7 @@ export default function WhyPhaPage() {
                 </li>
               ))}
             </ol>
-            <p className="mt-5">We answer both for you, every time. Ours is PHA, and the certificate covers the material for home composting.</p>
+            <p className="mt-5">We answer both for you every time: ours is PHA, and the certificate covers the material for home composting.</p>
           </Reveal>
 
           <Reveal as="section">
@@ -161,11 +161,11 @@ export default function WhyPhaPage() {
           </div>
           <div className="band-moss p-4">
             <DecomposeVideo mp4="/media/decompose.mp4" webm="/media/decompose.webm" poster="/media/decompose-poster.jpg" />
-            <p className="mt-3 text-[13px] text-paper/75">Shown sped up. Breaks down in home compost conditions, so please don&rsquo;t litter.</p>
+            <p className="mt-3 text-[13px] text-paper/75">This is sped up. The cup breaks down in home compost conditions, so please don&rsquo;t litter.</p>
           </div>
           <div className="poster mt-4 p-5">
             <p className="t-label">For cafés</p>
-            <p className="mt-2 text-[16px] leading-[1.5]">Your logo on the side, ours on the bottom. Ask for a sample pack and run them on your machines.</p>
+            <p className="mt-2 text-[16px] leading-[1.5]">Your logo goes on the side and ours on the bottom. Ask for a sample pack and run them on your machines.</p>
             <p className="mt-4">
               <Link href="/cafes#inquiry" className="btn btn-primary btn-sm">
                 Switch your café

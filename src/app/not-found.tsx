@@ -12,7 +12,7 @@ export default function NotFound() {
         <div>
           <p className="t-label">404</p>
           <h1 className="t-section mt-3 max-w-[12ch]">This page made itself disappear.</h1>
-          <p className="mt-5 max-w-[40ch] text-[17px] leading-[1.5]">In the compost, hopefully. Not on the lawn.</p>
+          <p className="mt-5 max-w-[40ch] text-[17px] leading-[1.5]">Hopefully into the compost and not onto the lawn.</p>
           <div className="mt-7">
             <Link href="/" className="btn btn-primary btn-lg">
               Back home

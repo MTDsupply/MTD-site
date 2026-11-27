@@ -10,7 +10,7 @@ import { post } from "@/data/posts";
 
 export const metadata = pageMeta({
   title: `About · two locals, one cup problem`,
-  description: `${site.name} is Sulli Bryan (18) and Jack Hill (22), two people from Victoria, BC who got tired of 'compostable' cups that never compost. PHA-lined cups, certified home-compostable by TÜV Austria. Victoria first, then the rest of Canada.`,
+  description: `${site.name} is Sulli Bryan (18) and Jack Hill (22), two people from Victoria, BC who got tired of cups that say compostable but are not. We make PHA-lined cups certified home-compostable by TÜV Austria, starting in Victoria and then the rest of Canada.`,
   path: "/about",
 });
 
@@ -56,10 +56,10 @@ export default function AboutPage() {
         <Reveal as="section" className="max-w-[62ch]">
           <h2 className="t-page">The mission.</h2>
           <p className="mt-4">{LINES.oneLiner}</p>
-          <p className="mt-3">We are not changing the world. We are fixing one city&rsquo;s cups, and we are starting with the one we grew up in. If a café in Victoria serves coffee in a takeaway cup, we want that cup to go home with the customer and into the compost. Lid and all.</p>
-          <p className="mt-3">We are not a brand on the side of the cup. Your café is. We are the part inside, the lining that decides where the cup ends up. We love your brand and we will never compete with it.</p>
+          <p className="mt-3">We are not changing the world, we are fixing one city&rsquo;s cups, and we are starting with the one we grew up in. If a café in Victoria serves coffee in a takeaway cup, we want that cup to go home with the customer and into the compost, lid and all.</p>
+          <p className="mt-3">We are not the brand on the side of the cup, your café is. We are the part inside, the lining that decides where the cup ends up, and we will never compete with your brand.</p>
           <h2 className="t-page mt-12">Why the name.</h2>
-          <p className="mt-4">A cup you use for twenty minutes should be gone a few months later, not sitting around for two hundred years. Everything we sell is made from material certified to break down in a home compost pile, which is the only kind of composting most people actually have. Made to disappear. That is the whole promise, and the certifications page is the whole claim.</p>
+          <p className="mt-4">A cup you use for twenty minutes should be gone a few months later, not sitting around for two hundred years. Everything we sell is made from material certified to break down in a home compost pile, which is the only kind of composting most people actually have. That is what made to disappear means, and the certifications page is the whole claim.</p>
         </Reveal>
 
         {/* Victoria first, with the lookout photo wide beneath it */}
@@ -74,7 +74,7 @@ export default function AboutPage() {
                     {l.city}
                     {l.status === "live" ? "" : `, ${l.when}`}
                   </p>
-                  <p className="mt-1 text-[15px] leading-[1.5] text-stone">{l.status === "live" ? "Now. Café by café, starting downtown." : "After Victoria works."}</p>
+                  <p className="mt-1 text-[15px] leading-[1.5] text-stone">{l.status === "live" ? "Now, café by café, starting downtown." : "Once Victoria works."}</p>
                 </div>
               </li>
             ))}

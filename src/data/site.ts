@@ -26,10 +26,10 @@ export const LINES = {
   thenWhat: "Then what?",
   whereThrow: "Where should I throw this?",
   weGotYou: "Don't worry, we got you.",
-  oneLiner: "The Garden City has a cup problem. We're two locals fixing it, starting with Victoria.",
+  oneLiner: "The Garden City has a cup problem, and we're two locals fixing it, starting with Victoria.",
   mission: "Every takeaway cup in Victoria, made to disappear. Then the rest of Canada.",
-  heroSub: "Most 'compostable' cups never compost. Ours disappear in your backyard bin. Two locals, fixing Victoria first.",
-  cafePromise: "We love your brand. We'll never compete with it. Your logo stays on the cup; ours sits quietly on the base so your customers know it's the real thing.",
+  heroSub: "Most cups that say compostable never actually compost. Ours break down in your backyard compost, and we're two locals from Victoria who are starting here.",
+  cafePromise: "We love your brand and we will never compete with it. Your logo stays on the side of the cup and ours sits on the base, so your customers know it's the real thing.",
   founders: "We're Sulli (18) and Jack (22). We grew up here. We got tired of cups that say 'compostable' but are not. So we fixed the cup.",
   madeIn: "Made in Victoria, BC. Made to Disappear Packaging Ltd.",
 };
