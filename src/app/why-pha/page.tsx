@@ -8,6 +8,8 @@ import { DecomposeVideo } from "@/components/DecomposeVideo";
 import { pageMeta, breadcrumbLd, faqLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { ARTICLES, SOURCES } from "@/lib/learn";
+import { PostImage } from "@/components/PostImage";
+import { post } from "@/data/posts";
 
 export const metadata = pageMeta({
   title: "Why PHA · PLA vs PHA, explained simply",
@@ -31,6 +33,9 @@ const FAQ: [string, string][] = [
 
 export default function WhyPhaPage() {
   const sources = ARTICLES.find((a) => a.slug === "pha-vs-pla")?.sources ?? [];
+  const lining = post("05");
+  const bottom = post("04");
+  const boiled = post("06");
   return (
     <div className="mx-auto max-w-7xl px-4 pb-8">
       <PageHeader eyebrow="Why PHA" title={<>Why most &ldquo;compostable&rdquo; cups aren&rsquo;t.</>} description="Every paper cup has a thin lining on the inside so it holds liquid. That lining decides what the cup really is, and where it ends up. Here is the whole thing in plain words." />
@@ -41,12 +46,14 @@ export default function WhyPhaPage() {
             <h2 className="t-page">Every cup has a lining.</h2>
             <p className="mt-4">Paper on its own soaks up coffee. So every hot cup gets a thin coat on the inside. You cannot see it, but it is there, and it is the part that matters.</p>
             <p className="mt-3">Most cups use ordinary plastic for that coat. That cup will never compost, anywhere. Some cups use PLA. Some use a water-based coating. Ours use PHA.</p>
+            {lining ? <PostImage post={lining} sizes="(min-width: 768px) 40vw, 100vw" className="mt-6 max-w-md" /> : null}
           </Reveal>
 
           <Reveal as="section">
             <h2 className="t-page">What PLA is.</h2>
             <p className="mt-4">PLA is made from plant sugar, usually corn or sugar cane. The sugar is fermented and then turned into a plastic. It is the lining in most cups that say &ldquo;compostable&rdquo; on the side.</p>
             <p className="mt-3">PLA only breaks down when it is kept hot, around 58 °C, for weeks. That happens inside an industrial compost facility. It does not happen in a backyard pile, and it does not happen on the side of the road. <Claim verified={false}>Many facilities will not take cups at all, so a PLA cup usually goes to the dump.</Claim></p>
+            {bottom ? <PostImage post={bottom} sizes="(min-width: 768px) 40vw, 100vw" className="mt-6 max-w-md" /> : null}
           </Reveal>
 
           <Reveal as="section">
@@ -54,6 +61,7 @@ export default function WhyPhaPage() {
             <p className="mt-4">PHA is made by microbes. Feed them, and they store energy as PHA the way we store fat. That PHA is collected and used as the lining in our cups.</p>
             <p className="mt-3">The same kinds of microbes that make it can eat it. So when the cup lands in a compost pile, the lining is food, not litter. That is the whole trick. It holds your coffee like plastic does, then it goes back to soil.</p>
             <p className="mt-3">Our cups are made from material certified home-compostable by {site.certifier}. Home-compostable means tested in the conditions of a backyard pile, not a factory. <Claim verified={false}>The certification requires the material to break down within twelve months in those conditions.</Claim></p>
+            {boiled ? <PostImage post={boiled} sizes="(min-width: 768px) 40vw, 100vw" className="mt-6 max-w-md" /> : null}
           </Reveal>
 
           <Reveal as="section">

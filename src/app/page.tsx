@@ -10,9 +10,11 @@ import { Reveal, RevealGroup } from "@/components/Reveal";
 import { Claim, SHOW_UNVERIFIED } from "@/components/Claim";
 import { DecomposeVideo } from "@/components/DecomposeVideo";
 import { NotifyForm } from "@/components/NotifyForm";
-import { Wordmark } from "@/components/Wordmark";
 import { PlaVsPha } from "@/components/PlaVsPha";
+import { PostImage } from "@/components/PostImage";
+import { PosterWall } from "@/components/PosterWall";
 import { CAFES, CAFES_MIN, CAFES_SWITCHED, FOUNDERS, FOUNDER_VIDEO, LINES } from "@/data/site";
+import { post, RENDERABLE } from "@/data/posts";
 import { v } from "@/lib/asset-version";
 
 export const metadata = pageMeta({
@@ -22,18 +24,12 @@ export const metadata = pageMeta({
 });
 
 /*
- * Home page in the order the brief sets (section 6): problem, mission, proof,
- * product, café pitch, founders, action. Poster headlines in the condensed
- * face, the highlighter under the hero and mission headlines only, one moss
- * band around the decomposition clip, everything else on paper.
+ * Home page in the brief's order (section 6), with the twelve campaign photos
+ * placed as the photos addendum says: the poster line and logo are in each
+ * image, so the images are shown whole and the headline lives in the alt text
+ * and a visually hidden heading. Poster type elsewhere, the highlighter under
+ * the mission and "From the street" lines, one moss band around the clip.
  */
-
-const PROBLEM = [
-  { src: "/media/then-what.jpg", alt: "A heap of used takeaway cups piled against a brick wall under the words Then what?" },
-  { src: "/media/where-throw.jpg", alt: "A phone on a café table with the message Where should I throw this?, next to a lidded cup" },
-  { src: "/media/tastes-nice.jpg", alt: "A man on a Victoria street carrying a tall stack of takeaway cups, with the words Tastes nice. But what next?" },
-];
-
 export default async function HomePage() {
   const catalog = await getCatalog();
   const { categories, products } = catalog;
@@ -46,65 +42,62 @@ export default async function HomePage() {
   const comingSoon = sorted.filter((c) => c.status !== "live");
   const showCounter = CAFES_SWITCHED >= CAFES_MIN;
 
+  const hero = post("01");
+  const problem = [post("05"), post("04"), post("02")].filter((p): p is NonNullable<typeof p> => !!p);
+  const captions: Record<string, React.ReactNode> = {
+    "05": <>Every paper cup has a thin lining so it holds liquid. In most cups it is plastic.</>,
+    "04": (
+      <>
+        Most say &ldquo;compostable.&rdquo; <Claim verified={false}>Most need an industrial facility that Victoria&rsquo;s curbside compost doesn&rsquo;t send them to.</Claim>
+        {SHOW_UNVERIFIED ? null : " Most need an industrial facility to break down."}
+      </>
+    ),
+    "02": <>So they end up in the dump. Or on Fort Street.</>,
+  };
+  const boiled = post("06");
+  const street = [post("08"), post("09")].filter((p): p is NonNullable<typeof p> => !!p);
+  const scrap = { big: post("07"), mid: post("10"), small: post("03") };
+  const closing = post("11");
+
   return (
     <div className="mx-auto max-w-7xl px-4">
-      {/* 6.1 hero: the headline fills the width, the highlighter under the last line, two buttons, the logo bottom-left. */}
-      <section className="hero-in relative flex min-h-[calc(100dvh-72px)] flex-col justify-center py-10 md:py-16">
-        <h1 className="t-hero max-w-[11ch]">
-          The Garden City has a cup <span className="hl">problem.</span>
-        </h1>
-        <p className="mt-10 max-w-[40ch] text-[18px] leading-[1.45] md:text-[21px]">{LINES.heroSub}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/cafes#inquiry" className="btn btn-primary btn-lg">
-            Switch your café
-          </Link>
-          <a href="#disappear" className="btn btn-outline btn-lg">
-            Watch it disappear
-          </a>
-        </div>
-        <div className="mt-auto pt-12">
-          <Wordmark className="h-5" />
+      {/* 6.1 hero: photo 01 carries the headline; the h1 is for readers and search. */}
+      <section className="hero-in grid gap-6 py-6 md:min-h-[calc(100dvh-72px)] md:grid-cols-[45fr_55fr] md:items-center md:gap-14 md:py-10">
+        <h1 className="sr-only">{LINES.cupProblem}</h1>
+        {hero ? <PostImage post={hero} sizes="(min-width: 768px) 45vw, 100vw" priority quality={65} /> : null}
+        <div>
+          <p className="max-w-[40ch] text-[18px] leading-[1.45] md:text-[22px]">{LINES.heroSub}</p>
+          <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
+            <Link href="/cafes#inquiry" className="btn btn-primary btn-lg">
+              Switch your café
+            </Link>
+            <a href="#disappear" className="btn btn-outline btn-lg">
+              Watch it disappear
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* 6.2 the problem: three photographs with a line under each. */}
-      <section className="mt-6 md:mt-10" aria-labelledby="problem">
+      {/* 6.2 the problem: three posters, a swipe row on phones, three columns from md. */}
+      <section className="mt-12 md:mt-20" aria-labelledby="problem">
         <Reveal>
           <h2 id="problem" className="t-section max-w-[12ch]">
             Then what?
           </h2>
         </Reveal>
-        <RevealGroup className="mt-8 grid gap-5 md:grid-cols-3" itemClassName="h-full" step={0.1}>
-          <figure>
-            <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
-              <Image src={v(PROBLEM[0].src)} alt={PROBLEM[0].alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-            </div>
-            <figcaption className="mt-3 text-[16px] leading-[1.45] text-ink">
-              Victoria gets through a lot of takeaway cups. <Claim verified={false}>Thousands a day.</Claim>
-              {SHOW_UNVERIFIED ? null : " We're counting."}
-            </figcaption>
-          </figure>
-          <figure>
-            <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
-              <Image src={v(PROBLEM[1].src)} alt={PROBLEM[1].alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-            </div>
-            <figcaption className="mt-3 text-[16px] leading-[1.45] text-ink">
-              Most say &ldquo;compostable.&rdquo; <Claim verified={false}>Most need an industrial facility that Victoria&rsquo;s curbside compost doesn&rsquo;t send them to.</Claim>
-              {SHOW_UNVERIFIED ? null : " Most need an industrial facility to break down."}
-            </figcaption>
-          </figure>
-          <figure>
-            <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
-              <Image src={v(PROBLEM[2].src)} alt={PROBLEM[2].alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-            </div>
-            <figcaption className="mt-3 text-[16px] leading-[1.45] text-ink">So they end up in the dump. Or on Fort Street.</figcaption>
-          </figure>
-        </RevealGroup>
+        <ul className="carousel mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto md:grid md:grid-cols-3 md:gap-5 md:overflow-visible" aria-label="The problem, in three pictures">
+          {problem.map((p) => (
+            <li key={p.id} className="w-[85%] shrink-0 snap-start md:w-auto">
+              <PostImage post={p} sizes="(min-width: 768px) 33vw, 85vw" />
+              <p className="mt-3 text-[16px] leading-[1.45]">{captions[p.id]}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* 6.3 watch it disappear: the one dark band, the clip at 4:5. */}
+      {/* 6.3 watch it disappear: the one dark band, the clip, and the boiling test beside it. */}
       <section id="disappear" className="bleed band-moss mt-16 scroll-mt-20 md:mt-24" aria-labelledby="disappear-h">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1fr_1fr] md:items-center md:gap-14 md:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.1fr_1fr_1fr] md:items-center md:gap-10 md:py-24">
           <Reveal>
             <h2 id="disappear-h" className="t-section max-w-[9ch]">
               No cup left <span className="hl">behind.</span>
@@ -122,6 +115,14 @@ export default async function HomePage() {
           <div className="mx-auto w-full max-w-[460px]">
             <DecomposeVideo mp4="/media/decompose.mp4" webm="/media/decompose.webm" poster="/media/decompose-poster.jpg" />
           </div>
+          {boiled ? (
+            <div className="mx-auto w-full max-w-[460px]">
+              <PostImage post={boiled} sizes="(min-width: 768px) 30vw, 100vw" className="!bg-moss" />
+              <Claim verified={false} as="p" className="mt-3 text-[15px] leading-[1.5] text-paper/85">
+                We test our own cups. Hot coffee, boiling water, the lot.
+              </Claim>
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -142,7 +143,7 @@ export default async function HomePage() {
         </p>
       </section>
 
-      {/* 6.5 for cafés: we're the Gore-Tex, you're the brand. */}
+      {/* 6.5 for cafés: calm, the cup-base image, no campaign photo. */}
       <section className="mt-16 grid gap-8 md:mt-24 md:grid-cols-2 md:items-center md:gap-14" aria-labelledby="cafes-h">
         <Reveal>
           <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
@@ -179,7 +180,7 @@ export default async function HomePage() {
         </Reveal>
       </section>
 
-      {/* 6.6 the Victoria counter: only once five cafés have switched; the mission line always. */}
+      {/* 6.6 the Victoria counter and mission; the Legislature photos only once consent is confirmed. */}
       <section className="poster mt-16 p-6 md:mt-24 md:p-12" aria-labelledby="mission">
         {showCounter ? (
           <Reveal>
@@ -203,6 +204,16 @@ export default async function HomePage() {
             </h2>
           </Reveal>
         )}
+        {street.length === 2 ? (
+          <div className="mt-10">
+            <div className="grid grid-cols-2 gap-4">
+              {street.map((p) => (
+                <PostImage key={p.id} post={p} sizes="(min-width: 768px) 40vw, 50vw" />
+              ))}
+            </div>
+            <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.45]">We stood outside the Legislature with a cooler of freezies and asked people about their cups.</p>
+          </div>
+        ) : null}
       </section>
 
       {/* 6.7 products: the whole range from day one, with its status. */}
@@ -219,72 +230,77 @@ export default async function HomePage() {
         </Reveal>
         <RevealGroup className="mt-8 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4" itemClassName="h-full" step={0.06}>
           {[
-          ...live.map((p) => (
-            <ProductCard key={p.sku} product={p} categoryName={catBySlug.get(p.categorySlug)?.name.toLowerCase()} />
-          )),
-          ...comingSoon.map((c) => (
-            <article key={c.slug} className="relative aspect-[2/3] overflow-hidden border border-line bg-paper-light p-4 text-ash" aria-label={`${c.name}, coming soon`}>
-              <p className="t-label !text-ash">{c.name}</p>
-              <span className="chip mt-2 inline-block border-ash text-ash">Coming soon</span>
-              {/* Absolutely placed so the drawing can never set the tile's height (it set the whole grid row once). */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={c.lineDrawing} alt="" width={200} height={200} className="pointer-events-none absolute inset-x-[22%] top-[28%] h-[40%] w-[56%] object-contain opacity-30 grayscale" loading="lazy" />
-              <p className="absolute inset-x-4 bottom-4 text-[13px] leading-[1.4]">Same material. Not yet.</p>
-            </article>
-          )),
+            ...live.map((p) => <ProductCard key={p.sku} product={p} categoryName={catBySlug.get(p.categorySlug)?.name.toLowerCase()} />),
+            ...comingSoon.map((c) => (
+              <article key={c.slug} className="relative aspect-[2/3] overflow-hidden border border-line bg-paper-light p-4 text-ash" aria-label={`${c.name}, coming soon`}>
+                <p className="t-label !text-ash">{c.name}</p>
+                <span className="chip mt-2 inline-block border-ash text-ash">Coming soon</span>
+                {/* Absolutely placed so the drawing can never set the tile's height (it set the whole grid row once). */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={c.lineDrawing} alt="" width={200} height={200} className="pointer-events-none absolute inset-x-[22%] top-[28%] h-[40%] w-[56%] object-contain opacity-30 grayscale" loading="lazy" />
+                <p className="absolute inset-x-4 bottom-4 text-[13px] leading-[1.4]">Same material. Not yet.</p>
+              </article>
+            )),
           ]}
         </RevealGroup>
       </section>
 
-      {/* 6.8 founders */}
-      <section className="mt-16 grid gap-8 md:mt-24 md:grid-cols-2 md:items-center md:gap-14" aria-labelledby="founders-h">
-        <Reveal>
-          {FOUNDER_VIDEO ? (
-            <DecomposeVideo mp4={FOUNDER_VIDEO.mp4} webm={FOUNDER_VIDEO.webm} poster={FOUNDER_VIDEO.poster} className="!bg-paper-light" />
-          ) : (
-            <div className="relative aspect-[4/5] overflow-hidden border border-line bg-paper-light">
-              <Image src={v("/media/sweatshirt.jpg")} alt="A person in a made to disappear sweatshirt holding three cups in front of their face" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover opacity-60" />
-              <p className="absolute inset-x-0 bottom-0 bg-paper px-4 py-3 text-[13px] font-bold uppercase tracking-[0.15em]">Founder video coming.</p>
-            </div>
-          )}
-        </Reveal>
-        <Reveal>
-          <h2 id="founders-h" className="t-section max-w-[9ch]">
-            Two locals. One cup problem.
-          </h2>
-          <p className="mt-6 max-w-[42ch] text-[18px] leading-[1.45]">{LINES.founders}</p>
-          <ul className="mt-8 grid grid-cols-2 gap-4">
-            {FOUNDERS.map((f) => (
-              <li key={f.name}>
-                <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
-                  <Image src={f.photo} alt={f.alt} fill quality={90} sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" style={{ filter: "grayscale(1) contrast(1.05)" }} />
-                </div>
-                <p className="mt-2 text-[15px] font-bold">
-                  {f.first}, {f.age}
-                </p>
-                <p className="text-[13px] text-stone">{f.role}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6">
-            <Link href="/about" className="font-bold underline underline-offset-4">
-              Our story →
-            </Link>
-          </p>
-        </Reveal>
+      {/* 6.8 founders: the video placeholder, then the scrapbook of 07, 10 and 03. */}
+      <section className="mt-16 md:mt-24" aria-labelledby="founders-h">
+        <div className="grid gap-10 md:grid-cols-2 md:items-start md:gap-14">
+          <Reveal>
+            <h2 id="founders-h" className="t-section max-w-[9ch]">
+              Two locals. One cup problem.
+            </h2>
+            <p className="mt-6 max-w-[42ch] text-[18px] leading-[1.45]">{LINES.founders}</p>
+            <ul className="mt-8 grid grid-cols-2 gap-4">
+              {FOUNDERS.map((f) => (
+                <li key={f.name}>
+                  <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
+                    <Image src={f.photo} alt={f.alt} fill quality={90} sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" style={{ filter: "grayscale(1) contrast(1.05)" }} />
+                  </div>
+                  <p className="mt-2 text-[15px] font-bold">
+                    {f.first}, {f.age}
+                  </p>
+                  <p className="text-[13px] text-stone">{f.role}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6">
+              <Link href="/about" className="font-bold underline underline-offset-4">
+                Our story →
+              </Link>
+            </p>
+          </Reveal>
+          <div>
+            {FOUNDER_VIDEO ? (
+              <DecomposeVideo mp4={FOUNDER_VIDEO.mp4} webm={FOUNDER_VIDEO.webm} poster={FOUNDER_VIDEO.poster} className="!bg-paper-light" />
+            ) : (
+              <div className="flex aspect-[4/5] items-end border border-line bg-paper-light p-4">
+                <p className="text-[13px] font-bold uppercase tracking-[0.15em]">Founder video coming.</p>
+              </div>
+            )}
+          </div>
+        </div>
+        {/* the scrapbook: three photos at different sizes, offset, the small one leaning */}
+        {scrap.big || scrap.mid || scrap.small ? (
+          <div className="relative mt-10 grid grid-cols-12 gap-4 md:mt-14">
+            {scrap.big ? <PostImage post={scrap.big} sizes="(min-width: 768px) 55vw, 100vw" className="col-span-12 md:col-span-7" /> : null}
+            {scrap.mid ? <PostImage post={scrap.mid} sizes="(min-width: 768px) 35vw, 60vw" className="col-span-8 md:col-span-4 md:col-start-9 md:mt-24" /> : null}
+            {scrap.small ? <PostImage post={scrap.small} sizes="(min-width: 768px) 22vw, 40vw" className="col-span-5 col-start-8 -mt-10 rotate-[2.5deg] md:col-span-3 md:col-start-6 md:-mt-28" /> : null}
+          </div>
+        ) : null}
       </section>
 
-      {/* 6.9 closing: the pocket cup, the one handwritten line, two actions. */}
+      {/* 6.9 closing: photo 11 carries the line; the actions sit beside it. */}
       <section className="bleed mt-16 md:mt-24" aria-labelledby="closing">
+        <h2 id="closing" className="sr-only">
+          {LINES.weGotYou}
+        </h2>
         <div className="grid md:grid-cols-2">
-          <div className="relative aspect-[4/5] bg-paper-light md:aspect-auto md:min-h-[640px]">
-            <Image src={v("/media/pocket-cup.jpg")} alt="A lidded cup in the back pocket of a pair of jeans, with don't worry, we got you written on the side" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-          </div>
+          {closing ? <PostImage post={closing} sizes="(min-width: 768px) 50vw, 100vw" className="w-full md:max-h-[720px]" /> : null}
           <div className="flex flex-col justify-center px-4 py-12 md:px-16 md:py-20">
-            <h2 id="closing" className="t-hand max-w-[12ch]">
-              {LINES.weGotYou}
-            </h2>
-            <p className="mt-5 max-w-[40ch] text-[17px] leading-[1.45]">Switch your café, or get one email when the first cups land in Victoria.</p>
+            <p className="max-w-[40ch] text-[18px] leading-[1.45] md:text-[20px]">Switch your café, or get one email when the first cups land in Victoria.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/cafes#inquiry" className="btn btn-primary btn-lg">
                 Switch your café
@@ -298,6 +314,25 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* 6.9b from the street: every post that may render, pasted on the wall. */}
+      <section className="mt-16 md:mt-24" aria-labelledby="street-h">
+        <Reveal>
+          <h2 id="street-h" className="t-section max-w-[10ch]">
+            From the <span className="hl">street.</span>
+          </h2>
+        </Reveal>
+        <div className="mt-8">
+          <PosterWall posts={RENDERABLE} />
+        </div>
+        {site.social[0] ? (
+          <p className="mt-6 text-[16px]">
+            <a href={site.social[0].url} className="font-bold underline underline-offset-4" rel="me noopener" target="_blank">
+              Follow along on Instagram →
+            </a>
+          </p>
+        ) : null}
       </section>
 
       <JsonLd data={faqLd(faq)} />

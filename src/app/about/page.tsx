@@ -6,7 +6,8 @@ import { Reveal } from "@/components/Reveal";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { FOUNDERS, LINES } from "@/data/site";
-import { v } from "@/lib/asset-version";
+import { PostImage } from "@/components/PostImage";
+import { post } from "@/data/posts";
 
 export const metadata = pageMeta({
   title: `About · two locals, one cup problem`,
@@ -15,9 +16,18 @@ export const metadata = pageMeta({
 });
 
 export default function AboutPage() {
+  const hero = post("07");
+  const pair = [post("03"), post("10")].filter((p): p is NonNullable<typeof p> => !!p);
+  const street = [post("08"), post("09")].filter((p): p is NonNullable<typeof p> => !!p);
   return (
     <div className="mx-auto max-w-7xl px-4 pb-8">
       <PageHeader eyebrow="About" title={<>Two locals. One cup <span className="hl">problem.</span></>} description={LINES.founders} />
+
+      {hero ? (
+        <section className="mt-10 md:mt-12">
+          <PostImage post={hero} sizes="(min-width: 1120px) 1120px, 100vw" priority className="md:max-w-3xl" />
+        </section>
+      ) : null}
 
       <section className="mt-12 grid gap-8 md:grid-cols-2 md:gap-14">
         {FOUNDERS.map((f) => (
@@ -67,11 +77,23 @@ export default function AboutPage() {
           <p className="mt-5">{LINES.mission}</p>
         </Reveal>
 
-        <Reveal as="section">
-          <div className="relative aspect-[4/5] max-w-md overflow-hidden bg-paper-light">
-            <Image src={v("/media/sweatshirt.jpg")} alt="A person in a made to disappear sweatshirt holding three cups in front of their face" fill sizes="(min-width: 768px) 448px, 100vw" className="object-cover" />
-          </div>
-        </Reveal>
+        {pair.length ? (
+          <Reveal as="section" className="grid grid-cols-2 gap-4">
+            {pair.map((p) => (
+              <PostImage key={p.id} post={p} sizes="(min-width: 768px) 30vw, 50vw" />
+            ))}
+          </Reveal>
+        ) : null}
+        {street.length === 2 ? (
+          <Reveal as="section">
+            <div className="grid grid-cols-2 gap-4">
+              {street.map((p) => (
+                <PostImage key={p.id} post={p} sizes="(min-width: 768px) 30vw, 50vw" />
+              ))}
+            </div>
+            <p className="mt-4">We stood outside the Legislature with a cooler of freezies and asked people about their cups.</p>
+          </Reveal>
+        ) : null}
 
         <section className="poster p-5 text-[15px]">
           <p>

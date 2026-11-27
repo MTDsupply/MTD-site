@@ -6,16 +6,18 @@ Everything the brief marks `[TBD]` or `[VERIFY]`, and where it sits in the code.
 
 1. **Headline font.** Anton (src/app/fonts/Anton-Regular.ttf, OFL) stands in for the condensed poster face. Swap the file and the `localFont` call in src/app/layout.tsx once Greg confirms the font and the licence.
 2. **Logo SVG and the short "mtd." mark.** The site uses the existing wordmark PNGs (public/logo-wordmark-ink.png). Drop the SVG into public/brand/logo.svg and point src/components/Wordmark.tsx at it. The favicon (public/icon.png, apple-icon.png) is "mtd." set in Helvetica Neue until the short mark arrives.
-3. **Founder video.** `FOUNDER_VIDEO` in src/data/site.ts is null, so the home page shows the "Founder video coming." placeholder over the sweatshirt photo. Set `{ mp4, webm, poster }` once it exists.
+3. **Founder video.** `FOUNDER_VIDEO` in src/data/site.ts is null, so the home page shows the "Founder video coming." paper placeholder. Set `{ mp4, webm, poster }` once it exists.
 4. **A real photo of Sulli and Jack together.** The home and about pages use the two separate portraits in public/team.
 5. **cup-base-studio.jpg** was not among the photos Greg sent. The "for cafés" sections use cup-sky-trees.jpg and cup-fisheye.jpg instead.
+5b. **Consent for photos 08 and 09** (the Legislature crowd, including children). Both are `consentConfirmed: false` in src/data/posts.ts and do not render anywhere; flip the flag once every person has given written permission, and the home mission section, the about page and the poster wall pick them up.
+5c. **The boiling-test caption** ("We test our own cups. Hot coffee, boiling water, the lot.") is an unverified claim until the founders confirm the wording; photo 06 shows without it in production.
 6. **Straw price and product name.** MTD-STRAW-BAMBOO in src/lib/catalog/seed.ts carries a placeholder price ($24 a pack of 250) and the white straw photo from docs/source-photos/straws. Set the real price, the name if straws get their own brand, and the "Also on Amazon" link.
 7. **Company email.** site.email defaults to hello@madetodisappear.com (NEXT_PUBLIC_CONTACT_EMAIL overrides).
 8. **TikTok.** Set NEXT_PUBLIC_TIKTOK_URL and the footer picks it up.
 9. **Analytics.** Set NEXT_PUBLIC_PLAUSIBLE_DOMAIN to load Plausible (src/components/Plausible.tsx); swap in GA4 there if preferred.
 10. **Café names and logos.** `CAFES` and `CAFES_SWITCHED` in src/data/site.ts. The counter shows only at 5 or more, and names go in only with written permission.
 11. **Form destination** is settled: the café inquiry writes to the Supabase `quotes` table and emails the team through Resend (src/app/actions/cafe.ts).
-12. **Real Victoria photos** to replace the mockups in public/media at the same 4:5 ratio (then-what, where-throw, tastes-nice, pocket-cup, sweatshirt, cup-sky-trees, cup-fisheye, cup-sky).
+12. **Real photos**: the twelve campaign photos are in (public/media/posts, addendum). Still mockups: cup-sky-trees, cup-fisheye and cup-sky on the cafés sections (the addendum keeps the cup-base images there), and the straw photo. `TODO: real straw photos when stock arrives`.
 
 ## Claims waiting on a source (hidden in production)
 
@@ -34,4 +36,6 @@ Everything the brief marks `[TBD]` or `[VERIFY]`, and where it sits in the code.
 - decompose.mp4 / .webm / poster in public/media, built from the four breakdown frames; autoplay muted, lazy, poster under reduced motion.
 - Product status (`available | reserve | coming-soon`) derived in src/lib/availability.ts; nothing not available shows "add to cart".
 - Café inquiry form end to end (src/components/CafeInquiryForm.tsx → src/app/actions/cafe.ts).
-- Title, description, Open Graph image (src/app/opengraph-image.tsx) and LocalBusiness schema (src/lib/seo.ts).
+- Title, description, the hand-made 1200×630 share image (public/og.png: photo 01 whole on paper, never auto-cropped) and LocalBusiness schema (src/lib/seo.ts).
+- The twelve campaign photos compressed to AVIF, WebP and JPG under 300 KB (scripts/compress-posts.mjs), `src/data/posts.ts` with consent flags, the hero on photo 01 with a visually hidden h1, the problem carousel (05, 04, 02), the founders scrapbook (07, 10, 03), the closing on 11, the "From the street" wall with a lightbox, the 404 on 12, photos 05/04/06 on /why-pha and 07/03/10 on /about.
+- The favicon is the supplied short mark ("mtd." from website assets/mtd-icon-transparent.PNG) on paper.

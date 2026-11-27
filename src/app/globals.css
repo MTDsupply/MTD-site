@@ -1015,3 +1015,9 @@ html[data-scrolled] .header-surface { border-bottom-color: var(--color-line); }
 .price-table.w-full.text-\[16px\] th, .price-table.w-full.text-\[16px\] td { padding: 0.9rem 0.75rem; }
 /* Card names in the poster face (the base h3 rule is unlayered and would otherwise win over the utility). */
 .shot-card h3 { font-family: var(--font-poster); font-weight: 400; text-transform: uppercase; letter-spacing: -0.01em; }
+/* The poster wall (home, 6.9b): tiles lean on desktop; no hover motion under reduced motion. */
+.wall-tile { border-radius: 0; }
+@media (min-width: 768px) { .wall-tile { transform: rotate(var(--tilt, 0deg)); } }
+@media (prefers-reduced-motion: no-preference) { .wall-tile { transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); } .wall-tile:hover { transform: rotate(0deg) scale(1.02); z-index: 1; } }
+.carousel { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.carousel::-webkit-scrollbar { display: none; }

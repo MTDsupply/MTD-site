@@ -1,18 +1,24 @@
 import Link from "next/link";
+import { PostImage } from "@/components/PostImage";
+import { post } from "@/data/posts";
 
+/** 404 with photo 12 (addendum, section 4): "See you never." */
 export default function NotFound() {
+  const p = post("12");
   return (
-    <div className="mx-auto max-w-3xl px-4 py-24">
-      <p className="t-label text-forest">404</p>
-      <h1 className="t-page mt-2">that page has gone.</h1>
-      <p className="mt-3 max-w-[52ch] text-soil/75">The products have not. Head back to the catalogue, or search by SKU in the header.</p>
-      <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/products" className="btn btn-primary btn-sm">
-          Browse the catalogue
-        </Link>
-        <Link href="/" className="btn btn-outline btn-sm">
-          Back to the start
-        </Link>
+    <div className="mx-auto max-w-7xl px-4 py-12 md:py-20">
+      <div className="grid gap-8 md:grid-cols-[2fr_3fr] md:items-center md:gap-14">
+        {p ? <PostImage post={p} sizes="(min-width: 768px) 40vw, 100vw" priority /> : null}
+        <div>
+          <p className="t-label">404</p>
+          <h1 className="t-section mt-3 max-w-[12ch]">This page made itself disappear.</h1>
+          <p className="mt-5 max-w-[40ch] text-[17px] leading-[1.5]">In the compost, hopefully. Not on the lawn.</p>
+          <div className="mt-7">
+            <Link href="/" className="btn btn-primary btn-lg">
+              Back home
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -45,3 +45,7 @@ docs/source-video/*.mp4
 
 # Supabase CLI link state
 supabase/.temp/
+
+# Raw campaign photos and phone assets dropped in by the founders; compressed copies live in public/media/posts
+website photos/
+website assets/
