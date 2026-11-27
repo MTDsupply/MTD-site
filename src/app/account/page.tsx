@@ -184,7 +184,7 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/account">[
           <h2 className="t-card">Need a hand?</h2>
           <p className="mt-2 text-soil/80">
             Larger volumes, standing deliveries or invoicing:{" "}
-            <Link href="/business#quote" className="link">
+            <Link href="/cafes#inquiry" className="link">
               request a quote
             </Link>
             .

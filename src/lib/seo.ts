@@ -20,7 +20,7 @@ export function abs(path: string): string {
 
 /** The default description used on the home page and as the site-wide fallback. */
 export const SITE_DESCRIPTION =
-  "Hot cups and lids made from 100% certified home-compostable material, certified by TÜV Austria. PHA-lined paper, no microplastics. Cases of 1,000 for cafés, packs of 100 to 500 for everyone. Ships from Victoria, BC across Canada and the US.";
+  "Victoria, BC has a cup problem. Most 'compostable' cups need an industrial facility. Ours are PHA-lined paper, made from 100% certified home-compostable material (TÜV Austria), and break down in a backyard bin. Two locals, fixing Victoria first. Cases of 1,000 for cafés.";
 
 /**
  * Per-page metadata with a canonical URL and a complete Open Graph block.
@@ -81,7 +81,7 @@ export const ORG_ID = `${BASE}/#organization`;
 export function organizationLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "LocalBusiness"],
     "@id": ORG_ID,
     name: site.name,
     alternateName: site.shortName,
@@ -94,13 +94,15 @@ export function organizationLd() {
     email: site.email,
     ...(site.phone ? { telephone: site.phone } : {}),
     address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: site.province, addressCountry: "CA" },
+    geo: { "@type": "GeoCoordinates", latitude: 48.4284, longitude: -123.3656 },
+    priceRange: "$$",
     areaServed: [
       { "@type": "Country", name: "Canada" },
       { "@type": "Country", name: "United States" },
     ],
     founder: [
-      { "@type": "Person", name: "Sullivan Bryan", jobTitle: "Chief Executive Officer" },
-      { "@type": "Person", name: "Jack Hill", jobTitle: "President and Chief Operating Officer" },
+      { "@type": "Person", name: "Sullivan Bryan", jobTitle: "CEO" },
+      { "@type": "Person", name: "Jack Hill", jobTitle: "President & COO" },
     ],
     brand: [
       { "@type": "Brand", name: site.name },

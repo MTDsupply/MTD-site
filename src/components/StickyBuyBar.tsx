@@ -5,6 +5,7 @@ import { useMode } from "@/lib/store/mode";
 import { money, count } from "@/lib/format";
 import { unitsFor } from "@/lib/units";
 import type { Product } from "@/lib/catalog/types";
+import { availabilityOf, buyLabel } from "@/lib/availability";
 
 /**
  * On phones, a bar pinned to the bottom of the screen once the buy box has
@@ -37,7 +38,7 @@ export function StickyBuyBar({ product }: { product: Product }) {
     <>
       <div ref={sentinel} aria-hidden="true" />
       <div
-        className={`fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/95 px-4 py-3 shadow-[0_-12px_32px_-16px_rgba(43,43,43,0.35)] backdrop-blur transition-transform duration-300 md:hidden ${
+        className={`fixed inset-x-0 bottom-0 z-20 border-t border-line bg-paper px-4 py-3 transition-transform duration-300 md:hidden ${
           show ? "translate-y-0" : "translate-y-full"
         }`}
         style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
@@ -50,8 +51,8 @@ export function StickyBuyBar({ product }: { product: Product }) {
               {money(pick.price)} per {pick.kind === "case" ? "case" : "pack"} of {count(pick.count)}
             </p>
           </div>
-          <button type="button" onClick={submit} className="btn btn-primary shrink-0" disabled={added} tabIndex={show ? 0 : -1}>
-            {added ? "Added" : "Add to cart"}
+          <button type="button" onClick={submit} className="btn btn-primary shrink-0" disabled={added || availabilityOf(product) === "coming-soon"} tabIndex={show ? 0 : -1}>
+            {added ? "Added" : availabilityOf(product) === "reserve" ? "Reserve" : (buyLabel(product) ?? "Coming soon")}
           </button>
         </div>
       </div>

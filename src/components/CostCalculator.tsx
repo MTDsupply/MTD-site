@@ -160,7 +160,7 @@ export function CostCalculator({ cups, lid }: { cups: Product[]; lid: Product | 
           <Link href={`/products/${cup.categorySlug}/${cup.sku.toLowerCase()}`} className="btn btn-primary btn-sm justify-center">
             order the {cup.size}
           </Link>
-          <Link href="/business#quote" className="btn btn-outline btn-sm justify-center">
+          <Link href="/cafes#inquiry" className="btn btn-outline btn-sm justify-center">
             wholesale pricing
           </Link>
         </div>

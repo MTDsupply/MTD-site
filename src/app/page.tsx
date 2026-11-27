@@ -2,263 +2,304 @@ import Link from "next/link";
 import Image from "next/image";
 import { getCatalog } from "@/lib/catalog/queries";
 import { site } from "@/lib/site";
-import { CostCalculator } from "@/components/CostCalculator";
-import { PRESS } from "@/components/PressBand";
-import { unitMoney } from "@/lib/format";
 import { pageMeta, faqLd, SITE_DESCRIPTION } from "@/lib/seo";
 import { homeFaq } from "@/lib/faq";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductCard } from "@/components/ProductCard";
-import { BreakdownScrubber } from "@/components/BreakdownScrubber";
-import { CountUp } from "@/components/CountUp";
 import { Reveal, RevealGroup } from "@/components/Reveal";
+import { Claim, SHOW_UNVERIFIED } from "@/components/Claim";
+import { DecomposeVideo } from "@/components/DecomposeVideo";
+import { NotifyForm } from "@/components/NotifyForm";
+import { Wordmark } from "@/components/Wordmark";
+import { PlaVsPha } from "@/components/PlaVsPha";
+import { CAFES, CAFES_MIN, CAFES_SWITCHED, FOUNDERS, FOUNDER_VIDEO, LINES } from "@/data/site";
 import { v } from "@/lib/asset-version";
 
 export const metadata = pageMeta({
-  title: `${site.name} · Home-compostable coffee cups and lids`,
+  title: `${site.name} | Home-compostable cups for Victoria cafés`,
   description: SITE_DESCRIPTION,
   path: "/",
-  image: "/hero-green.jpg",
-  imageAlt: "A barista setting a lidded paper cup on a dark green café counter",
 });
 
 /*
- * Home page on the Nothing cup site's skeleton, in the brand card's palette
- * and type: a full-bleed photograph hero with the headline at the bottom left
- * and one button, a press row under a hairline, two photo category cards with
- * the text on the photograph, a full-width soil band with a centred
- * statement, the range as photo cards, the breakdown scrubber, the survey
- * columns on hairlines, the calculator and a hairline FAQ. Every section
- * heading sits left with one action at the right.
+ * Home page in the order the brief sets (section 6): problem, mission, proof,
+ * product, café pitch, founders, action. Poster headlines in the condensed
+ * face, the highlighter under the hero and mission headlines only, one moss
+ * band around the decomposition clip, everything else on paper.
  */
 
-function SectionHead({ title, intro, action }: { title: string; intro?: string; action?: React.ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-      <div>
-        <h2 className="t-section text-ink">{title}</h2>
-        {intro ? <p className="t-lead mt-3 max-w-[58ch] text-stone">{intro}</p> : null}
-      </div>
-      {action ? <div className="shrink-0">{action}</div> : null}
-    </div>
-  );
-}
+const PROBLEM = [
+  { src: "/media/then-what.jpg", alt: "A heap of used takeaway cups piled against a brick wall under the words Then what?" },
+  { src: "/media/where-throw.jpg", alt: "A phone on a café table with the message Where should I throw this?, next to a lidded cup" },
+  { src: "/media/tastes-nice.jpg", alt: "A man on a Victoria street carrying a tall stack of takeaway cups, with the words Tastes nice. But what next?" },
+];
 
 export default async function HomePage() {
   const catalog = await getCatalog();
   const { categories, products } = catalog;
   const faq = homeFaq(catalog);
   const catBySlug = new Map(categories.map((c) => [c.slug, c]));
-  const live = products.filter((p) => p.status === "live" && catBySlug.get(p.categorySlug)?.status === "live");
-  const cups = live.filter((p) => p.categorySlug === "cups").sort((a, b) => a.sortOrder - b.sortOrder);
-  const lid = live.find((p) => p.categorySlug === "lids") ?? null;
-  const press = PRESS[0];
-  const fromCup = cups.length ? Math.min(...cups.map((p) => p.unitPrice)) : null;
-  const range = [...cups, ...(lid ? [lid] : [])];
-
-  const stages = [
-    { label: "new.", text: "A paper cup with a PHA lining. It works like any other hot cup.", src: v("/breakdown/1.jpg"), alt: "A new paper cup standing on compost" },
-    { label: "in the pile.", text: "Tear it up and bury it with the food scraps. Smaller pieces go faster.", src: v("/breakdown/2.jpg"), alt: "The cup slumped and stained in the pile" },
-    { label: "breaking down.", text: "Heat, moisture and the same bacteria that made the lining take it apart.", src: v("/breakdown/3.jpg"), alt: "The cup collapsed to its marked base" },
-    { label: "gone.", text: "Nothing to pick out afterwards. No film, no flakes, no microplastics.", src: v("/breakdown/4.jpg"), alt: "Dark compost where the cup was" },
-  ];
-
-  const stats: [number, string][] = [
-    [98, "said yes when the cup did both"],
-    [90, "said yes for a cup that composts at home"],
-    [87, "said yes for a cup with no microplastics"],
-  ];
-
-  const cards = [
-    { title: "hot cups.", sub: "8, 12 and 16 oz. All three are the same paper and the same lining.", chips: ["home compostable", "no microplastics", "PHA lined"], img: "/products/shared-trio.jpg", alt: "The 8, 12 and 16 oz cups side by side", href: "/products/cups", cta: "shop cups" },
-    { title: "lids.", sub: "One lid fits all three cups. Same material, same certificate.", chips: ["fits 8, 12 and 16 oz", "home compostable"], img: "/products/shared-lid-on.jpg", alt: "The 12 oz cup wearing the lid", href: "/products/lids", cta: "shop lids" },
-  ];
+  const sorted = [...categories].sort((a, b) => a.sortOrder - b.sortOrder);
+  const live = products
+    .filter((p) => p.status === "live" && catBySlug.get(p.categorySlug)?.status === "live")
+    .sort((a, b) => (catBySlug.get(a.categorySlug)?.sortOrder ?? 9) - (catBySlug.get(b.categorySlug)?.sortOrder ?? 9) || a.sortOrder - b.sortOrder);
+  const comingSoon = sorted.filter((c) => c.status !== "live");
+  const showCounter = CAFES_SWITCHED >= CAFES_MIN;
 
   return (
     <div className="mx-auto max-w-7xl px-4">
-      {/* hero: one full-bleed photograph, the headline at the bottom left, one button. */}
-      <section className="bleed hero-photo on-photo relative overflow-hidden bg-[#0b1a14] md:min-h-[720px]">
-        {/* Phones stack the photo over a dark green panel so the headline never crosses the cup; from md the text sits on the photograph. */}
-        <div className="relative aspect-[4/5] md:absolute md:inset-0 md:aspect-auto">
-          <Image src={v("/hero-green.jpg")} alt="A barista setting a lidded paper cup on a dark green café counter" fill priority fetchPriority="high" sizes="100vw" className="object-cover object-[76%_50%] md:object-[72%_50%]" />
+      {/* 6.1 hero: the headline fills the width, the highlighter under the last line, two buttons, the logo bottom-left. */}
+      <section className="hero-in relative flex min-h-[calc(100dvh-72px)] flex-col justify-center py-10 md:py-16">
+        <h1 className="t-hero max-w-[11ch]">
+          The Garden City has a cup <span className="hl">problem.</span>
+        </h1>
+        <p className="mt-10 max-w-[40ch] text-[18px] leading-[1.45] md:text-[21px]">{LINES.heroSub}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/cafes#inquiry" className="btn btn-primary btn-lg">
+            Switch your café
+          </Link>
+          <a href="#disappear" className="btn btn-outline btn-lg">
+            Watch it disappear
+          </a>
         </div>
-        <div className="hero-in relative px-4 pb-10 pt-7 md:absolute md:inset-x-0 md:bottom-0 md:pb-16 md:pl-[max(16px,calc((100vw-1120px)/2+28px))] md:pt-0">
-          <h1 className="t-hero max-w-[13ch] text-bone">a hot cup you can compost at home.</h1>
-          <p className="t-lead mt-5 max-w-[38ch] text-bone/85">Paper with a PHA lining. 100% certified home-compostable material, certified by TÜV Austria.</p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href="/products/cups" className="btn btn-bone btn-lg">
-              order cups
-            </Link>
-            {fromCup != null ? <p className="text-[14px] text-bone/75 tnum">from {unitMoney(fromCup)} a cup by the case</p> : null}
+        <div className="mt-auto pt-12">
+          <Wordmark className="h-5" />
+        </div>
+      </section>
+
+      {/* 6.2 the problem: three photographs with a line under each. */}
+      <section className="mt-6 md:mt-10" aria-labelledby="problem">
+        <Reveal>
+          <h2 id="problem" className="t-section max-w-[12ch]">
+            Then what?
+          </h2>
+        </Reveal>
+        <RevealGroup className="mt-8 grid gap-5 md:grid-cols-3" itemClassName="h-full" step={0.1}>
+          <figure>
+            <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
+              <Image src={v(PROBLEM[0].src)} alt={PROBLEM[0].alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+            </div>
+            <figcaption className="mt-3 text-[16px] leading-[1.45] text-ink">
+              Victoria gets through a lot of takeaway cups. <Claim verified={false}>Thousands a day.</Claim>
+              {SHOW_UNVERIFIED ? null : " We're counting."}
+            </figcaption>
+          </figure>
+          <figure>
+            <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
+              <Image src={v(PROBLEM[1].src)} alt={PROBLEM[1].alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+            </div>
+            <figcaption className="mt-3 text-[16px] leading-[1.45] text-ink">
+              Most say &ldquo;compostable.&rdquo; <Claim verified={false}>Most need an industrial facility that Victoria&rsquo;s curbside compost doesn&rsquo;t send them to.</Claim>
+              {SHOW_UNVERIFIED ? null : " Most need an industrial facility to break down."}
+            </figcaption>
+          </figure>
+          <figure>
+            <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
+              <Image src={v(PROBLEM[2].src)} alt={PROBLEM[2].alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+            </div>
+            <figcaption className="mt-3 text-[16px] leading-[1.45] text-ink">So they end up in the dump. Or on Fort Street.</figcaption>
+          </figure>
+        </RevealGroup>
+      </section>
+
+      {/* 6.3 watch it disappear: the one dark band, the clip at 4:5. */}
+      <section id="disappear" className="bleed band-moss mt-16 scroll-mt-20 md:mt-24" aria-labelledby="disappear-h">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1fr_1fr] md:items-center md:gap-14 md:py-24">
+          <Reveal>
+            <h2 id="disappear-h" className="t-section max-w-[9ch]">
+              No cup left <span className="hl">behind.</span>
+            </h2>
+            <p className="mt-6 max-w-[42ch] text-[18px] leading-[1.45] md:text-[20px]">
+              PHA is made by microbes and eaten by microbes. In a home compost, our cup goes back to soil. <Claim verified={false}>Within a year, which is what the home-compost certification tests for.</Claim>
+            </p>
+            <p className="mt-5 max-w-[42ch] text-[14px] leading-[1.5] text-paper/85">Shown sped up. Breaks down in home compost conditions, so please don&rsquo;t litter.</p>
+            <p className="mt-7">
+              <Link href="/why-pha" className="btn btn-outline">
+                Why PHA
+              </Link>
+            </p>
+          </Reveal>
+          <div className="mx-auto w-full max-w-[460px]">
+            <DecomposeVideo mp4="/media/decompose.mp4" webm="/media/decompose.webm" poster="/media/decompose-poster.jpg" />
           </div>
         </div>
       </section>
 
-      {/* press row: a label on a hairline, then the one credit we have. */}
-      <section className="mt-10 md:mt-14">
-        <p className="t-label border-b border-line pb-3">as heard on</p>
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 py-6 md:py-8">
-          <p className="flex items-center gap-2.5 text-[17px] text-ink md:text-[19px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={press.logo} alt="" width="26" height="26" className="h-[26px] w-[26px] shrink-0" />
-            <span className="font-medium">{press.outlet}</span>
-          </p>
-          <p className="text-[15px] text-stone md:text-[16px]">
-            {press.show} with {press.host}
-          </p>
-        </div>
+      {/* 6.4 PLA vs PHA, the 15-second version. */}
+      <section className="mt-16 md:mt-24" aria-labelledby="pla-pha">
+        <Reveal>
+          <h2 id="pla-pha" className="t-section max-w-[22ch]">
+            PLA vs PHA. The 15-second version.
+          </h2>
+        </Reveal>
+        <Reveal className="mt-8">
+          <PlaVsPha />
+        </Reveal>
+        <p className="mt-5 text-[16px]">
+          <Link href="/why-pha" className="font-bold underline underline-offset-4">
+            The full explanation →
+          </Link>
+        </p>
       </section>
 
-      {/* two category cards: the photograph is the card, the text sits on it. */}
-      <RevealGroup className="mt-2 grid gap-4 md:grid-cols-2" itemClassName="h-full" step={0.1}>
-        {cards.map((c) => (
-          <article key={c.title} className="on-photo relative aspect-[4/5] overflow-hidden bg-[#0b1a14] md:aspect-square">
-            <Link href={c.href} aria-label={c.cta} className="zoom-on-hover absolute inset-0 block">
-              <Image src={v(c.img)} alt={c.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-            </Link>
-            <div className="pointer-events-none absolute inset-x-0 top-0 p-6 md:p-8">
-              <h2 className="t-page text-bone">{c.title}</h2>
-              <p className="mt-2 max-w-[38ch] text-[15px] text-bone/85 md:text-[16px]">{c.sub}</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {c.chips.map((ch) => (
-                  <span key={ch} className="chip chip-shot">
-                    {ch}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="absolute bottom-0 left-0 p-6 md:p-8">
-              <Link href={c.href} className="btn btn-bone">
-                {c.cta}
-              </Link>
-            </div>
-          </article>
-        ))}
-      </RevealGroup>
-
-      {/* statement band: the compost, full width, one sentence in the middle. */}
-      <Reveal as="section" className="on-photo relative mt-4 min-h-[480px] overflow-hidden bg-[#0b1a14] md:min-h-[620px]">
-        <Image src={v("/breakdown/4.jpg")} alt="" fill sizes="(min-width: 1120px) 1120px, 100vw" className="object-cover" />
-        <div className="photo-shade absolute inset-0" />
-        <div className="relative flex min-h-[480px] flex-col items-center justify-center px-6 py-16 text-center md:min-h-[620px]">
-          <p className="t-label !text-bone/70">the lining</p>
-          <h2 className="t-section mt-3 max-w-[22ch] text-bone">why ours composts and most don&rsquo;t.</h2>
-          <p className="t-lead mt-5 max-w-[52ch] text-bone/85">Every paper cup has a thin lining so it holds liquid. In most cups that lining is plastic, which is why they never really break down. Ours is PHA. Bacteria makes it, and bacteria eats it, so the cup goes in the compost pile with the grounds and disappears.</p>
+      {/* 6.5 for cafés: we're the Gore-Tex, you're the brand. */}
+      <section className="mt-16 grid gap-8 md:mt-24 md:grid-cols-2 md:items-center md:gap-14" aria-labelledby="cafes-h">
+        <Reveal>
+          <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
+            <Image src={v("/media/cup-sky-trees.jpg")} alt="A hand holding a cup up to the sky, base first, with the small made to disappear mark on the bottom" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          </div>
+        </Reveal>
+        <Reveal>
+          <p className="t-label">For cafés</p>
+          <h2 id="cafes-h" className="t-section mt-3 max-w-[9ch]">
+            Your cup. Our insides.
+          </h2>
+          <p className="mt-6 max-w-[44ch] text-[18px] leading-[1.45]">{LINES.cafePromise}</p>
+          <ol className="mt-6 max-w-[44ch] space-y-3 border-t border-line pt-5 text-[16px] leading-[1.45]">
+            <li className="flex gap-4">
+              <span className="t-label pt-1 tnum">01</span>
+              <span>Ask us for pricing. We quote by the case and we reply within a day.</span>
+            </li>
+            {SHOW_UNVERIFIED ? (
+              <Claim verified={false} as="li" className="flex gap-4">
+                <span className="t-label pt-1 tnum">02</span>
+                <span>Local supply out of Victoria.</span>
+              </Claim>
+            ) : null}
+            <li className="flex gap-4">
+              <span className="t-label pt-1 tnum">{SHOW_UNVERIFIED ? "03" : "02"}</span>
+              <span>We help you tell customers: a counter sign and a social post template come with your first case.</span>
+            </li>
+          </ol>
           <p className="mt-7">
-            <Link href="/whats-in-your-cup" className="btn btn-bone">
-              what&rsquo;s in your cup
+            <Link href="/cafes#inquiry" className="btn btn-primary">
+              Switch your café →
             </Link>
           </p>
-        </div>
-      </Reveal>
-
-      {/* the range */}
-      <section className="mt-16 md:mt-24">
-        <Reveal>
-          <SectionHead
-            title="the range."
-            action={
-              <Link href="/products" className="btn btn-outline">
-                shop all
-              </Link>
-            }
-          />
         </Reveal>
-        <RevealGroup className="mt-8 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4" itemClassName="h-full" step={0.08}>
-          {range.map((p) => (
-            <ProductCard key={p.sku} product={p} />
-          ))}
+      </section>
+
+      {/* 6.6 the Victoria counter: only once five cafés have switched; the mission line always. */}
+      <section className="poster mt-16 p-6 md:mt-24 md:p-12" aria-labelledby="mission">
+        {showCounter ? (
+          <Reveal>
+            <h2 id="mission" className="t-section max-w-[12ch]">
+              {CAFES_SWITCHED} Victoria cafés have switched.
+            </h2>
+            {CAFES.length ? (
+              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[16px] font-bold">
+                {CAFES.map((c) => (
+                  <li key={c.name}>{c.href ? <a href={c.href}>{c.name}</a> : c.name}</li>
+                ))}
+              </ul>
+            ) : null}
+            <p className="mt-6 max-w-[40ch] text-[18px] leading-[1.45]">{LINES.mission}</p>
+          </Reveal>
+        ) : (
+          <Reveal>
+            <p className="t-label">The plan</p>
+            <h2 id="mission" className="t-section mt-3 max-w-[14ch]">
+              {LINES.mission}
+            </h2>
+          </Reveal>
+        )}
+      </section>
+
+      {/* 6.7 products: the whole range from day one, with its status. */}
+      <section className="mt-16 md:mt-24" aria-labelledby="range">
+        <Reveal>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 id="range" className="t-section">
+              The range.
+            </h2>
+            <Link href="/products" className="btn btn-outline">
+              Full catalogue
+            </Link>
+          </div>
+        </Reveal>
+        <RevealGroup className="mt-8 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4" itemClassName="h-full" step={0.06}>
+          {[
+          ...live.map((p) => (
+            <ProductCard key={p.sku} product={p} categoryName={catBySlug.get(p.categorySlug)?.name.toLowerCase()} />
+          )),
+          ...comingSoon.map((c) => (
+            <article key={c.slug} className="relative aspect-[2/3] overflow-hidden border border-line bg-paper-light p-4 text-ash" aria-label={`${c.name}, coming soon`}>
+              <p className="t-label !text-ash">{c.name}</p>
+              <span className="chip mt-2 inline-block border-ash text-ash">Coming soon</span>
+              {/* Absolutely placed so the drawing can never set the tile's height (it set the whole grid row once). */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={c.lineDrawing} alt="" width={200} height={200} className="pointer-events-none absolute inset-x-[22%] top-[28%] h-[40%] w-[56%] object-contain opacity-30 grayscale" loading="lazy" />
+              <p className="absolute inset-x-4 bottom-4 text-[13px] leading-[1.4]">Same material. Not yet.</p>
+            </article>
+          )),
+          ]}
         </RevealGroup>
       </section>
 
-      {/* after the coffee */}
-      <section className="mt-16 md:mt-24">
+      {/* 6.8 founders */}
+      <section className="mt-16 grid gap-8 md:mt-24 md:grid-cols-2 md:items-center md:gap-14" aria-labelledby="founders-h">
         <Reveal>
-          <SectionHead
-            title="what happens after."
-            intro="Drag across the photo to see the sequence. It is an illustration, not a timed test. How fast a cup breaks down depends on your pile."
-            action={
-              <Link href="/compost" className="btn btn-outline">
-                how to compost it
-              </Link>
-            }
-          />
-        </Reveal>
-        <div className="mt-10">
-          <BreakdownScrubber stages={stages} />
-        </div>
-      </section>
-
-      {/* the survey, in hairline columns */}
-      <section className="mt-16 md:mt-24">
-        <Reveal>
-          <SectionHead title="we asked 167 people first." intro="Before we ordered our first case, we stood on the Inner Harbour with a clipboard and asked one question: would you pay 15¢ more for your coffee if the cup had no microplastics and could go in your compost?" />
-        </Reveal>
-        <Reveal className="mt-8 grid border-y border-line md:grid-cols-3">
-          {stats.map(([n, label], i) => (
-            <div key={label} className={`py-8 ${i > 0 ? "border-t border-line md:border-t-0 md:border-l md:pl-8" : ""}`}>
-              <p className="text-[64px] font-bold leading-none tracking-[-0.04em] text-ink tnum md:text-[72px]">
-                <CountUp value={n} suffix="%" />
-              </p>
-              <p className="mt-3 max-w-[22ch] text-[15px] text-stone">{label}</p>
+          {FOUNDER_VIDEO ? (
+            <DecomposeVideo mp4={FOUNDER_VIDEO.mp4} webm={FOUNDER_VIDEO.webm} poster={FOUNDER_VIDEO.poster} className="!bg-paper-light" />
+          ) : (
+            <div className="relative aspect-[4/5] overflow-hidden border border-line bg-paper-light">
+              <Image src={v("/media/sweatshirt.jpg")} alt="A person in a made to disappear sweatshirt holding three cups in front of their face" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover opacity-60" />
+              <p className="absolute inset-x-0 bottom-0 bg-paper px-4 py-3 text-[13px] font-bold uppercase tracking-[0.15em]">Founder video coming.</p>
             </div>
-          ))}
+          )}
         </Reveal>
-        <p className="mt-5 text-[15px] text-stone">
-          <Link href="/about" className="link text-ink">
-            our story
-          </Link>
-        </p>
+        <Reveal>
+          <h2 id="founders-h" className="t-section max-w-[9ch]">
+            Two locals. One cup problem.
+          </h2>
+          <p className="mt-6 max-w-[42ch] text-[18px] leading-[1.45]">{LINES.founders}</p>
+          <ul className="mt-8 grid grid-cols-2 gap-4">
+            {FOUNDERS.map((f) => (
+              <li key={f.name}>
+                <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
+                  <Image src={f.photo} alt={f.alt} fill quality={90} sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" style={{ filter: "grayscale(1) contrast(1.05)" }} />
+                </div>
+                <p className="mt-2 text-[15px] font-bold">
+                  {f.first}, {f.age}
+                </p>
+                <p className="text-[13px] text-stone">{f.role}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6">
+            <Link href="/about" className="font-bold underline underline-offset-4">
+              Our story →
+            </Link>
+          </p>
+        </Reveal>
       </section>
 
-      {/* what it costs */}
-      <section className="mt-16 md:mt-24">
-        <Reveal>
-          <SectionHead
-            title="what it costs."
-            intro="Case prices, with a lower price on every case of cups once an order reaches 10,000 cups. Put in roughly how many cups you go through a month and see what it costs."
-            action={
-              <a href="/price-list.pdf" className="btn btn-outline">
-                price list (<span className="keep-case">PDF</span>)
-              </a>
-            }
-          />
-        </Reveal>
-        <div className="mt-10">
-          <CostCalculator cups={cups} lid={lid} />
+      {/* 6.9 closing: the pocket cup, the one handwritten line, two actions. */}
+      <section className="bleed mt-16 md:mt-24" aria-labelledby="closing">
+        <div className="grid md:grid-cols-2">
+          <div className="relative aspect-[4/5] bg-paper-light md:aspect-auto md:min-h-[640px]">
+            <Image src={v("/media/pocket-cup.jpg")} alt="A lidded cup in the back pocket of a pair of jeans, with don't worry, we got you written on the side" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          </div>
+          <div className="flex flex-col justify-center px-4 py-12 md:px-16 md:py-20">
+            <h2 id="closing" className="t-hand max-w-[12ch]">
+              {LINES.weGotYou}
+            </h2>
+            <p className="mt-5 max-w-[40ch] text-[17px] leading-[1.45]">Switch your café, or get one email when the first cups land in Victoria.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/cafes#inquiry" className="btn btn-primary btn-lg">
+                Switch your café
+              </Link>
+            </div>
+            <div className="mt-6 max-w-sm">
+              <p className="t-label">Get updates</p>
+              <div className="mt-2">
+                <NotifyForm categorySlug="all" compact buttonLabel="Get updates" />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* asked often */}
-      <section className="mt-16 pb-8 md:mt-24">
-        <Reveal>
-          <SectionHead title="questions we get asked." intro="Mostly from café owners before their first order." />
-        </Reveal>
-        <Reveal className="hairline mt-8 border-y border-line">
-          {faq.map(([q, a]) => (
-            <details key={q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[18px] font-medium text-ink">
-                <h3 className="text-[18px] font-medium">{q}</h3>
-                <span aria-hidden="true" className="text-[22px] leading-none text-stone transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 max-w-[70ch] text-[15px] leading-[1.55] text-stone">{a}</p>
-            </details>
-          ))}
-        </Reveal>
-        <p className="mt-6 text-[15px] text-stone">
-          More questions?{" "}
-          <Link href="/contact" className="link text-ink">
-            write to us
-          </Link>
-          . More detail, with sources, in{" "}
-          <Link href="/learn" className="link text-ink">
-            the explainers
-          </Link>
-          .
-        </p>
-      </section>
       <JsonLd data={faqLd(faq)} />
     </div>
   );

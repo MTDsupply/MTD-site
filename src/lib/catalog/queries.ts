@@ -112,6 +112,12 @@ export async function getCatalog(): Promise<Catalog> {
       pdfUrl: r.pdf_url,
       coveredSkus: r.covered_skus ?? [],
     }));
+    // Categories and products that exist in the seed but not yet in the database (added by the brief
+    // redesign before `npm run db:seed` has run) are appended, so the local build shows the full range.
+    const haveCat = new Set(categories.map((x) => x.slug));
+    for (const x of seedCatalog.categories) if (!haveCat.has(x.slug)) categories.push({ ...x });
+    const haveSku = new Set(products.map((x) => x.sku));
+    for (const x of seedCatalog.products) if (!haveSku.has(x.sku)) products.push({ ...x });
     return withAssets({ categories, products, certs });
   } catch (err) {
     console.warn("[catalog] falling back to seed:", (err as Error).message);

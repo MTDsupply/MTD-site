@@ -7,6 +7,7 @@ import { money, count, unitMoney } from "@/lib/format";
 import { unitsFor, unitInfo } from "@/lib/units";
 import { priceFor, bulkCasesFor } from "@/lib/pricing";
 import type { Product } from "@/lib/catalog/types";
+import { availabilityOf, buyLabel } from "@/lib/availability";
 
 /**
  * The buy box. Full form (product page): the unit as a row of chips (each
@@ -28,8 +29,12 @@ export function AddToCart({ product, compact = false }: { product: Product; comp
   const priced = priceFor(product, info, qty);
   const perUnit = priced.price / info.count;
   const lineTotal = qty * priced.price;
-  const noun = product.categorySlug === "lids" ? "lid" : "cup";
-  const nouns = product.categorySlug === "lids" ? "lids" : "cups";
+  const noun = product.categorySlug === "lids" ? "lid" : product.categorySlug === "straws" ? "straw" : "cup";
+  const nouns = `${noun}s`;
+  // Brief, section 6.7: nothing that is not available shows "add to cart"; a reserve takes the order for the restock month.
+  const availability = availabilityOf(product);
+  const label = buyLabel(product) ?? "Coming soon";
+  const reserve = availability === "reserve";
 
   const submit = () => {
     addToCart({ sku: product.sku, unit, qty });
@@ -46,7 +51,7 @@ export function AddToCart({ product, compact = false }: { product: Product; comp
       ) : (
         <p className="text-[13px] text-stone">
           Buying {count(bulkCasesFor(product))}+ cases?{" "}
-          <Link href={`/business?sku=${product.sku}#quote`} className="link text-ink">
+          <Link href={`/cafes?sku=${product.sku}#inquiry`} className="link text-ink">
             get a quote
           </Link>
         </p>
@@ -65,8 +70,8 @@ export function AddToCart({ product, compact = false }: { product: Product; comp
             ))}
           </select>
           <input aria-label="Quantity" type="number" min={1} max={500} value={qty} onChange={(e) => setQty(Math.max(1, Math.min(500, Number(e.target.value) || 1)))} className="input tnum w-16 shrink-0" />
-          <button type="button" onClick={submit} className="btn btn-outline min-w-0 sm:min-w-[7.5rem] sm:flex-1" disabled={added}>
-            {added ? "added" : "add"}
+          <button type="button" onClick={submit} className="btn btn-outline min-w-0 sm:min-w-[7.5rem] sm:flex-1" disabled={added || availability === "coming-soon"}>
+            {added ? "Added" : reserve ? "Reserve" : availability === "coming-soon" ? "Soon" : "Add"}
           </button>
         </div>
         {volumeLine}
@@ -114,9 +119,10 @@ export function AddToCart({ product, compact = false }: { product: Product; comp
         </button>
       </div>
 
-      <button type="button" onClick={submit} className="btn btn-primary btn-lg mt-3 w-full" disabled={added}>
-        {added ? "added to cart" : "add to cart"}
+      <button type="button" onClick={submit} className="btn btn-primary btn-lg mt-3 w-full" disabled={added || availability === "coming-soon"}>
+        {added ? (reserve ? "Reserved in your cart" : "Added to cart") : label}
       </button>
+      {reserve ? <p className="mt-2 text-[13px] text-stone">Taking orders for {product.restockWhen}. Nothing is charged until we confirm the ship date with you.</p> : null}
       <div className="mt-3">{volumeLine}</div>
     </div>
   );

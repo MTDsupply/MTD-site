@@ -158,7 +158,7 @@ export function CartView({ products }: { products: Product[] }) {
         {error ? (
           <p className="mt-3 text-xs text-clay-deep" role="alert">
             {error}{" "}
-            <Link href="/business#quote" className="underline">
+            <Link href="/cafes#inquiry" className="underline">
               Request a quote
             </Link>
           </p>
@@ -166,7 +166,7 @@ export function CartView({ products }: { products: Product[] }) {
         {mode === "business" ? (
           <p className="mt-3 text-xs text-soil/60">
             Net-30 account?{" "}
-            <Link href="/business#quote" className="link">
+            <Link href="/cafes#inquiry" className="link">
               Send this as a quote
             </Link>{" "}
             and we will invoice you.

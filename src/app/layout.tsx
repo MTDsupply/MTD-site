@@ -1,17 +1,25 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ScrollState } from "@/components/ScrollState";
 import { ChromeGate } from "@/components/ChromeGate";
 import { MetaPixel } from "@/components/MetaPixel";
+import { Plausible } from "@/components/Plausible";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { site } from "@/lib/site";
 import { SITE_DESCRIPTION, organizationLd, websiteLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+
+// Headlines: Anton stands in for the condensed poster face until Greg confirms the exact font (TODO.md).
+// Self-hosted from src/app/fonts (OFL), swap display, latin only.
+const anton = localFont({ src: "./fonts/Anton-Regular.ttf", variable: "--font-anton", display: "swap", weight: "400", preload: true });
+// The one handwritten line on the site ("Don't worry, we got you.").
+const caveat = localFont({ src: "./fonts/Caveat.ttf", variable: "--font-caveat", display: "swap", weight: "400 700", preload: false });
 
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
@@ -24,7 +32,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · Home-compostable coffee cups and lids`,
+    default: `${site.name} | Home-compostable cups for Victoria cafés`,
     template: `%s · ${site.name}`,
   },
   description: SITE_DESCRIPTION,
@@ -39,11 +47,10 @@ export const metadata: Metadata = {
     locale: "en_CA",
     siteName: site.name,
     url: "/",
-    title: `${site.name} · Home-compostable coffee cups and lids`,
+    title: `${site.name} | Home-compostable cups for Victoria cafés`,
     description: SITE_DESCRIPTION,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Made to disappear." }],
   },
-  twitter: { card: "summary_large_image", title: `${site.name} · Home-compostable coffee cups and lids`, description: SITE_DESCRIPTION, images: ["/og.png"] },
+  twitter: { card: "summary_large_image", title: `${site.name} | Home-compostable cups for Victoria cafés`, description: SITE_DESCRIPTION },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   formatDetection: { telephone: false },
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : undefined,
@@ -51,7 +58,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-CA" className={`${jetbrains.variable} h-full`}>
+    <html lang="en-CA" className={`${anton.variable} ${caveat.variable} ${jetbrains.variable} h-full`}>
       <body className="flex min-h-full flex-col">
         <JsonLd data={[organizationLd(), websiteLd()]} />
         <a href="#main" className="skip-link">
@@ -63,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
         <Analytics />
         <SpeedInsights />
+        <Plausible />
         <ChromeGate>
           <Header />
         </ChromeGate>

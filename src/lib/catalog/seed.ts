@@ -1,7 +1,9 @@
 import type { Catalog, Category, Cert, Product } from "./types";
 
 /**
- * Seed catalogue. Range: cups and lids only. This is the source of truth for `scripts/seed.ts`, which
+ * Seed catalogue. Range per MTD_Website_Brief.md (section 6.7): hot cups and lids (taking orders),
+ * bamboo straws (available, the one direct-to-consumer product), and takeout containers, napkins and
+ * cutlery (coming soon, greyed out). This is the source of truth for `scripts/seed.ts`, which
  * upserts it into Supabase, and the fallback the site renders if the database
  * is unreachable. A category's `status` drives every surface: home grid,
  * /products grid, mega-menu, footer and /certifications.
@@ -26,6 +28,44 @@ export const categories: Category[] = [
     lineDrawing: "/drawings/category-lids.svg",
     sortOrder: 2,
     restockWhen: "mid-December",
+  },
+  {
+    slug: "straws",
+    name: "Bamboo straws",
+    shortName: "Straws",
+    description: "Bamboo drinking straws in a pack of 250. The one product we sell direct to anyone.",
+    status: "live",
+    lineDrawing: "/drawings/MTD-STR-200.svg",
+    sortOrder: 3,
+    restockWhen: null,
+  },
+  {
+    slug: "containers",
+    name: "Takeout containers",
+    shortName: "Containers",
+    description: "Takeout containers from the same home-compostable material. Coming later.",
+    status: "coming_soon",
+    lineDrawing: "/drawings/category-containers.svg",
+    sortOrder: 4,
+    restockWhen: null,
+  },
+  {
+    slug: "napkins",
+    name: "Napkins",
+    description: "Napkins. Coming later.",
+    status: "coming_soon",
+    lineDrawing: "/drawings/category-napkins.svg",
+    sortOrder: 5,
+    restockWhen: null,
+  },
+  {
+    slug: "cutlery",
+    name: "Cutlery",
+    description: "Cutlery. Coming later.",
+    status: "coming_soon",
+    lineDrawing: "/drawings/category-cutlery.svg",
+    sortOrder: 6,
+    restockWhen: null,
   },
 ];
 
@@ -141,6 +181,27 @@ export const products: Product[] = [
     status: "live",
     specs: { rimDiameter: "90 mm (80 mm adapter ring for 8 oz)" },
     goesWith: ["MTD-CUP-8H", "MTD-CUP-12H", "MTD-CUP-16H"],
+    sortOrder: 1,
+  },
+  {
+    // The only direct-to-consumer product (brief, section 7). PRICE IS A PLACEHOLDER until the founders set it (TODO.md).
+    sku: "MTD-STRAW-BAMBOO",
+    categorySlug: "straws",
+    name: "Bamboo straws",
+    size: "Pack of 250",
+    material: "Bamboo",
+    unitPrice: 0.09,
+    casePrice: 225,
+    caseCount: 2500,
+    bulkUnitPrice: null,
+    packs: [{ count: 250, price: 24 }],
+    packPrice: 24,
+    packCount: 250,
+    certId: null,
+    images: [],
+    status: "live",
+    specs: { length: "200 mm" },
+    goesWith: [],
     sortOrder: 1,
   },
 ];

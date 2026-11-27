@@ -37,10 +37,8 @@ export function ComingSoonTile({ category, compact = false, photo = null }: { ca
       data-status="coming_soon"
     >
       <div className="relative aspect-square w-full overflow-hidden bg-white">
-        {photo ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={photo} alt={category.name} className="h-full w-full object-contain" draggable={false} />
-        ) : null}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={photo ?? category.lineDrawing} alt={category.name} className={`h-full w-full object-contain ${photo ? "" : "p-8 opacity-40 grayscale"}`} draggable={false} />
         <Dissolve active={seen} direction="in" layout="scatter" count={compact ? 24 : 40} />
       </div>
       <div className="mt-3 flex flex-wrap items-start justify-between gap-x-2 gap-y-1">

@@ -10,7 +10,7 @@ import { homeFaq } from "@/lib/faq";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata = pageMeta({
-  title: "Compostable hot cups and lids · the catalogue",
+  title: "Products · hot cups, lids and straws",
   description:
     "Every hot cup and lid we make: 8, 12 and 16 oz PHA-lined paper cups and the one lid that fits all three, all 100% certified home-compostable material (TÜV Austria). Packs of 100 to 500 or cases of 1,000, CAD pricing shown.",
   path: "/products",
@@ -44,14 +44,14 @@ export default async function ProductsPage() {
           / products
         </nav>
         <h1 className="t-section mt-3 text-ink">products.</h1>
-        <p className="t-lead mt-3 max-w-[48ch] text-stone">Three cups and one lid. Packs of 100 for home, cases of 1,000 for cafés.</p>
+        <p className="t-lead mt-3 max-w-[52ch] text-ink">The whole range, with where each one stands. Cups and lids by the case for cafés, straws for anyone. Nothing here can be bought before we can ship it.</p>
       </div>
       <Suspense fallback={<p className="mt-8 text-sm text-stone">Loading catalogue…</p>}>
         <CatalogGrid
           catalog={catalog}
           featured={
             sharedPhoto("life-counter")
-              ? { src: sharedPhoto("life-counter")!, alt: "A lidded cup on a café counter beside a croissant", line: "Paper with a PHA lining. When the coffee is done, the cup and lid go in the compost with the grounds.", href: "/whats-in-your-cup" }
+              ? { src: sharedPhoto("life-counter")!, alt: "A lidded cup on a café counter beside a croissant", line: "Paper with a PHA lining. When the coffee is done, the cup and lid go in the compost with the grounds.", href: "/why-pha" }
               : undefined
           }
         />
@@ -128,7 +128,7 @@ export default async function ProductsPage() {
           <h2 className="t-heading text-ink">want to try them first?</h2>
           <p className="mt-2 text-stone">
             We send free sample packs to cafés and food businesses once we have verified them.{" "}
-            <Link href="/business?kind=sample#quote" className="link text-ink">
+            <Link href="/cafes?kind=sample#inquiry" className="link text-ink">
               request a sample pack
             </Link>
           </p>

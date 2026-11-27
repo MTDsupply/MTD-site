@@ -64,7 +64,7 @@ export default async function CustomPrintingPage() {
           <h2 className="t-heading mt-2">request custom printing.</h2>
           <p className="mt-1 max-w-[62ch] text-sm text-soil/70">
             Put the artwork details and the sizes you want in the notes. If you would rather see the plain cups first,{" "}
-            <Link href="/business?kind=sample#quote" className="link font-medium">
+            <Link href="/cafes?kind=sample#inquiry" className="link font-medium">
               ask for a sample pack
             </Link>
             .

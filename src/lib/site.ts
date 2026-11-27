@@ -3,7 +3,7 @@ export const site = {
   name: "Made to Disappear",
   shortName: "MTD",
   tagline: "Made to disappear.",
-  legalName: "Made to Disappear",
+  legalName: "Made to Disappear Packaging Ltd.",
   city: "Victoria",
   province: "BC",
   country: "Canada",
@@ -21,7 +21,11 @@ export const site = {
   ],
   certifier: "TÜV Austria",
   /** Public profiles, linked from the footer and listed as sameAs in the Organization schema. */
-  social: [{ name: "Instagram", handle: "@madetodisappearltd", url: "https://www.instagram.com/madetodisappearltd/" }],
+  social: [
+    { name: "Instagram", handle: "@madetodisappearltd", url: "https://www.instagram.com/madetodisappearltd/" },
+    // TikTok: set NEXT_PUBLIC_TIKTOK_URL once the account exists (TODO.md).
+    ...(process.env.NEXT_PUBLIC_TIKTOK_URL ? [{ name: "TikTok", handle: "", url: process.env.NEXT_PUBLIC_TIKTOK_URL }] : []),
+  ],
 };
 
 /** "Restocking mid-December" for a category or product waiting on stock, or null when in stock. */

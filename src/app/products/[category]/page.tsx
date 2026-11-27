@@ -106,7 +106,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
               </div>
               <p className="mt-2 text-xs text-soil/60">
                 Planned pricing. Add these to a{" "}
-                <a href="/business#quote" className="link">
+                <a href="/cafes#inquiry" className="link">
                   bulk quote
                 </a>{" "}
                 and we will confirm the ship date.
@@ -156,7 +156,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
           <h2 className="t-heading text-ink">want to try them first?</h2>
           <p className="mt-2 text-stone">
             We send free sample packs to cafés and food businesses once we have verified them.{" "}
-            <Link href="/business?kind=sample#quote" className="link text-ink">
+            <Link href="/cafes?kind=sample#inquiry" className="link text-ink">
               request a sample pack
             </Link>
           </p>

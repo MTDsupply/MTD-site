@@ -12,7 +12,7 @@ import { RevealGroup } from "./Reveal";
 export type FeaturedTile = { src: string; alt: string; line: string; href: string; span?: 1 | 2 };
 
 /** The five things that are true of every product, on a hairline strip under the filters. */
-const FACTS = ["paper cups with a PHA lining, PHA lids", "100% certified home-compostable material", "certified by TÜV Austria", "one lid fits all three cups", "packs of 100 or cases of 1,000"];
+const FACTS = ["Paper cups with a PHA lining, PHA lids", "100% certified home-compostable material", "Certified by TÜV Austria", "One lid fits all three cups", "Cases of 1,000 for cafés"];
 
 function Tick() {
   return (
@@ -92,7 +92,7 @@ export function CatalogGrid({ catalog, lockedCategory, featured, closers = [] }:
         {!lockedCategory ? (
           <div role="group" aria-label="Category" className="flex flex-wrap gap-2">
             <button type="button" onClick={() => set("category", "")} aria-pressed={!cat} className={`chip ${!cat ? "!border-ink !bg-ink !text-bone" : "chip-fog"}`}>
-              all
+              All
             </button>
             {categories.map((c) => (
               <button
@@ -102,7 +102,7 @@ export function CatalogGrid({ catalog, lockedCategory, featured, closers = [] }:
                 aria-pressed={cat === c.slug}
                 className={`chip ${cat === c.slug ? "!border-ink !bg-ink !text-bone" : "chip-fog"}`}
               >
-                {c.name.toLowerCase()}
+                {c.name}
                 {c.status !== "live" ? " · soon" : ""}
               </button>
             ))}

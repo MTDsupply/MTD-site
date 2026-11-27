@@ -7,9 +7,9 @@ export const MODE_COOKIE = "mtd_mode";
 const listeners = new Set<() => void>();
 
 function readCookie(): Mode {
-  if (typeof document === "undefined") return "consumer";
+  if (typeof document === "undefined") return "business";
   const m = document.cookie.match(new RegExp(`(?:^|; )${MODE_COOKIE}=(business|consumer)`));
-  return (m?.[1] as Mode) ?? "consumer";
+  return (m?.[1] as Mode) ?? "business";
 }
 
 let cached: Mode | null = null;
@@ -25,9 +25,9 @@ export function setMode(mode: Mode) {
 }
 
 /**
- * Business/Consumer toggle, persisted in a cookie. The server snapshot is
- * always "consumer" so pages stay prerenderable; the client re-reads the
- * cookie after hydration.
+ * Business/Consumer unit default, persisted in a cookie. Cafés come first
+ * (brief, section 1), so the server snapshot is "business" (cases) and pages
+ * stay prerenderable; the client re-reads the cookie after hydration.
  */
 export function useMode(): Mode {
   return useSyncExternalStore(
@@ -36,6 +36,6 @@ export function useMode(): Mode {
       return () => listeners.delete(cb);
     },
     snapshot,
-    () => "consumer",
+    () => "business",
   );
 }

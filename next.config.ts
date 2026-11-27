@@ -5,6 +5,14 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Routes renamed by MTD_Website_Brief.md (section 5). The old URLs were live, so they redirect for good.
+  async redirects() {
+    return [
+      { source: "/business", destination: "/cafes", permanent: true },
+      { source: "/whats-in-your-cup", destination: "/why-pha", permanent: true },
+      { source: "/products/bamboo-straws", destination: "/products/straws/mtd-straw-bamboo", permanent: true },
+    ];
+  },
   images: {
     // Team portraits are served at 90; everything else stays at the default 75.
     qualities: [75, 90],

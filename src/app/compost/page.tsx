@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { claims } from "@/lib/copy";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal, RevealGroup } from "@/components/Reveal";
 import { pageMeta, breadcrumbLd, faqLd, howToLd } from "@/lib/seo";
@@ -113,7 +112,7 @@ export default function CompostPage() {
 
       <p className="note mt-14 max-w-[62ch] text-[15px] text-ink">
         Ready to try them in the café?{" "}
-        <Link href="/business?kind=sample#quote" className="link text-ink">
+        <Link href="/cafes?kind=sample#inquiry" className="link text-ink">
           request a sample pack
         </Link>
         , free for verified cafés.

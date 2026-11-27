@@ -2,10 +2,9 @@ import type { ReactNode } from "react";
 import { Reveal } from "./Reveal";
 
 /**
- * Page opening: a flat Sage band edge to edge, matching the home hero. The
- * eyebrow, title and description sit in white on the band; `actions` sit at
- * the right on wide screens. The `image` props are accepted and ignored so
- * older call sites keep compiling; the band carries no photograph.
+ * Page opening on paper: a small label, the poster headline and a lead; `actions`
+ * sit at the right on wide screens. The `image` props are accepted and ignored
+ * so older call sites keep compiling; the opening carries no photograph.
  */
 export function PageHeader({
   eyebrow,
@@ -31,7 +30,7 @@ export function PageHeader({
             <div className="max-w-[62ch]">
               {eyebrow ? <p className="t-label">{eyebrow}</p> : null}
               <h1 className="t-section mt-3 text-ink">{title}</h1>
-              {description ? <p className="t-lead mt-4 text-stone">{description}</p> : null}
+              {description ? <p className="t-lead mt-5 text-ink">{description}</p> : null}
             </div>
             {actions ? <div className="shrink-0">{actions}</div> : null}
           </div>

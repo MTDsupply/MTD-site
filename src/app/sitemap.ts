@@ -19,10 +19,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fixed: Entry[] = [
     entry("", 1, "weekly"),
     entry("/products", 0.9, "weekly"),
-    entry("/business", 0.9, "monthly"),
+    entry("/cafes", 0.9, "monthly"),
+    entry("/why-pha", 0.8, "monthly"),
     entry("/custom-printing", 0.7, "monthly"),
     entry("/compost", 0.7, "monthly"),
-    entry("/whats-in-your-cup", 0.7, "monthly"),
+    entry("/why-pha", 0.7, "monthly"),
     entry("/learn", 0.7, "monthly"),
     ...ARTICLES.map((a) => ({ ...entry(`/learn/${a.slug}`, 0.7, "monthly"), lastModified: new Date(a.updated) })),
     entry("/certifications", 0.8, "monthly"),

@@ -1,0 +1,41 @@
+/**
+ * Content from MTD_Website_Brief.md that is not in the catalogue: the city
+ * project numbers, the founders, the lines in the brand voice. Edit here, not
+ * in the layouts. Anything still owed by the founders is listed in TODO.md.
+ */
+
+/** Section 6.6: shown on the home page only once this reaches CAFES_MIN. */
+export const CAFES_SWITCHED = 0;
+export const CAFES_MIN = 5;
+/** Café names or logos go here only with written permission from each café. */
+export const CAFES: { name: string; logo?: string; href?: string }[] = [];
+
+export const FOUNDERS = [
+  { first: "Sulli", name: "Sullivan Bryan", age: 18, role: "CEO", photo: "/team/sullivan-bryan.jpg", alt: "Sulli Bryan, outdoors, in a dark suit" },
+  { first: "Jack", name: "Jack Hill", age: 22, role: "President & COO", photo: "/team/jack-hill.jpg", alt: "Jack Hill, in a light blue shirt, under a garden pergola" },
+] as const;
+
+/** The founder film is not shot yet; while this is null the home page shows the labelled 4:5 placeholder the brief asks for. */
+export const FOUNDER_VIDEO: { mp4: string; webm?: string; poster: string } | null = null;
+
+/** The lines Greg wrote, used as written. */
+export const LINES = {
+  cupProblem: "The Garden City has a cup problem.",
+  noCupLeftBehind: "No cup left behind.",
+  tastesNice: "Tastes nice. But what next?",
+  thenWhat: "Then what?",
+  whereThrow: "Where should I throw this?",
+  weGotYou: "Don't worry, we got you.",
+  oneLiner: "The Garden City has a cup problem. We're two locals fixing it, starting with Victoria.",
+  mission: "Every takeaway cup in Victoria, made to disappear. Then the rest of Canada.",
+  heroSub: "Most 'compostable' cups never compost. Ours disappear in your backyard bin. Two locals, fixing Victoria first.",
+  cafePromise: "We love your brand. We'll never compete with it. Your logo stays on the cup; ours sits quietly on the base so your customers know it's the real thing.",
+  founders: "We're Sulli (18) and Jack (22). We grew up here, and we got tired of 'compostable' meaning 'thrown away.' So we fixed the cup.",
+  madeIn: "Made in Victoria, BC. Made to Disappear Packaging Ltd.",
+};
+
+/** Cups a week, for the café inquiry form (brief, section 7). */
+export const CUPS_PER_WEEK = ["Under 250", "250 to 500", "500 to 1,000", "1,000 to 2,500", "2,500 to 5,000", "More than 5,000"];
+
+/** Victoria neighbourhoods, for the same form. */
+export const NEIGHBOURHOODS = ["Downtown", "James Bay", "Fernwood", "Fairfield", "Cook Street Village", "Oak Bay", "Esquimalt", "Vic West", "Saanich", "Langford / Westshore", "Sidney", "Somewhere else"];
