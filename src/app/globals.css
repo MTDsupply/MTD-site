@@ -1013,3 +1013,5 @@ html[data-scrolled] .header-surface { border-bottom-color: var(--color-line); }
 .shot-card[data-tone="light"], .shot-card[data-tone="light"] .hover-swap { background: var(--color-paper-light); }
 /* The café price table: roomier rows, the one bold column. */
 .price-table.w-full.text-\[16px\] th, .price-table.w-full.text-\[16px\] td { padding: 0.9rem 0.75rem; }
+/* Card names in the poster face (the base h3 rule is unlayered and would otherwise win over the utility). */
+.shot-card h3 { font-family: var(--font-poster); font-weight: 400; text-transform: uppercase; letter-spacing: -0.01em; }

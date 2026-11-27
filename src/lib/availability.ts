@@ -30,3 +30,10 @@ export function buyLabel(c: Pick<Category, "status" | "restockWhen"> | Pick<Prod
   if (a === "reserve") return `Reserve for ${c.restockWhen}`;
   return "Add to cart";
 }
+
+const MONTHS: Record<string, string> = { January: "Jan", February: "Feb", March: "Mar", April: "Apr", August: "Aug", September: "Sept", October: "Oct", November: "Nov", December: "Dec" };
+
+/** The same label with the month abbreviated, for the catalogue tiles where it has one line. */
+export function availabilityShort(c: Pick<Category, "status" | "restockWhen"> | Pick<Product, "status" | "restockWhen">): string {
+  return availabilityLabel(c).replace(/\b(January|February|March|April|August|September|October|November|December)\b/, (m) => MONTHS[m] ?? m);
+}

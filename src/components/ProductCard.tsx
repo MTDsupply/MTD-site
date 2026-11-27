@@ -2,18 +2,17 @@ import Link from "next/link";
 import type { Product } from "@/lib/catalog/types";
 import { HoverSwap } from "./HoverSwap";
 import { CardPrice } from "./Price";
-import { taglines } from "@/lib/copy";
-import { availabilityOf, availabilityLabel } from "@/lib/availability";
+import { availabilityOf, availabilityShort } from "@/lib/availability";
 
 /**
  * Catalogue card: the photograph is the card. A 2:3 studio shot on the dark
- * green sweep fills the tile; the name and what it is for sit in white over the
- * back wall at the top, the from-price and one outlined "order" button sit
- * over the floor at the bottom; the button is raw bamboo with a 3 px base so it reads as the one thing to press. The stock line lives on the product page. Hover fades to the second shot.
- * The whole tile links to the product page. The card is a container: below
- * 240 px wide (phones two across) it drops the tagline
- * and the SKU and puts the price beside a small button, so the
- * text never runs over the cup.
+ * green sweep fills the tile; the category, SKU and name sit in white over the
+ * back wall at the top; the availability line, the from-price and one paper
+ * "Reserve"/"Order" button sit over the floor at the bottom, so the middle of
+ * the tile is the product alone (the user found the chip and tagline over the
+ * cup crowded, 2026-11-26). Hover fades to the second shot. The whole tile
+ * links to the product page. The card is a container: below 240 px wide it
+ * drops the SKU and tightens the type.
  */
 export function ProductCard({
   product,
@@ -26,10 +25,9 @@ export function ProductCard({
 }) {
   const href = `/products/${product.categorySlug}/${product.sku.toLowerCase()}`;
   const photo = product.photo ?? product.images[0] ?? null;
-  const tagline = taglines[product.sku];
   const label = categoryName ?? (product.categorySlug === "lids" ? "lids" : product.categorySlug === "straws" ? "straws" : "hot cups");
   const availability = availabilityOf(product);
-  const status = availabilityLabel(product);
+  const status = availabilityShort(product);
 
   return (
     <article className="shot-card @container relative aspect-[2/3] h-full overflow-hidden" data-sku={product.sku} data-availability={availability} data-tone={product.categorySlug === "straws" ? "light" : undefined}>
@@ -44,16 +42,18 @@ export function ProductCard({
           <p className="t-label">{label}</p>
           <span className="sku hidden text-[11px] opacity-60 @[15rem]:inline">{product.sku}</span>
         </div>
-        <h3 className="mt-1.5 font-poster text-[26px] uppercase leading-[0.9] text-white @[15rem]:mt-2 @[15rem]:text-[34px] @[22rem]:text-[40px]">
+        <h3 className="mt-1.5 text-[28px] leading-[0.92] text-white @[15rem]:mt-2 @[15rem]:text-[36px] @[22rem]:text-[44px]">
           {product.name}
         </h3>
-        <p className="mt-2 hidden border border-white/70 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-white @[15rem]:inline-block @[15rem]:text-[11px]">{status}</p>
-        {tagline ? <p className="mt-1.5 hidden max-w-[26ch] text-[14px] leading-[1.35] text-white/85 @[15rem]:block @[22rem]:text-[15px]">{tagline}</p> : null}
       </div>
 
       {/* bottom: price, stock, order */}
       <div className="absolute inset-x-0 bottom-0 p-3.5 @[15rem]:p-5 @[22rem]:p-6">
         <div>
+          <p className="pointer-events-none mb-1.5 whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.1em] text-white/85">
+            <span className="hidden @[15rem]:inline">{status}</span>
+            <span className="@[15rem]:hidden">{status.replace(/^Taking orders for /, "")}</span>
+          </p>
           <div className="pointer-events-none min-w-0">
             <CardPrice product={product} />
           </div>
