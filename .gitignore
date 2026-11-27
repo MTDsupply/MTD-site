@@ -52,3 +52,6 @@ website assets/
 
 # Phone clip originals (the site serves the encoded copies in public/media/interviews)
 docs/brand/interviews/*.mp4
+
+# The second poster set as it arrived (originals copied to docs/brand/posts/set2)
+more website assets/

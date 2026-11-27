@@ -10,6 +10,8 @@ import { Claim, SHOW_UNVERIFIED } from "@/components/Claim";
 import { CafeInquiryForm } from "@/components/CafeInquiryForm";
 import { ClipRow } from "@/components/ClipRow";
 import { PAMPHLETS, PLEASE } from "@/data/clips";
+import { PostImage } from "@/components/PostImage";
+import { post } from "@/data/posts";
 import { QUOTE_KINDS, type QuoteKind } from "@/lib/quote-kinds";
 import { money, unitMoney, count } from "@/lib/format";
 import { hasVolumeTier, BULK_MIN_UNITS, PRINT_MIN_UNITS } from "@/lib/pricing";
@@ -32,6 +34,8 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
   const cups = live.filter((p) => p.categorySlug === "cups");
   const lid = live.find((p) => p.categorySlug === "lids") ?? null;
   const cheapest = cups.length ? Math.min(...cups.map((p) => p.unitPrice)) : null;
+  const gardenCity = post("g12");
+  const pair = [post("g02"), post("g13")].filter((p): p is NonNullable<typeof p> => !!p);
 
   const faq: [string, string][] = [
     ["Price?", `${cheapest != null ? `From ${unitMoney(cheapest)} a cup by the case of 1,000` : "By the case of 1,000"}${lid ? `, and ${unitMoney(lid.unitPrice)} a lid` : ""}.${volume ? ` Order ${count(BULK_MIN_UNITS)} cups at once and every case of cups drops a cent.` : ""} The table above has every number.`],
@@ -60,9 +64,13 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
 
       <section className="mt-12 grid gap-8 md:grid-cols-2 md:items-center md:gap-14">
         <Reveal>
-          <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
-            <Image src={v("/media/cup-fisheye.jpg")} alt="Someone holding a cup out toward the camera, base first, with the made to disappear mark on the bottom" fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-          </div>
+          {gardenCity ? (
+            <PostImage post={gardenCity} sizes="(min-width: 768px) 50vw, 100vw" priority />
+          ) : (
+            <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
+              <Image src={v("/media/cup-fisheye.jpg")} alt="Someone holding a cup out toward the camera, base first, with the made to disappear mark on the bottom" fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+            </div>
+          )}
         </Reveal>
         <Reveal>
           <h2 className="t-page max-w-[14ch]">We&rsquo;re the Gore-Tex and you&rsquo;re the brand.</h2>
@@ -120,6 +128,14 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
           </p>
         </Reveal>
       </section>
+
+      {pair.length ? (
+        <section className="mt-16 grid grid-cols-2 gap-4 md:mt-24 md:gap-8" aria-label="Two posters">
+          {pair.map((p) => (
+            <PostImage key={p.id} post={p} sizes="(min-width: 768px) 50vw, 50vw" />
+          ))}
+        </section>
+      ) : null}
 
       <section className="mt-16 md:mt-24">
         <Reveal>

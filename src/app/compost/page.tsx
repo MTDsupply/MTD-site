@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { PostImage } from "@/components/PostImage";
+import { post } from "@/data/posts";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { PageHeader } from "@/components/PageHeader";
@@ -32,18 +34,23 @@ const FAQ: [string, string][] = [
 ];
 
 export default function CompostPage() {
+  const finish = post("g15");
   return (
     <div className="mx-auto max-w-7xl px-4 pb-8">
       <PageHeader eyebrow="After the coffee" title="how to compost it." description="Into the home compost pile, with the food scraps. Here is the whole method, and the questions we get asked." />
 
       <div className="mt-10 grid gap-8 md:grid-cols-[1fr_1.1fr] md:items-start md:gap-12">
         <Reveal>
-          <figure>
-            <div className="relative aspect-[16/10] overflow-hidden bg-card">
-              <Image src={v("/soil-mark.jpg")} alt="A paper hot cup half-sunk in dark compost, softened and browning, the made to disappear mark still legible on its base" fill priority sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
-            </div>
-            <figcaption className="mt-2 text-xs text-soil/60">An illustration of the breakdown, not a timed photograph. How long it takes depends on the pile.</figcaption>
-          </figure>
+          {finish ? (
+            <PostImage post={finish} sizes="(min-width: 768px) 45vw, 100vw" priority />
+          ) : (
+            <figure>
+              <div className="relative aspect-[16/10] overflow-hidden bg-card">
+                <Image src={v("/soil-mark.jpg")} alt="A paper hot cup half-sunk in dark compost, softened and browning, the made to disappear mark still legible on its base" fill priority sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
+              </div>
+              <figcaption className="mt-2 text-xs text-soil/60">An illustration of the breakdown, not a timed photograph. How long it takes depends on the pile.</figcaption>
+            </figure>
+          )}
         </Reveal>
         <div>
           <Reveal>

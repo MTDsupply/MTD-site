@@ -32,6 +32,7 @@ function FounderPortrait({ f }: { f: (typeof FOUNDERS)[number] }) {
 
 export default function AboutPage() {
   const lookout = post("10");
+  const breakdowns = post("g06");
   const street = [post("08"), post("09")].filter((p): p is NonNullable<typeof p> => !!p);
   return (
     <div className="mx-auto max-w-7xl px-4 pb-8">
@@ -53,13 +54,20 @@ export default function AboutPage() {
       </section>
 
       <div className="mt-16 space-y-16 text-[17px] leading-[1.6] md:mt-24 md:space-y-24">
-        <Reveal as="section" className="max-w-[62ch]">
+        <Reveal as="section" className="grid gap-8 md:grid-cols-[minmax(0,62ch)_1fr] md:items-start md:gap-16">
+          <div>
           <h2 className="t-page">The mission.</h2>
           <p className="mt-4">{LINES.oneLiner}</p>
           <p className="mt-3">We are not changing the world, we are fixing one city&rsquo;s cups, and we are starting with the one we grew up in. If a café in Victoria serves coffee in a takeaway cup, we want that cup to go home with the customer and into the compost, lid and all.</p>
           <p className="mt-3">We are not the brand on the side of the cup, your café is. We are the part inside, the lining that decides where the cup ends up, and we will never compete with your brand.</p>
           <h2 className="t-page mt-12">Why the name.</h2>
           <p className="mt-4">A cup you use for twenty minutes should be gone a few months later, not sitting around for two hundred years. Everything we sell is made from material certified to break down in a home compost pile, which is the only kind of composting most people actually have. That is what made to disappear means, and the certifications page is the whole claim.</p>
+          </div>
+          {breakdowns ? (
+            <div className="md:pt-2">
+              <PostImage post={breakdowns} sizes="(min-width: 1120px) 380px, (min-width: 768px) 36vw, 100vw" className="mx-auto max-w-[380px] md:ml-auto md:mr-0" />
+            </div>
+          ) : null}
         </Reveal>
 
         {/* Victoria first, with the lookout photo wide beneath it */}

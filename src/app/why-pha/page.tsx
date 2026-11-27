@@ -36,6 +36,9 @@ const FAQ: [string, string][] = [
 export default function WhyPhaPage() {
   const sources = ARTICLES.find((a) => a.slug === "pha-vs-pla")?.sources ?? [];
   const lining = post("05");
+  const conditions = post("g08");
+  const flatWhite = post("g07");
+  const yourEx = post("g04");
   return (
     <div className="mx-auto max-w-7xl px-4 pb-8">
       <PageHeader eyebrow="Why PHA" title={<>Why most &ldquo;compostable&rdquo; cups aren&rsquo;t.</>} description="Every paper cup has a thin lining on the inside so it holds liquid. That lining decides what the cup really is, and where it ends up. Here is the whole thing in plain words." />
@@ -56,6 +59,7 @@ export default function WhyPhaPage() {
             <h2 className="t-page">What PLA is.</h2>
             <p className="mt-4">PLA is made from plant sugar, usually corn or sugar cane, which is fermented and then turned into a plastic. It is the lining in most cups that say compostable on the side.</p>
             <p className="mt-3">PLA only breaks down when it is kept at around 58 °C for weeks, which happens inside an industrial compost facility and not in a backyard pile or on the side of the road. <Claim verified={false}>Many facilities will not take cups at all, so a PLA cup usually goes to the dump.</Claim></p>
+            {conditions ? <PostImage post={conditions} sizes="(min-width: 768px) 40vw, 100vw" className="mt-6 max-w-md" /> : null}
           </Reveal>
 
           <Reveal as="section">
@@ -71,6 +75,7 @@ export default function WhyPhaPage() {
               <PlaVsPha compact />
             </div>
             {SHOW_UNVERIFIED ? <p className="mt-3 text-[13px] text-stone">Rows with a dashed outline are waiting on a source and do not show in production.</p> : null}
+            {flatWhite ? <PostImage post={flatWhite} sizes="(min-width: 768px) 40vw, 100vw" className="mt-6 max-w-md" /> : null}
           </Reveal>
 
           <Reveal as="section">
@@ -81,6 +86,7 @@ export default function WhyPhaPage() {
                 How to compost it, step by step →
               </Link>
             </p>
+            {yourEx ? <PostImage post={yourEx} sizes="(min-width: 768px) 40vw, 100vw" className="mt-6 max-w-md" /> : null}
           </Reveal>
 
           <Reveal as="section">

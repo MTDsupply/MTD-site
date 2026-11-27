@@ -76,6 +76,9 @@ export default async function HomePage() {
     "then-what": <>Most paper cups are lined with a thin layer of plastic so they hold liquid. That plastic is why they can&rsquo;t go in the compost, so they end up in the garbage. Or on Fort Street.</>,
   };
   const lookout = post("10");
+  const hereToday = post("g03");
+  const everyCup = post("g09");
+  const mainCharacter = post("g05");
   // "Every takeaway cup in Victoria, made to disappear." | "Then the rest of Canada."
   const missionHalves = (() => {
     const i = LINES.mission.indexOf(". ");
@@ -144,9 +147,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6.3 watch it disappear: the one dark band and the clip. */}
+      {/* 6.3 watch it disappear: the one dark band, the clip, and "Here today. Gone later." beside it. */}
       <section id="disappear" className="bleed band-moss mt-16 scroll-mt-20 md:mt-24" aria-labelledby="disappear-h">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-16 md:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.1fr_1fr_1fr] md:items-center md:gap-10 md:py-24">
           <Reveal>
             <h2 id="disappear-h" className="t-section max-w-[9ch]">
               No cup left <span className="hl">behind.</span>
@@ -164,32 +167,50 @@ export default async function HomePage() {
           <div className="mx-auto w-full max-w-[460px]">
             <DecomposeVideo mp4="/media/decompose.mp4" webm="/media/decompose.webm" poster="/media/decompose-poster.jpg" />
           </div>
+          {hereToday ? (
+            <div className="mx-auto w-full max-w-[460px]">
+              <PostImage post={hereToday} sizes="(min-width: 768px) 30vw, 100vw" className="!bg-moss" />
+            </div>
+          ) : null}
         </div>
       </section>
 
-      {/* 6.4 PLA vs PHA, the 15-second version. */}
+      {/* 6.4 PLA vs PHA, the 15-second version, with "I'm compostable. Every cup, ever." beside the table. */}
       <section className="mt-16 md:mt-24" aria-labelledby="pla-pha">
-        <Reveal>
-          <h2 id="pla-pha" className="t-section max-w-[22ch]">
-            PLA vs PHA. The 15-second version.
-          </h2>
-        </Reveal>
-        <Reveal className="mt-8">
-          <PlaVsPha />
-        </Reveal>
-        <p className="mt-5 text-[16px]">
-          <Link href="/why-pha" className="font-bold underline underline-offset-4">
-            The full explanation &rarr;
-          </Link>
-        </p>
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr] md:items-start md:gap-14">
+          <div>
+            <Reveal>
+              <h2 id="pla-pha" className="t-section max-w-[16ch]">
+                PLA vs PHA. The 15-second version.
+              </h2>
+            </Reveal>
+            <Reveal className="mt-8">
+              <PlaVsPha />
+            </Reveal>
+            <p className="mt-5 text-[16px]">
+              <Link href="/why-pha" className="font-bold underline underline-offset-4">
+                The full explanation &rarr;
+              </Link>
+            </p>
+          </div>
+          {everyCup ? (
+            <Reveal className="md:pt-2">
+              <PostImage post={everyCup} sizes="(min-width: 1120px) 400px, (min-width: 768px) 36vw, 100vw" className="mx-auto max-w-[420px]" />
+            </Reveal>
+          ) : null}
+        </div>
       </section>
 
-      {/* 6.5 for cafés: calm, the cup-base image, no campaign photo. */}
+      {/* 6.5 for cafés: "Main character. Short lifespan." (the base mark held up to the sky) beside the pitch. */}
       <section className="mt-16 grid gap-8 md:mt-24 md:grid-cols-2 md:items-center md:gap-14" aria-labelledby="cafes-h">
         <Reveal>
-          <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
-            <Image src={v("/media/cup-sky-trees.jpg")} alt="A hand holding a cup up to the sky, base first, with the small made to disappear mark on the bottom" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-          </div>
+          {mainCharacter ? (
+            <PostImage post={mainCharacter} sizes="(min-width: 768px) 50vw, 100vw" />
+          ) : (
+            <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
+              <Image src={v("/media/cup-sky-trees.jpg")} alt="A hand holding a cup up to the sky, base first, with the small made to disappear mark on the bottom" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+            </div>
+          )}
         </Reveal>
         <Reveal>
           <p className="t-label">For cafés</p>

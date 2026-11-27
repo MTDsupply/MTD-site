@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getCatalog } from "@/lib/catalog/queries";
 import { CatalogGrid } from "@/components/CatalogGrid";
 import { sharedPhoto } from "@/lib/catalog/assets";
+import { post } from "@/data/posts";
 import { Reveal } from "@/components/Reveal";
 import { money, unitMoney, count } from "@/lib/format";
 import { pageMeta, breadcrumbLd, itemListLd } from "@/lib/seo";
@@ -54,6 +55,9 @@ export default async function ProductsPage() {
               ? { src: sharedPhoto("life-counter")!, alt: "A lidded cup on a café counter beside a croissant", line: "Paper with a PHA lining. When the coffee is done, the cup and lid go in the compost with the grounds.", href: "/why-pha" }
               : undefined
           }
+          closers={[post("g14"), post("g11")]
+            .filter((p): p is NonNullable<typeof p> => !!p)
+            .map((p, i) => ({ src: p.src, alt: p.alt, line: p.headline, href: i === 0 ? "/cafes" : "/why-pha", contain: true }))}
         />
       </Suspense>
 

@@ -9,7 +9,7 @@ import { ComingSoonTile } from "./ComingSoonTile";
 import { RevealGroup } from "./Reveal";
 
 /** A lifestyle photograph that takes one or two cells of the product grid. */
-export type FeaturedTile = { src: string; alt: string; line: string; href: string; span?: 1 | 2 };
+export type FeaturedTile = { src: string; alt: string; line: string; href: string; span?: 1 | 2; /** Show the whole image on paper instead of filling the cell (the campaign posters). */ contain?: boolean };
 
 /** The five things that are true of every product, on a hairline strip under the filters. */
 const FACTS = ["Paper cups with a PHA lining, PHA lids", "100% certified home-compostable material", "Certified by TÜV Austria", "One lid fits all three cups", "Cases of 1,000 for cafés"];
@@ -26,7 +26,7 @@ function Tick() {
 function LifestyleTile({ tile, priority = false }: { tile: FeaturedTile; priority?: boolean }) {
   return (
     <Link href={tile.href} aria-label={tile.line} className="featured-tile zoom-on-hover relative block h-full min-h-[240px] overflow-hidden">
-      <Image src={tile.src} alt={tile.alt} fill sizes={tile.span === 2 ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, 50vw"} className="object-cover" priority={priority} />
+      <Image src={tile.src} alt={tile.alt} fill sizes={tile.span === 2 ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, 50vw"} className={tile.contain ? "object-contain" : "object-cover"} priority={priority} />
     </Link>
   );
 }
