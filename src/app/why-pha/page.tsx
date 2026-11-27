@@ -155,8 +155,9 @@ export default function WhyPhaPage() {
           </Reveal>
         </div>
 
-        <aside className="md:sticky md:top-24 md:self-start">
-          <div className="mb-4">
+        <aside className="md:self-start">
+          {/* Sized from the viewport height so the whole 9:16 frame is on screen at once (user, 2026-11-27). */}
+          <div className="mb-4 md:max-w-[calc((100vh-9rem)*9/16)]">
             <ClipRow items={[LIED_TO]} cols={1} label="Sulli on the word compostable" />
           </div>
           <div className="band-moss p-4">
