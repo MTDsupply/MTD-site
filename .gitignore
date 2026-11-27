@@ -49,3 +49,6 @@ supabase/.temp/
 # Raw campaign photos and phone assets dropped in by the founders; compressed copies live in public/media/posts
 website photos/
 website assets/
+
+# Phone clip originals (the site serves the encoded copies in public/media/interviews)
+docs/brand/interviews/*.mp4

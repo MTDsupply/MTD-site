@@ -29,6 +29,12 @@ export const LIED_TO: Clip = { id: "lied-to", title: "Listen up, coffee", line: 
 /** Jack, with pliers and a lighter, setting the lining from a paper cup on fire. */
 export const LINING: Clip = { id: "lining", title: "Jack", line: "Pulls the lining out of a paper cup and lights it.", mp4: "/media/interviews/lining.mp4", poster: "/media/interviews/lining.jpg", seconds: 26 };
 
+/** Jack walking fifteen pamphlets around downtown Victoria's cafés (captions burnt in; the old end card trimmed). */
+export const PAMPHLETS: Clip = { id: "pamphlets", title: "Jack", line: "Fifteen pamphlets, one afternoon downtown. If your café was closed, this is the pamphlet.", mp4: "/media/interviews/pamphlets.mp4", poster: "/media/interviews/pamphlets.jpg", seconds: 34 };
+
+/** Jack on the beach: "Buy our cups." Eleven seconds, the whole pitch. */
+export const PLEASE: Clip = { id: "please", title: "Jack", line: "The whole pitch, in eight seconds.", mp4: "/media/interviews/please.mp4", poster: "/media/interviews/please.jpg", seconds: 8 };
+
 /** The ones we could not leave out: Sulli eating the lining, Jack on the dock, Jack by the hedge. */
 export const OUTTAKES: Clip[] = [
   { id: "garden", title: "Sulli", line: "Eats the lining.", mp4: "/media/interviews/garden.mp4", poster: "/media/interviews/garden.jpg", seconds: 17 },

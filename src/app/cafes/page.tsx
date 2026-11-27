@@ -8,6 +8,8 @@ import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { Claim, SHOW_UNVERIFIED } from "@/components/Claim";
 import { CafeInquiryForm } from "@/components/CafeInquiryForm";
+import { ClipRow } from "@/components/ClipRow";
+import { PAMPHLETS, PLEASE } from "@/data/clips";
 import { QUOTE_KINDS, type QuoteKind } from "@/lib/quote-kinds";
 import { money, unitMoney, count } from "@/lib/format";
 import { hasVolumeTier, BULK_MIN_UNITS, PRINT_MIN_UNITS } from "@/lib/pricing";
@@ -103,6 +105,22 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
         </div>
       </section>
 
+      {/* We came by: Jack and the pamphlets (the two clips the founders added on 2026-11-26 live on this page). */}
+      <section className="mt-16 grid gap-8 md:mt-24 md:grid-cols-[1fr_380px] md:items-center md:gap-14">
+        <Reveal>
+          <h2 className="t-section max-w-[10ch]">We came by.</h2>
+          <p className="mt-5 max-w-[44ch] text-[17px] leading-[1.5]">Before this page existed, Jack printed fifteen pamphlets and walked them around downtown. Twelve made it through the door. The other shops were closed, so here is the pamphlet, and the form below is the door.</p>
+          <p className="mt-6">
+            <a href="#inquiry" className="btn btn-primary">
+              Switch your café
+            </a>
+          </p>
+        </Reveal>
+        <div className="mx-auto w-full max-w-[380px]">
+          <ClipRow items={[PAMPHLETS]} cols={1} label="Jack and the pamphlets" />
+        </div>
+      </section>
+
       <section className="mt-16 md:mt-24">
         <Reveal>
           <h2 className="t-section">What it costs.</h2>
@@ -168,17 +186,22 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
           </h2>
           <p className="mt-4 max-w-[48ch] text-[17px] leading-[1.5]">Tell us about the café and we reply within a day. No contract, no sales call, just a price and a date.</p>
         </Reveal>
-        <div className="mt-6">
-          <Suspense fallback={<CafeInquiryForm />}>
-            <InquiryWithPreset searchParams={searchParams} />
-          </Suspense>
+        <div className="mt-6 grid gap-10 md:grid-cols-[1fr_300px] md:items-start md:gap-14">
+          <div>
+            <Suspense fallback={<CafeInquiryForm />}>
+              <InquiryWithPreset searchParams={searchParams} />
+            </Suspense>
+            <p className="mt-4 text-[14px] text-stone">
+              Rather email?{" "}
+              <a href={`mailto:${site.email}`} className="font-bold text-ink underline underline-offset-4">
+                {site.email}
+              </a>
+            </p>
+          </div>
+          <div className="mx-auto w-full max-w-[300px] md:pt-2">
+            <ClipRow items={[PLEASE]} cols={1} label="Jack, the whole pitch" />
+          </div>
         </div>
-        <p className="mt-4 text-[14px] text-stone">
-          Rather email?{" "}
-          <a href={`mailto:${site.email}`} className="font-bold text-ink underline underline-offset-4">
-            {site.email}
-          </a>
-        </p>
       </section>
 
       <JsonLd
