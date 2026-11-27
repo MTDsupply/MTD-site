@@ -16,6 +16,7 @@ import { Wordmark } from "@/components/Wordmark";
 import { PosterWall } from "@/components/PosterWall";
 import { ClipRow } from "@/components/ClipRow";
 import { INTERVIEWS, OUTTAKES } from "@/data/clips";
+import { SURVEY } from "@/data/site";
 import { CAFES, CAFES_MIN, CAFES_SWITCHED, FOUNDERS, FOUNDER_VIDEO, LINES } from "@/data/site";
 import { post, RENDERABLE, TASTES_NICE_POSTER, THEN_WHAT_POSTER } from "@/data/posts";
 import { v } from "@/lib/asset-version";
@@ -128,9 +129,17 @@ export default async function HomePage() {
             <h2 id="asked-h" className="t-section max-w-[9ch]">
               We asked Victoria.
             </h2>
-            <p className="mt-6 max-w-[38ch] text-[18px] leading-[1.45]">One sign. One cooler of freezies. Four questions. Would you pay 15&cent; more for a cup that composts at home?</p>
-            <p className="mt-4 max-w-[38ch] text-[18px] leading-[1.45]">Victoria said yes. Then asked for a freezie. So this is not us telling you what the city wants. This is the city telling you.</p>
-            <p className="mt-4 max-w-[38ch] text-[14px] leading-[1.5] text-stone">Tap a clip. Sound on.</p>
+            <p className="mt-6 max-w-[38ch] text-[18px] leading-[1.45]">Before we ordered a single case we stood on the Inner Harbour with a sign, a cooler of freezies and one question: would you pay 15&cent; more for your coffee if the cup composted at home and had no microplastics?</p>
+            <p className="mt-4 max-w-[38ch] text-[18px] leading-[1.45]">167 people answered. 98% said yes. Then asked for a freezie. So this is not us telling you what the city wants. This is the city telling you.</p>
+            <ul className="mt-6 grid max-w-[38ch] grid-cols-3 gap-4 border-t border-line pt-4" aria-label="What 167 people said">
+              {SURVEY.map(([n, label]) => (
+                <li key={label}>
+                  <p className="text-[28px] font-bold leading-none tracking-[-0.03em] tnum md:text-[32px]">{n}%</p>
+                  <p className="mt-1.5 text-[13px] leading-[1.4] text-stone">{label}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 max-w-[38ch] text-[14px] leading-[1.5] text-stone">Tap a clip. Sound on.</p>
           </Reveal>
           <ClipRow items={INTERVIEWS} cols={3} label="Street interviews" />
         </div>

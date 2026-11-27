@@ -34,6 +34,14 @@ export const LINES = {
   madeIn: "Made in Victoria, BC. Made to Disappear Packaging Ltd.",
 };
 
+/** The Inner Harbour survey (summer 2026): 167 people, one question. Carried over from the earlier home page. */
+export const SURVEY_N = 167;
+export const SURVEY: [number, string][] = [
+  [98, "yes, if the cup did both"],
+  [90, "yes, for a cup that composts at home"],
+  [87, "yes, for a cup with no microplastics"],
+];
+
 /** Cups a week, for the café inquiry form (brief, section 7). */
 export const CUPS_PER_WEEK = ["Under 250", "250 to 500", "500 to 1,000", "1,000 to 2,500", "2,500 to 5,000", "More than 5,000"];
 
