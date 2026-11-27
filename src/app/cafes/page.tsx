@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { getCatalog } from "@/lib/catalog/queries";
 import { site } from "@/lib/site";
@@ -9,10 +8,9 @@ import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { Claim, SHOW_UNVERIFIED } from "@/components/Claim";
 import { CafeInquiryForm } from "@/components/CafeInquiryForm";
-import { CostCalculator } from "@/components/CostCalculator";
 import { QUOTE_KINDS, type QuoteKind } from "@/lib/quote-kinds";
 import { money, unitMoney, count } from "@/lib/format";
-import { bulkCasePrice, hasVolumeTier, BULK_MIN_UNITS, PRINT_MIN_UNITS } from "@/lib/pricing";
+import { hasVolumeTier, BULK_MIN_UNITS, PRINT_MIN_UNITS } from "@/lib/pricing";
 import { LINES } from "@/data/site";
 import { v } from "@/lib/asset-version";
 
@@ -34,7 +32,7 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
   const cheapest = cups.length ? Math.min(...cups.map((p) => p.unitPrice)) : null;
 
   const faq: [string, string][] = [
-    ["Price?", `${cheapest != null ? `From ${unitMoney(cheapest)} a cup by the case of 1,000` : "By the case of 1,000"}${lid ? `, and ${unitMoney(lid.unitPrice)} a lid` : ""}.${volume ? ` Order ${count(BULK_MIN_UNITS)} cups at once and every case of cups drops a cent.` : ""} The table below has every number. Prices in CAD before tax.`],
+    ["Price?", `${cheapest != null ? `From ${unitMoney(cheapest)} a cup by the case of 1,000` : "By the case of 1,000"}${lid ? `, and ${unitMoney(lid.unitPrice)} a lid` : ""}.${volume ? ` Order ${count(BULK_MIN_UNITS)} cups at once and every case of cups drops a cent.` : ""} The table above has every number.`],
     ["Minimum order?", "One case of 1,000. No contract, no commitment to the next one. If you want to run them on your machines first, ask for a sample pack and we send it free."],
     ["Can I still put my logo on the cup?", `Yes, and please do. Your brand on the side, ours small on the base. Printed runs start at ${count(PRINT_MIN_UNITS)} cups and we send a proof before anything is made. Under that, the cups come plain white and you keep using your sleeves and stamps.`],
     ["Lead time?", `${catalog.categories.find((c) => c.slug === "cups")?.restockWhen ? `We are taking orders now for ${catalog.categories.find((c) => c.slug === "cups")?.restockWhen} delivery.` : "Cases ship from stock."} We tell you the date before you pay.`],
@@ -108,44 +106,40 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
       <section className="mt-16 md:mt-24">
         <Reveal>
           <h2 className="t-section">What it costs.</h2>
-          <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.5]">One price by the case{volume ? `, and a cent less on every case of cups once an order reaches ${count(BULK_MIN_UNITS)} cups` : ""}. Put in roughly how many cups you go through a month and see the month.</p>
+          <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.5]">
+            By the case of 1,000.{volume ? ` Order ${count(BULK_MIN_UNITS)} cups at once and every case of cups drops a cent.` : ""} Prices in CAD before tax.
+          </p>
         </Reveal>
-        <div className="mt-8">
-          <CostCalculator cups={cups} lid={lid} />
-        </div>
-        <div className="mt-10 overflow-x-auto">
-          <table className="price-table w-full text-sm">
+        <div className="mt-8 overflow-x-auto">
+          <table className="price-table w-full text-[16px]">
             <thead>
               <tr>
-                <th>SKU</th>
                 <th>Product</th>
-                <th className="num">Case</th>
-                <th className="num">Per case</th>
-                <th className="num">Per unit</th>
-                {volume ? <th className="num">Per unit, {count(BULK_MIN_UNITS)}+ cups</th> : null}
+                <th className="num">Per case of 1,000</th>
+                <th className="num">Per cup</th>
+                {volume ? <th className="num">{count(BULK_MIN_UNITS)}+ cups</th> : null}
               </tr>
             </thead>
             <tbody>
               {live.map((p) => (
                 <tr key={p.sku}>
-                  <td className="sku">{p.sku}</td>
-                  <td>{p.name}</td>
-                  <td className="num">{count(p.caseCount)}</td>
+                  <td className="wrap font-bold">{p.name}</td>
                   <td className="num">{money(p.casePrice)}</td>
                   <td className="num">{unitMoney(p.unitPrice)}</td>
-                  {volume ? <td className="num">{p.bulkUnitPrice != null ? <>{unitMoney(p.bulkUnitPrice)} <span className="text-stone">({money(bulkCasePrice(p) ?? 0)} a case)</span></> : unitMoney(p.unitPrice)}</td> : null}
+                  {volume ? <td className="num">{p.bulkUnitPrice != null ? unitMoney(p.bulkUnitPrice) : <span className="text-stone">one price</span>}</td> : null}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-[13px] text-stone">
-          Prices in CAD before tax. Download the{" "}
-          <a href="/price-list.pdf" className="underline underline-offset-4">
-            one-page price list (PDF)
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px]">
+          <a href="#inquiry" className="font-bold underline underline-offset-4">
+            Ask for a quote →
           </a>
-          .
-        </p>
+          <a href="/price-list.pdf" className="underline underline-offset-4">
+            Price list (PDF)
+          </a>
+        </div>
       </section>
 
       <section className="mt-16 md:mt-24">
