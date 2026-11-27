@@ -57,7 +57,6 @@ export default async function HomePage() {
     "05": <>Every paper cup has a thin lining so it holds liquid. In most cups it is plastic. So the cup ends up in the dump. Or on Fort Street.</>,
   };
   const street = [post("08"), post("09")].filter((p): p is NonNullable<typeof p> => !!p);
-  const lookout = post("10");
 
   return (
     <div className="mx-auto max-w-7xl px-4">
@@ -254,19 +253,19 @@ export default async function HomePage() {
         </RevealGroup>
       </section>
 
-      {/* 6.8 founders: text and the portraits, with the lookout photo in the slot the founder video will take. */}
+      {/* 6.8 founders: text, then the two portraits large; the founder video takes the right column once it exists. */}
       <section className="mt-16 md:mt-24" aria-labelledby="founders-h">
-        <div className="grid gap-10 md:grid-cols-2 md:items-start md:gap-14">
+        <div className={`grid gap-10 ${FOUNDER_VIDEO ? "md:grid-cols-2 md:items-start md:gap-14" : ""}`}>
           <Reveal>
             <h2 id="founders-h" className="t-section max-w-[9ch]">
               Two locals. One cup problem.
             </h2>
             <p className="mt-6 max-w-[42ch] text-[18px] leading-[1.45]">{LINES.founders}</p>
-            <ul className="mt-8 grid grid-cols-2 gap-4">
+            <ul className={`mt-8 grid grid-cols-2 gap-4 ${FOUNDER_VIDEO ? "" : "md:gap-6 lg:max-w-4xl"}`}>
               {FOUNDERS.map((f) => (
                 <li key={f.name}>
                   <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
-                    <Image src={f.photo} alt={f.alt} fill quality={90} sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" style={{ filter: "grayscale(1) contrast(1.05)" }} />
+                    <Image src={f.photo} alt={f.alt} fill quality={90} sizes={FOUNDER_VIDEO ? "(min-width: 768px) 25vw, 50vw" : "(min-width: 1120px) 440px, (min-width: 768px) 40vw, 50vw"} className="object-cover" style={{ filter: "grayscale(1) contrast(1.05)" }} />
                   </div>
                   <p className="mt-2 text-[15px] font-bold">
                     {f.first}, {f.age}
@@ -277,21 +276,15 @@ export default async function HomePage() {
             </ul>
             <p className="mt-6">
               <Link href="/about" className="font-bold underline underline-offset-4">
-                Our story →
+                Our story &rarr;
               </Link>
             </p>
           </Reveal>
-          <div>
-            {FOUNDER_VIDEO ? (
+          {FOUNDER_VIDEO ? (
+            <div>
               <DecomposeVideo mp4={FOUNDER_VIDEO.mp4} webm={FOUNDER_VIDEO.webm} poster={FOUNDER_VIDEO.poster} className="!bg-paper-light" />
-            ) : lookout ? (
-              <PostImage post={lookout} sizes="(min-width: 1120px) 540px, (min-width: 768px) 50vw, 100vw" />
-            ) : (
-              <div className="flex aspect-[4/5] items-end border border-line bg-paper-light p-4">
-                <p className="text-[13px] font-bold uppercase tracking-[0.15em]">Founder video coming.</p>
-              </div>
-            )}
-          </div>
+            </div>
+          ) : null}
         </div>
       </section>
 
