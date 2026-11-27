@@ -89,7 +89,7 @@ export function productFaq(p: Product, catalog: Catalog): [string, string][] {
   } else if (partners.length) {
     out.push([`Which cups does the ${lc(p.name)} fit?`, `The ${list(partners.map((x) => x.size))} hot cups. ${p.specs.rimDiameter ? `Rim: ${p.specs.rimDiameter}.` : ""}`.trim()]);
   }
-  out.push([`How much does the ${lc(p.name)} cost?`, price]);
+  out.push([`How much ${p.categorySlug === "straws" ? "do" : "does"} the ${lc(p.name)} cost?`, price]);
   if (p.categorySlug === "straws") {
     out.push([`Can the ${lc(p.name)} go in a home compost pile?`, `Yes, they are bamboo, so you can snap them up and bury them in the pile with your food scraps.`]);
     out.push([`What are the ${lc(p.name)} made of?`, `Bamboo${p.specs.length ? `, and each one is about ${p.specs.length} long` : ""}.`]);
