@@ -17,7 +17,7 @@ import { PosterWall } from "@/components/PosterWall";
 import { ClipRow } from "@/components/ClipRow";
 import { INTERVIEWS, OUTTAKES } from "@/data/clips";
 import { CAFES, CAFES_MIN, CAFES_SWITCHED, FOUNDERS, FOUNDER_VIDEO, LINES } from "@/data/site";
-import { post, RENDERABLE } from "@/data/posts";
+import { post, RENDERABLE, THEN_WHAT_POSTER } from "@/data/posts";
 import { v } from "@/lib/asset-version";
 
 export const metadata = pageMeta({
@@ -45,8 +45,8 @@ export default async function HomePage() {
   const comingSoon = sorted.filter((c) => c.status !== "live");
   const showCounter = CAFES_SWITCHED >= CAFES_MIN;
 
-  // Then what? The city has a problem; drink it, then wonder; then the lining answers the question.
-  const problem = [post("01"), post("02"), post("05")].filter((p): p is NonNullable<typeof p> => !!p);
+  // Then what? The city has a problem; drink it, then wonder; then the pile (Greg's poster stands in for 05 here, user 2026-11-26).
+  const problem = [post("01"), post("02"), THEN_WHAT_POSTER].filter((p): p is NonNullable<typeof p> => !!p);
   const captions: Record<string, React.ReactNode> = {
     "01": (
       <>
@@ -59,7 +59,7 @@ export default async function HomePage() {
         {SHOW_UNVERIFIED ? null : " Most need an industrial facility to break down."}
       </>
     ),
-    "05": <>Every paper cup has a thin lining so it holds liquid. In most cups it is plastic. So the cup ends up in the dump. Or on Fort Street.</>,
+    "then-what": <>Every paper cup has a thin lining so it holds liquid. In most cups it is plastic. So the cup ends up in the dump. Or on Fort Street.</>,
   };
   const lookout = post("10");
   const street = [post("08"), post("09")].filter((p): p is NonNullable<typeof p> => !!p);
@@ -228,7 +228,7 @@ export default async function HomePage() {
             ) : (
               <Reveal>
                 <p className="t-label md:!text-paper/80">The plan</p>
-                <h2 id="mission" className="t-section mt-3 max-w-[16ch] md:max-w-[11ch] md:!text-paper md:text-[clamp(28px,2.6vw,44px)]">
+                <h2 id="mission" className="t-section mt-3 max-w-[16ch] md:max-w-[11ch] md:!text-paper md:!text-[clamp(28px,2.6vw,44px)]">
                   {LINES.mission}
                 </h2>
               </Reveal>

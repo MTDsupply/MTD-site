@@ -48,3 +48,10 @@ export function post(id: string): Post | null {
 }
 
 export const RENDERABLE = POSTS.filter(canRender);
+
+/**
+ * Greg's "Then what?" poster (the pile of dumped cups against a brick wall, docs/brand/greg/then-what-IMG_1426.jpeg).
+ * Not one of the twelve, so it is not in POSTS and never on the wall; the home problem row uses it in place of 05 at the
+ * user's request (2026-11-26).
+ */
+export const THEN_WHAT_POSTER: Post = { id: "then-what", src: "/media/posts/then-what-poster.jpg", ratio: "4/5", headline: "THEN WHAT?", alt: 'A pile of used paper coffee cups, lids and a torn cardboard box dumped against a brick wall. Text: "Then what?"', hasMembersOfPublic: false, consentConfirmed: true };
