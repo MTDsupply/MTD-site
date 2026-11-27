@@ -360,11 +360,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6.9b from the street: every post that may render, pasted on the wall. */}
+      {/* 6.9b around Victoria: every post that may render, pasted on the wall (the heading was "From the street." until 2026-11-27). */}
       <section className="mt-16 md:mt-24" aria-labelledby="street-h">
         <Reveal>
           <h2 id="street-h" className="t-section max-w-[10ch]">
-            From the <span className="hl">street.</span>
+            Around <span className="hl">Victoria.</span>
           </h2>
         </Reveal>
         <div className="mt-8">
