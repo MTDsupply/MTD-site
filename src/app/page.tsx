@@ -103,8 +103,7 @@ export default async function HomePage() {
       <section className="mt-16 md:mt-24" aria-labelledby="asked-h">
         <div className="grid gap-8 md:grid-cols-[1fr_2fr] md:items-center md:gap-14">
           <Reveal>
-            <p className="t-label">Market research</p>
-            <h2 id="asked-h" className="t-section mt-3 max-w-[9ch]">
+            <h2 id="asked-h" className="t-section max-w-[9ch]">
               We asked Victoria.
             </h2>
             <p className="mt-6 max-w-[38ch] text-[18px] leading-[1.45]">One sign. One cooler of freezies. Four questions. Would you pay 15&cent; more for a cup that composts at home?</p>
