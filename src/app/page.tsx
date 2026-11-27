@@ -56,7 +56,6 @@ export default async function HomePage() {
     ),
     "05": <>Every paper cup has a thin lining so it holds liquid. In most cups it is plastic. So the cup ends up in the dump. Or on Fort Street.</>,
   };
-  const boiled = post("06");
   const street = [post("08"), post("09")].filter((p): p is NonNullable<typeof p> => !!p);
   const lookout = post("10");
   const closing = post("11");
@@ -137,34 +136,21 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6.4 PLA vs PHA, the 15-second version, with the boiling test beside it. */}
+      {/* 6.4 PLA vs PHA, the 15-second version. */}
       <section className="mt-16 md:mt-24" aria-labelledby="pla-pha">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr] md:items-start md:gap-14">
-          <div>
-            <Reveal>
-              <h2 id="pla-pha" className="t-section max-w-[16ch]">
-                PLA vs PHA. The 15-second version.
-              </h2>
-            </Reveal>
-            <Reveal className="mt-8">
-              <PlaVsPha />
-            </Reveal>
-            <p className="mt-5 text-[16px]">
-              <Link href="/why-pha" className="font-bold underline underline-offset-4">
-                The full explanation &rarr;
-              </Link>
-            </p>
-          </div>
-          {boiled ? (
-            <Reveal className="md:pt-2">
-              <PostImage post={boiled} sizes="(min-width: 1120px) 400px, (min-width: 768px) 36vw, 100vw" className="mx-auto max-w-[420px]" />
-              <p className="mx-auto mt-3 max-w-[420px] text-[15px] leading-[1.5]">
-                Hot cups, built for hot coffee. The difference is what happens after.{" "}
-                <Claim verified={false}>We test our own cups. Hot coffee, boiling water, the lot.</Claim>
-              </p>
-            </Reveal>
-          ) : null}
-        </div>
+        <Reveal>
+          <h2 id="pla-pha" className="t-section max-w-[22ch]">
+            PLA vs PHA. The 15-second version.
+          </h2>
+        </Reveal>
+        <Reveal className="mt-8">
+          <PlaVsPha />
+        </Reveal>
+        <p className="mt-5 text-[16px]">
+          <Link href="/why-pha" className="font-bold underline underline-offset-4">
+            The full explanation &rarr;
+          </Link>
+        </p>
       </section>
 
       {/* 6.5 for cafés: calm, the cup-base image, no campaign photo. */}
