@@ -12,6 +12,7 @@ import { DecomposeVideo } from "@/components/DecomposeVideo";
 import { NotifyForm } from "@/components/NotifyForm";
 import { PlaVsPha } from "@/components/PlaVsPha";
 import { PostImage } from "@/components/PostImage";
+import { Wordmark } from "@/components/Wordmark";
 import { PosterWall } from "@/components/PosterWall";
 import { StreetInterviews } from "@/components/StreetInterviews";
 import { INTERVIEWS } from "@/data/interviews";
@@ -44,7 +45,6 @@ export default async function HomePage() {
   const comingSoon = sorted.filter((c) => c.status !== "live");
   const showCounter = CAFES_SWITCHED >= CAFES_MIN;
 
-  const hero = post("01");
   // Then what? Drink it, then wonder; then the lining answers the question.
   const problem = [post("02"), post("05")].filter((p): p is NonNullable<typeof p> => !!p);
   const captions: Record<string, React.ReactNode> = {
@@ -56,30 +56,29 @@ export default async function HomePage() {
     ),
     "05": <>Every paper cup has a thin lining so it holds liquid. In most cups it is plastic. So the cup ends up in the dump. Or on Fort Street.</>,
   };
-  const bottom = post("04");
   const boiled = post("06");
   const street = [post("08"), post("09")].filter((p): p is NonNullable<typeof p> => !!p);
-  const scrap = { big: post("07"), mid: post("10"), small: post("03") };
+  const lookout = post("10");
   const closing = post("11");
 
   return (
     <div className="mx-auto max-w-7xl px-4">
-      {/* 6.1 hero: photo 01 carries the headline and fills the hero height, whole, edge to edge on the left; the h1 is for readers and search. */}
-      <section className="hero-in bleed grid md:min-h-[calc(100dvh-72px)] md:grid-cols-[auto_1fr]">
-        <h1 className="sr-only">{LINES.cupProblem}</h1>
-        {hero ? <PostImage post={hero} sizes="(min-width: 768px) 80vh, 100vw" priority quality={65} className="hero-fig w-full md:h-[calc(100dvh-72px)] md:max-h-[1000px] md:w-auto md:max-w-[60vw]" /> : null}
-        <div className="flex items-center bg-paper-light px-4 py-10 md:px-12 md:py-16 lg:px-20">
-          <div>
-            <p className="max-w-[26ch] text-[20px] leading-[1.4] md:text-[26px] lg:text-[30px]">{LINES.heroSub}</p>
-            <div className="mt-7 flex flex-wrap gap-3 md:mt-10">
-              <Link href="/cafes#inquiry" className="btn btn-primary btn-lg">
-                Switch your café
-              </Link>
-              <a href="#disappear" className="btn btn-outline btn-lg">
-                Watch it disappear
-              </a>
-            </div>
-          </div>
+      {/* 6.1 hero (brief, section 6.1): the headline fills the width, the highlighter under the last line, two buttons, the logo bottom-left. Photo 01 lives on the wall and in the share image. */}
+      <section className="hero-in relative flex min-h-[calc(100dvh-72px)] flex-col justify-center py-10 md:py-16">
+        <h1 className="t-hero max-w-[11ch]">
+          The Garden City has a cup <span className="hl">problem.</span>
+        </h1>
+        <p className="mt-10 max-w-[40ch] text-[18px] leading-[1.45] md:text-[21px]">{LINES.heroSub}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/cafes#inquiry" className="btn btn-primary btn-lg">
+            Switch your café
+          </Link>
+          <a href="#disappear" className="btn btn-outline btn-lg">
+            Watch it disappear
+          </a>
+        </div>
+        <div className="mt-auto pt-12">
+          <Wordmark className="h-5" />
         </div>
       </section>
 
@@ -102,7 +101,7 @@ export default async function HomePage() {
 
       {/* 6.2b we asked Victoria: the street interviews, with the city doing the talking. */}
       <section className="mt-16 md:mt-24" aria-labelledby="asked-h">
-        <div className="grid gap-8 md:grid-cols-[1fr_2fr] md:gap-14">
+        <div className="grid gap-8 md:grid-cols-[1fr_2fr] md:items-center md:gap-14">
           <Reveal>
             <p className="t-label">Market research</p>
             <h2 id="asked-h" className="t-section mt-3 max-w-[9ch]">
@@ -116,9 +115,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6.3 watch it disappear: the one dark band, the clip, and the cup with no bottom beside it. */}
+      {/* 6.3 watch it disappear: the one dark band and the clip. */}
       <section id="disappear" className="bleed band-moss mt-16 scroll-mt-20 md:mt-24" aria-labelledby="disappear-h">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.1fr_1fr_1fr] md:items-center md:gap-10 md:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-16 md:py-24">
           <Reveal>
             <h2 id="disappear-h" className="t-section max-w-[9ch]">
               No cup left <span className="hl">behind.</span>
@@ -136,12 +135,6 @@ export default async function HomePage() {
           <div className="mx-auto w-full max-w-[460px]">
             <DecomposeVideo mp4="/media/decompose.mp4" webm="/media/decompose.webm" poster="/media/decompose-poster.jpg" />
           </div>
-          {bottom ? (
-            <div className="mx-auto w-full max-w-[460px]">
-              <PostImage post={bottom} sizes="(min-width: 768px) 30vw, 100vw" className="!bg-moss" />
-              <p className="mt-3 text-[15px] leading-[1.5] text-paper/85">Into the compost. That&rsquo;s where.</p>
-            </div>
-          ) : null}
         </div>
       </section>
 
@@ -277,7 +270,7 @@ export default async function HomePage() {
         </RevealGroup>
       </section>
 
-      {/* 6.8 founders: photo 07 stands in for the video until it exists, then the lookout and the garage. */}
+      {/* 6.8 founders: text and the portraits, with the lookout photo in the slot the founder video will take. */}
       <section className="mt-16 md:mt-24" aria-labelledby="founders-h">
         <div className="grid gap-10 md:grid-cols-2 md:items-start md:gap-14">
           <Reveal>
@@ -307,8 +300,8 @@ export default async function HomePage() {
           <div>
             {FOUNDER_VIDEO ? (
               <DecomposeVideo mp4={FOUNDER_VIDEO.mp4} webm={FOUNDER_VIDEO.webm} poster={FOUNDER_VIDEO.poster} className="!bg-paper-light" />
-            ) : scrap.big ? (
-              <PostImage post={scrap.big} sizes="(min-width: 1120px) 540px, (min-width: 768px) 50vw, 100vw" />
+            ) : lookout ? (
+              <PostImage post={lookout} sizes="(min-width: 1120px) 540px, (min-width: 768px) 50vw, 100vw" />
             ) : (
               <div className="flex aspect-[4/5] items-end border border-line bg-paper-light p-4">
                 <p className="text-[13px] font-bold uppercase tracking-[0.15em]">Founder video coming.</p>
@@ -316,14 +309,6 @@ export default async function HomePage() {
             )}
           </div>
         </div>
-        {/* the scrapbook: the lookout over Victoria and the garage, offset, the garage leaning */}
-        {scrap.mid || scrap.small ? (
-          <div className="mt-10 grid grid-cols-12 gap-4 md:mt-14">
-            {scrap.mid ? <PostImage post={scrap.mid} sizes="(min-width: 768px) 40vw, 60vw" className="col-span-7 md:col-span-5" /> : null}
-            {scrap.small ? <PostImage post={scrap.small} sizes="(min-width: 768px) 28vw, 40vw" className="col-span-5 mt-10 rotate-[2.5deg] md:col-span-4 md:col-start-7 md:mt-20" /> : null}
-            {FOUNDER_VIDEO && scrap.big ? <PostImage post={scrap.big} sizes="(min-width: 768px) 25vw, 60vw" className="col-span-7 md:col-span-3 md:col-start-10" /> : null}
-          </div>
-        ) : null}
       </section>
 
       {/* 6.9 closing: photo 11 carries the line; the actions sit beside it. */}

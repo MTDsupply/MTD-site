@@ -17,12 +17,14 @@ export type Post = {
   hasMembersOfPublic: boolean;
   /** Must be true to render when hasMembersOfPublic. The founders flip it once they have permission. */
   consentConfirmed: boolean;
+  /** Pulled from every surface by the founders (03 "Global HQ.", 2026-11-26). */
+  hidden?: boolean;
 };
 
 export const POSTS: Post[] = [
   { id: "01", src: "/media/posts/01_garden-city-cup-problem.jpg", ratio: "4/5", headline: "THE GARDEN CITY HAS A CUP PROBLEM.", alt: 'Hand holding a paper espresso cup next to pink roses on a Victoria sidewalk. Text: "The Garden City has a cup problem."', hasMembersOfPublic: false, consentConfirmed: true },
   { id: "02", src: "/media/posts/02_tastes-nice-what-next.jpg", ratio: "4/5", headline: "TASTES NICE. BUT WHAT NEXT?", alt: 'Hand holding a paper espresso cup in front of purple garden flowers. Text: "Tastes nice. But what next?"', hasMembersOfPublic: false, consentConfirmed: true },
-  { id: "03", src: "/media/posts/03_global-hq.jpg", ratio: "4/5", headline: "GLOBAL HQ.", alt: 'A home garage packed with boxes of paper cups. Text: "Global HQ."', hasMembersOfPublic: false, consentConfirmed: true },
+  { id: "03", src: "/media/posts/03_global-hq.jpg", ratio: "4/5", headline: "GLOBAL HQ.", alt: 'A home garage packed with boxes of paper cups. Text: "Global HQ."', hasMembersOfPublic: false, consentConfirmed: true, hidden: true },
   { id: "04", src: "/media/posts/04_whered-the-bottom-go.jpg", ratio: "4/5", headline: "WHERE'D THE BOTTOM GO?", alt: 'Looking into a paper cup whose bottom has torn away, against a brick wall. Text: "Where\'d the bottom go?"', hasMembersOfPublic: false, consentConfirmed: true },
   { id: "05", src: "/media/posts/05_whats-lining-your-cup.jpg", ratio: "4/5", headline: "WHAT'S LINING YOUR CUP?", alt: 'Thin plastic film peeled from inside a paper cup, on a dark countertop. Text: "What\'s lining your cup?"', hasMembersOfPublic: false, consentConfirmed: true },
   { id: "06", src: "/media/posts/06_yes-we-boiled-it.jpg", ratio: "4/5", headline: "YES, WE BOILED IT.", alt: 'A paper cup held with tongs in a pot of boiling water. Text: "Yes, we boiled it."', hasMembersOfPublic: false, consentConfirmed: true },
@@ -36,7 +38,7 @@ export const POSTS: Post[] = [
 
 /** Hard rule: a post with members of the public renders only once consent is confirmed. */
 export function canRender(p: Post): boolean {
-  return !p.hasMembersOfPublic || p.consentConfirmed;
+  return !p.hidden && (!p.hasMembersOfPublic || p.consentConfirmed);
 }
 
 /** A post by id, or null when it may not render. */
