@@ -139,7 +139,7 @@ export default async function HomePage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-5 max-w-[38ch] text-[14px] leading-[1.5] text-stone">Tap a clip. Sound on.</p>
+            <p className="mt-5 max-w-[38ch] text-[14px] leading-[1.5] text-stone">Tap one to play. Turn your sound on.</p>
           </Reveal>
           <ClipRow items={INTERVIEWS} cols={3} label="Street interviews" />
         </div>
@@ -373,8 +373,8 @@ export default async function HomePage() {
         </div>
         <div className="mt-12 grid gap-8 md:grid-cols-[1fr_2fr] md:items-center md:gap-14">
           <Reveal>
-            <h3 className="t-page">Outtakes.</h3>
-            <p className="mt-4 max-w-[36ch] text-[17px] leading-[1.45]">Two we could not leave out. Sound on.</p>
+            <h3 className="t-page">A couple more.</h3>
+            <p className="mt-4 max-w-[36ch] text-[17px] leading-[1.45]">These didn&rsquo;t fit anywhere else but we like them. Sound on.</p>
           </Reveal>
           <div className="md:max-w-[560px]">
             <ClipRow items={OUTTAKES} cols={2} label="Outtakes" />

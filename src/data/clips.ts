@@ -7,9 +7,9 @@
  */
 export type Clip = {
   id: string;
-  /** Bold lead: a name or a short title. */
+  /** Bold lead: a name or a short title. Empty when the line stands alone. */
   title: string;
-  /** The rest of the line under the clip. */
+  /** The line under the clip, in the founders' own words (user, 2026-11-27: the earlier lines "sounded too AI"). */
   line: string;
   mp4: string;
   poster: string;
@@ -18,25 +18,25 @@ export type Clip = {
 
 /** The Inner Harbour interviews: a cooler of freezies, a sign, four questions. */
 export const INTERVIEWS: Clip[] = [
-  { id: "sydney", title: "Sydney", line: "“Compostable for sure.”", mp4: "/media/interviews/sydney.mp4", poster: "/media/interviews/sydney.jpg", seconds: 22 },
-  { id: "christina", title: "Christina and Valentina", line: "“Compostable? Yes.”", mp4: "/media/interviews/christina.mp4", poster: "/media/interviews/christina.jpg", seconds: 20 },
-  { id: "cassidy", title: "Cassidy and Ariel", line: "“Absolutely, yeah.”", mp4: "/media/interviews/cassidy.mp4", poster: "/media/interviews/cassidy.jpg", seconds: 20 },
+  { id: "sydney", title: "Sydney", line: "", mp4: "/media/interviews/sydney.mp4", poster: "/media/interviews/sydney.jpg", seconds: 22 },
+  { id: "christina", title: "Christina and Valentina", line: "", mp4: "/media/interviews/christina.mp4", poster: "/media/interviews/christina.jpg", seconds: 20 },
+  { id: "cassidy", title: "Cassidy and Ariel", line: "", mp4: "/media/interviews/cassidy.mp4", poster: "/media/interviews/cassidy.jpg", seconds: 20 },
 ];
 
 /** Sulli, to camera, on the word "compostable" (captions burnt in). */
-export const LIED_TO: Clip = { id: "lied-to", title: "Listen up, coffee", line: "Sulli on what “compostable” on a cup actually means. Captions on.", mp4: "/media/interviews/lied-to.mp4", poster: "/media/interviews/lied-to.jpg", seconds: 47 };
+export const LIED_TO: Clip = { id: "lied-to", title: "", line: "Sulli on why the word compostable on a cup doesn't mean much.", mp4: "/media/interviews/lied-to.mp4", poster: "/media/interviews/lied-to.jpg", seconds: 47 };
 
 /** Jack, with pliers and a lighter, setting the lining from a paper cup on fire. */
-export const LINING: Clip = { id: "lining", title: "Jack", line: "Pulls the lining out of a paper cup and lights it.", mp4: "/media/interviews/lining.mp4", poster: "/media/interviews/lining.jpg", seconds: 26 };
+export const LINING: Clip = { id: "lining", title: "", line: "Jack pulls the lining out of a paper cup and sets it on fire.", mp4: "/media/interviews/lining.mp4", poster: "/media/interviews/lining.jpg", seconds: 26 };
 
 /** Jack walking fifteen pamphlets around downtown Victoria's cafés (captions burnt in; the old end card trimmed). */
-export const PAMPHLETS: Clip = { id: "pamphlets", title: "Jack", line: "Fifteen pamphlets, one afternoon downtown. If your café was closed, this is the pamphlet.", mp4: "/media/interviews/pamphlets.mp4", poster: "/media/interviews/pamphlets.jpg", seconds: 34 };
+export const PAMPHLETS: Clip = { id: "pamphlets", title: "", line: "Jack dropping off pamphlets downtown.", mp4: "/media/interviews/pamphlets.mp4", poster: "/media/interviews/pamphlets.jpg", seconds: 34 };
 
 /** Jack on the beach: "Buy our cups." Eleven seconds, the whole pitch. */
-export const PLEASE: Clip = { id: "please", title: "Jack", line: "The whole pitch, in eight seconds.", mp4: "/media/interviews/please.mp4", poster: "/media/interviews/please.jpg", seconds: 8 };
+export const PLEASE: Clip = { id: "please", title: "", line: "Jack's version of the sales pitch.", mp4: "/media/interviews/please.mp4", poster: "/media/interviews/please.jpg", seconds: 8 };
 
 /** The ones we could not leave out: Sulli eating the lining (trimmed two seconds short of its end), Jack on the dock. The hedge clip was cut (user, 2026-11-27). */
 export const OUTTAKES: Clip[] = [
-  { id: "garden", title: "Sulli", line: "Eats the lining.", mp4: "/media/interviews/garden.mp4", poster: "/media/interviews/garden.jpg", seconds: 15 },
-  { id: "dock", title: "Jack", line: "A plastic cup, a dock, and the harbour.", mp4: "/media/interviews/dock.mp4", poster: "/media/interviews/dock.jpg", seconds: 15 },
+  { id: "garden", title: "", line: "Sulli eating the lining out of a regular paper cup.", mp4: "/media/interviews/garden.mp4", poster: "/media/interviews/garden.jpg", seconds: 15 },
+  { id: "dock", title: "", line: "Jack and a plastic cup, down at the dock.", mp4: "/media/interviews/dock.mp4", poster: "/media/interviews/dock.jpg", seconds: 15 },
 ];

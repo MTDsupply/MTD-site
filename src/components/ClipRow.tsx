@@ -43,12 +43,12 @@ export function ClipRow({ items, cols = 3, label }: { items: Clip[]; cols?: 1 | 
                   preload="metadata"
                   poster={it.poster}
                   onPlay={() => play(it.id)}
-                  aria-label={`${it.title}: ${it.line}`}
+                  aria-label={it.title ? `${it.title}: ${it.line}` : it.line}
                 >
                   <source src={it.mp4} type="video/mp4" />
                 </video>
               ) : (
-                <button type="button" onClick={() => play(it.id)} className="group absolute inset-0 block h-full w-full cursor-pointer text-left" aria-label={`Play: ${it.title}, ${it.seconds} seconds`}>
+                <button type="button" onClick={() => play(it.id)} className="group absolute inset-0 block h-full w-full cursor-pointer text-left" aria-label={`Play: ${it.title || it.line}, ${it.seconds} seconds`}>
                   <Image src={v(it.poster)} alt="" fill sizes={sizes} className="object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
                   <span className="absolute inset-0 flex items-center justify-center">
                     <span className="flex h-16 w-16 items-center justify-center border-2 border-paper bg-ink/70 text-paper transition-colors group-hover:bg-ink">
@@ -61,9 +61,12 @@ export function ClipRow({ items, cols = 3, label }: { items: Clip[]; cols?: 1 | 
                 </button>
               )}
             </div>
-            <p className="mt-3 text-[16px] leading-[1.45]">
-              <span className="font-bold">{it.title}.</span> {it.line}
-            </p>
+            {it.line || it.title ? (
+              <p className="mt-3 text-[16px] leading-[1.45]">
+                {it.title ? <span className="font-bold">{it.title}. </span> : null}
+                {it.line}
+              </p>
+            ) : null}
           </li>
         );
       })}

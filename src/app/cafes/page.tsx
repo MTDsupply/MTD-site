@@ -108,8 +108,8 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
       {/* We came by: Jack and the pamphlets (the two clips the founders added on 2026-11-26 live on this page). */}
       <section className="mt-16 grid gap-8 md:mt-24 md:grid-cols-[1fr_380px] md:items-center md:gap-14">
         <Reveal>
-          <h2 className="t-section max-w-[10ch]">We came by.</h2>
-          <p className="mt-5 max-w-[44ch] text-[17px] leading-[1.5]">Before this page existed, Jack printed fifteen pamphlets and walked them around downtown. Twelve made it through the door. The other shops were closed, so here is the pamphlet, and the form below is the door.</p>
+          <h2 className="t-section max-w-[10ch]">We went door to door.</h2>
+          <p className="mt-5 max-w-[44ch] text-[17px] leading-[1.5]">Jack printed 15 pamphlets and walked them around downtown. 12 cafés got one. The rest were closed. If that was you, this page is the pamphlet.</p>
           <p className="mt-6">
             <a href="#inquiry" className="btn btn-primary">
               Switch your café
