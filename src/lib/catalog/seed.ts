@@ -31,9 +31,9 @@ export const categories: Category[] = [
   },
   {
     slug: "straws",
-    name: "Bamboo straws",
+    name: "Straws",
     shortName: "Straws",
-    description: "Bamboo drinking straws in packs of 50, 100 and 200. The one product we sell direct to anyone.",
+    description: "Slurp straws: bamboo drinking straws in packs of 50, 100 and 200. The one product we sell direct to anyone.",
     status: "live",
     lineDrawing: "/drawings/MTD-STR-200.svg",
     sortOrder: 3,
@@ -187,7 +187,7 @@ export const products: Product[] = [
     // The only direct-to-consumer product (brief, section 7). PRICE IS A PLACEHOLDER until the founders set it (TODO.md).
     sku: "MTD-STRAW-BAMBOO",
     categorySlug: "straws",
-    name: "Bamboo straws",
+    name: "Slurp straws",
     size: "Packs of 50, 100 and 200",
     material: "Bamboo",
     // PLACEHOLDER prices (TODO.md item 6). No case: straws are packs only, so caseCount is 0 and every case surface skips them.
