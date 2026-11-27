@@ -112,7 +112,7 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
         </div>
         <Reveal>
           <h2 className="t-section max-w-[12ch]">You might have one of our pamphlets.</h2>
-          <p className="mt-5 max-w-[40ch] text-[17px] leading-[1.5]">We printed a stack and walked them around downtown. If you got one, this is us. If you didn&rsquo;t, this page says the same thing.</p>
+          <p className="mt-5 max-w-[40ch] text-[17px] leading-[1.5]">We printed a stack and walked them around downtown. If you got one, this is us.</p>
           <p className="mt-6">
             <a href="#inquiry" className="font-bold underline underline-offset-4">
               Switch your café &rarr;
