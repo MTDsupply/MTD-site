@@ -151,8 +151,8 @@ export default async function HomePage() {
         </Reveal>
         <Reveal>
           <p className="t-label">For cafés</p>
-          <h2 id="cafes-h" className="t-section mt-3 max-w-[9ch]">
-            Your cup. Our insides.
+          <h2 id="cafes-h" className="t-section mt-3 max-w-[14ch]">
+            Your brand on the side. Ours on the bottom.
           </h2>
           <p className="mt-6 max-w-[44ch] text-[18px] leading-[1.45]">{LINES.cafePromise}</p>
           <ol className="mt-6 max-w-[44ch] space-y-3 border-t border-line pt-5 text-[16px] leading-[1.45]">

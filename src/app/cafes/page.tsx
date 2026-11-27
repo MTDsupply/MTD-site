@@ -45,7 +45,7 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
         eyebrow="For cafés"
         title={
           <>
-            Your cup. Our <span className="hl">insides.</span>
+            Your brand on the side. Ours on the <span className="hl">bottom.</span>
           </>
         }
         description={LINES.cafePromise}
