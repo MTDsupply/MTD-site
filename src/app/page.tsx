@@ -194,46 +194,58 @@ export default async function HomePage() {
         </Reveal>
       </section>
 
-      {/* 6.6 the Victoria counter and mission; the Legislature photos only once consent is confirmed. */}
-      <section className="poster mt-16 p-6 md:mt-24 md:p-12" aria-labelledby="mission">
-        <div className={`grid gap-8 ${lookout ? "md:grid-cols-[1.3fr_1fr] md:items-center md:gap-14" : ""}`}>
-          <div>
+      {/* 6.6 the plan: from md the lookout photo runs full width with the mission set on it (the user asked for the text on the image, 2026-11-26),
+          framed from the bottom so the photo's own "No cup left behind." line stays out of view and the two headlines never double up.
+          Phones get the whole photo, then the headline on paper, because a phone-width frame cannot crop that line away. */}
+      <section className="bleed relative mt-16 md:mt-24" aria-labelledby="mission">
+        {lookout ? (
+          <div aria-hidden="true" className="absolute inset-0 hidden md:block">
+            <Image src={lookout.src} alt="" fill sizes="100vw" className="object-cover" style={{ objectPosition: "50% 100%" }} />
+            <div className="photo-shade absolute inset-0" />
+          </div>
+        ) : null}
+        <div className="relative mx-auto max-w-7xl px-4">
+          {lookout ? (
+            <div className="-mx-4 md:hidden">
+              <PostImage post={lookout} sizes="100vw" />
+            </div>
+          ) : null}
+          <div className="flex flex-col justify-end py-10 md:min-h-[82vh] md:pb-32 md:pt-20">
             {showCounter ? (
               <Reveal>
-                <h2 id="mission" className="t-section max-w-[12ch]">
+                <h2 id="mission" className="t-section max-w-[12ch] md:!text-paper">
                   {CAFES_SWITCHED} Victoria cafés have switched.
                 </h2>
                 {CAFES.length ? (
-                  <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[16px] font-bold">
+                  <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[16px] font-bold md:text-paper">
                     {CAFES.map((c) => (
                       <li key={c.name}>{c.href ? <a href={c.href}>{c.name}</a> : c.name}</li>
                     ))}
                   </ul>
                 ) : null}
-                <p className="mt-6 max-w-[40ch] text-[18px] leading-[1.45]">{LINES.mission}</p>
+                <p className="mt-6 max-w-[40ch] text-[18px] leading-[1.45] md:text-paper">{LINES.mission}</p>
               </Reveal>
             ) : (
               <Reveal>
-                <p className="t-label">The plan</p>
-                <h2 id="mission" className="t-section mt-3 max-w-[14ch]">
+                <p className="t-label md:!text-paper/80">The plan</p>
+                <h2 id="mission" className="t-section mt-3 max-w-[16ch] md:!text-paper md:text-[clamp(56px,6.4vw,96px)]">
                   {LINES.mission}
                 </h2>
               </Reveal>
             )}
-            {street.length === 2 ? (
-              <div className="mt-10">
-                <div className="grid grid-cols-2 gap-4">
-                  {street.map((p) => (
-                    <PostImage key={p.id} post={p} sizes="(min-width: 768px) 30vw, 50vw" />
-                  ))}
-                </div>
-                <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.45]">We stood outside the Legislature with a cooler of freezies and asked people about their cups.</p>
-              </div>
-            ) : null}
           </div>
-          {lookout ? <PostImage post={lookout} sizes="(min-width: 1120px) 420px, (min-width: 768px) 40vw, 100vw" className="mx-auto w-full max-w-[420px]" /> : null}
         </div>
       </section>
+      {street.length === 2 ? (
+        <div className="mt-8">
+          <div className="grid grid-cols-2 gap-4 md:max-w-3xl">
+            {street.map((p) => (
+              <PostImage key={p.id} post={p} sizes="(min-width: 768px) 40vw, 50vw" />
+            ))}
+          </div>
+          <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.45]">We stood outside the Legislature with a cooler of freezies and asked people about their cups.</p>
+        </div>
+      ) : null}
 
       {/* 6.7 products: the whole range from day one, with its status. */}
       <section className="mt-16 md:mt-24" aria-labelledby="range">
