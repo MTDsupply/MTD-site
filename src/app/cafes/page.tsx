@@ -105,20 +105,20 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
         </div>
       </section>
 
-      {/* We came by: Jack and the pamphlets (the two clips the founders added on 2026-11-26 live on this page). */}
-      <section className="mt-16 grid gap-8 md:mt-24 md:grid-cols-[1fr_380px] md:items-center md:gap-14">
+      {/* The pamphlet clip: clip left, a few plain lines right (redone 2026-11-27 after the user disliked the first block). */}
+      <section className="mt-16 grid gap-8 md:mt-24 md:grid-cols-[320px_1fr] md:items-center md:gap-14">
+        <div className="mx-auto w-full max-w-[320px] md:mx-0">
+          <ClipRow items={[PAMPHLETS]} cols={1} label="Dropping off pamphlets downtown" />
+        </div>
         <Reveal>
-          <h2 className="t-section max-w-[10ch]">We went door to door.</h2>
-          <p className="mt-5 max-w-[44ch] text-[17px] leading-[1.5]">We printed 15 pamphlets and walked them around downtown to the cafés that were open. If yours was closed, this page is the pamphlet.</p>
+          <h2 className="t-section max-w-[12ch]">You might have one of our pamphlets.</h2>
+          <p className="mt-5 max-w-[40ch] text-[17px] leading-[1.5]">We printed a stack and walked them around downtown. If you got one, this is us. If you didn&rsquo;t, this page says the same thing.</p>
           <p className="mt-6">
-            <a href="#inquiry" className="btn btn-primary">
-              Switch your café
+            <a href="#inquiry" className="font-bold underline underline-offset-4">
+              Switch your café &rarr;
             </a>
           </p>
         </Reveal>
-        <div className="mx-auto w-full max-w-[380px]">
-          <ClipRow items={[PAMPHLETS]} cols={1} label="Jack and the pamphlets" />
-        </div>
       </section>
 
       <section className="mt-16 md:mt-24">

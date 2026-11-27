@@ -30,7 +30,7 @@ export const LIED_TO: Clip = { id: "lied-to", title: "", line: "Sulli on why the
 export const LINING: Clip = { id: "lining", title: "", line: "Jack pulls the lining out of a paper cup and sets it on fire.", mp4: "/media/interviews/lining.mp4", poster: "/media/interviews/lining.jpg", seconds: 26 };
 
 /** Jack walking fifteen pamphlets around downtown Victoria's cafés (captions burnt in; the old end card trimmed). */
-export const PAMPHLETS: Clip = { id: "pamphlets", title: "", line: "Dropping off pamphlets downtown.", mp4: "/media/interviews/pamphlets.mp4", poster: "/media/interviews/pamphlets.jpg", seconds: 34 };
+export const PAMPHLETS: Clip = { id: "pamphlets", title: "", line: "", mp4: "/media/interviews/pamphlets.mp4", poster: "/media/interviews/pamphlets.jpg", seconds: 34 };
 
 /** Jack on the beach: "Buy our cups." Eleven seconds, the whole pitch. */
 export const PLEASE: Clip = { id: "please", title: "", line: "Our sales pitch.", mp4: "/media/interviews/please.mp4", poster: "/media/interviews/please.jpg", seconds: 8 };
