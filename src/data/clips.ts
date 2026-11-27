@@ -37,6 +37,6 @@ export const PLEASE: Clip = { id: "please", title: "", line: "Our sales pitch.",
 
 /** The ones we could not leave out: Sulli eating the lining (trimmed two seconds short of its end), Jack on the dock. The hedge clip was cut (user, 2026-11-27). */
 export const OUTTAKES: Clip[] = [
-  { id: "garden", title: "", line: "Sulli eating the lining out of a regular paper cup.", mp4: "/media/interviews/garden.mp4", poster: "/media/interviews/garden.jpg", seconds: 15 },
+  { id: "garden", title: "", line: "Sulli eating the lining out of a PHA cup to prove it's safe.", mp4: "/media/interviews/garden.mp4", poster: "/media/interviews/garden.jpg", seconds: 15 },
   { id: "dock", title: "", line: "Jack and a plastic cup, down at the dock.", mp4: "/media/interviews/dock.mp4", poster: "/media/interviews/dock.jpg", seconds: 15 },
 ];
