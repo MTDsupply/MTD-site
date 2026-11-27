@@ -74,7 +74,7 @@ export default async function HomePage() {
         {SHOW_UNVERIFIED ? null : " Most need an industrial facility to break down."}
       </>
     ),
-    "then-what": <>Most paper cups are lined with a thin layer of plastic so they hold liquid. That plastic is why they can&rsquo;t go in the compost, so they end up in the garbage.</>,
+    "then-what": <>Most paper cups are lined with a thin layer of plastic so they hold liquid. That plastic is why they can&rsquo;t go in the compost, so they end up in the garbage. Or on Fort Street.</>,
   };
   const lookout = post("10");
   // "Every takeaway cup in Victoria, made to disappear." | "Then the rest of Canada."
