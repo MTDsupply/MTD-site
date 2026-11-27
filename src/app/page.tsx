@@ -45,9 +45,14 @@ export default async function HomePage() {
   const comingSoon = sorted.filter((c) => c.status !== "live");
   const showCounter = CAFES_SWITCHED >= CAFES_MIN;
 
-  // Then what? Drink it, then wonder; then the lining answers the question.
-  const problem = [post("02"), post("05")].filter((p): p is NonNullable<typeof p> => !!p);
+  // Then what? The city has a problem; drink it, then wonder; then the lining answers the question.
+  const problem = [post("01"), post("02"), post("05")].filter((p): p is NonNullable<typeof p> => !!p);
   const captions: Record<string, React.ReactNode> = {
+    "01": (
+      <>
+        Victoria runs on takeaway coffee. <Claim verified={false}>Thousands of cups a day,</Claim> and almost none of them go where the label says.
+      </>
+    ),
     "02": (
       <>
         Most takeaway cups say &ldquo;compostable.&rdquo; <Claim verified={false}>Most need an industrial facility that Victoria&rsquo;s curbside compost doesn&rsquo;t send them to.</Claim>
@@ -56,6 +61,7 @@ export default async function HomePage() {
     ),
     "05": <>Every paper cup has a thin lining so it holds liquid. In most cups it is plastic. So the cup ends up in the dump. Or on Fort Street.</>,
   };
+  const lookout = post("10");
   const street = [post("08"), post("09")].filter((p): p is NonNullable<typeof p> => !!p);
 
   return (
@@ -79,17 +85,17 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6.2 the problem: two posters side by side (a swipe row on phones). */}
+      {/* 6.2 the problem: three posters across (a swipe row on phones). */}
       <section className="mt-12 md:mt-20" aria-labelledby="problem">
         <Reveal>
           <h2 id="problem" className="t-section max-w-[12ch]">
             Then what?
           </h2>
         </Reveal>
-        <ul className="carousel -mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0" aria-label="The problem, in two pictures">
+        <ul className="carousel -mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0" aria-label="The problem, in three pictures">
           {problem.map((p) => (
             <li key={p.id} className="w-[85%] shrink-0 snap-center md:w-auto">
-              <PostImage post={p} sizes="(min-width: 1120px) 550px, (min-width: 768px) 50vw, 85vw" />
+              <PostImage post={p} sizes="(min-width: 1120px) 360px, (min-width: 768px) 33vw, 85vw" />
               <p className="mt-3 max-w-[48ch] text-[16px] leading-[1.45]">{captions[p.id]}</p>
             </li>
           ))}
@@ -190,38 +196,43 @@ export default async function HomePage() {
 
       {/* 6.6 the Victoria counter and mission; the Legislature photos only once consent is confirmed. */}
       <section className="poster mt-16 p-6 md:mt-24 md:p-12" aria-labelledby="mission">
-        {showCounter ? (
-          <Reveal>
-            <h2 id="mission" className="t-section max-w-[12ch]">
-              {CAFES_SWITCHED} Victoria cafés have switched.
-            </h2>
-            {CAFES.length ? (
-              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[16px] font-bold">
-                {CAFES.map((c) => (
-                  <li key={c.name}>{c.href ? <a href={c.href}>{c.name}</a> : c.name}</li>
-                ))}
-              </ul>
+        <div className={`grid gap-8 ${lookout ? "md:grid-cols-[1.3fr_1fr] md:items-center md:gap-14" : ""}`}>
+          <div>
+            {showCounter ? (
+              <Reveal>
+                <h2 id="mission" className="t-section max-w-[12ch]">
+                  {CAFES_SWITCHED} Victoria cafés have switched.
+                </h2>
+                {CAFES.length ? (
+                  <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[16px] font-bold">
+                    {CAFES.map((c) => (
+                      <li key={c.name}>{c.href ? <a href={c.href}>{c.name}</a> : c.name}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                <p className="mt-6 max-w-[40ch] text-[18px] leading-[1.45]">{LINES.mission}</p>
+              </Reveal>
+            ) : (
+              <Reveal>
+                <p className="t-label">The plan</p>
+                <h2 id="mission" className="t-section mt-3 max-w-[14ch]">
+                  {LINES.mission}
+                </h2>
+              </Reveal>
+            )}
+            {street.length === 2 ? (
+              <div className="mt-10">
+                <div className="grid grid-cols-2 gap-4">
+                  {street.map((p) => (
+                    <PostImage key={p.id} post={p} sizes="(min-width: 768px) 30vw, 50vw" />
+                  ))}
+                </div>
+                <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.45]">We stood outside the Legislature with a cooler of freezies and asked people about their cups.</p>
+              </div>
             ) : null}
-            <p className="mt-6 max-w-[40ch] text-[18px] leading-[1.45]">{LINES.mission}</p>
-          </Reveal>
-        ) : (
-          <Reveal>
-            <p className="t-label">The plan</p>
-            <h2 id="mission" className="t-section mt-3 max-w-[14ch]">
-              {LINES.mission}
-            </h2>
-          </Reveal>
-        )}
-        {street.length === 2 ? (
-          <div className="mt-10">
-            <div className="grid grid-cols-2 gap-4">
-              {street.map((p) => (
-                <PostImage key={p.id} post={p} sizes="(min-width: 768px) 40vw, 50vw" />
-              ))}
-            </div>
-            <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.45]">We stood outside the Legislature with a cooler of freezies and asked people about their cups.</p>
           </div>
-        ) : null}
+          {lookout ? <PostImage post={lookout} sizes="(min-width: 1120px) 420px, (min-width: 768px) 40vw, 100vw" className="mx-auto w-full max-w-[420px]" /> : null}
+        </div>
       </section>
 
       {/* 6.7 products: the whole range from day one, with its status. */}
