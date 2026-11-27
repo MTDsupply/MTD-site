@@ -50,8 +50,10 @@ export function post(id: string): Post | null {
 export const RENDERABLE = POSTS.filter(canRender);
 
 /**
- * Greg's "Then what?" poster (the pile of dumped cups against a brick wall, docs/brand/greg/then-what-IMG_1426.jpeg).
- * Not one of the twelve, so it is not in POSTS and never on the wall; the home problem row uses it in place of 05 at the
- * user's request (2026-11-26).
+ * Greg's posters (docs/brand/greg): "Tastes nice. But what next?" (the man carrying four trays of cups, tastes-nice-IMG_7965.jpeg)
+ * and "Then what?" (the pile of dumped cups against a brick wall, then-what-IMG_1426.jpeg). Not among the twelve, so not in
+ * POSTS and never on the wall; the home problem row uses them in place of 02 and 05 at the user's request (2026-11-26).
  */
+export const TASTES_NICE_POSTER: Post = { id: "tastes-nice", src: "/media/posts/tastes-nice-poster.jpg", ratio: "4/5", headline: "TASTES NICE. BUT WHAT NEXT?", alt: 'A smiling man outside a café carrying four trays of takeaway coffee cups stacked to his chin. Text: "Tastes nice. But what next?"', hasMembersOfPublic: false, consentConfirmed: true };
+
 export const THEN_WHAT_POSTER: Post = { id: "then-what", src: "/media/posts/then-what-poster.jpg", ratio: "4/5", headline: "THEN WHAT?", alt: 'A pile of used paper coffee cups, lids and a torn cardboard box dumped against a brick wall. Text: "Then what?"', hasMembersOfPublic: false, consentConfirmed: true };

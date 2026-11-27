@@ -17,7 +17,7 @@ import { PosterWall } from "@/components/PosterWall";
 import { ClipRow } from "@/components/ClipRow";
 import { INTERVIEWS, OUTTAKES } from "@/data/clips";
 import { CAFES, CAFES_MIN, CAFES_SWITCHED, FOUNDERS, FOUNDER_VIDEO, LINES } from "@/data/site";
-import { post, RENDERABLE, THEN_WHAT_POSTER } from "@/data/posts";
+import { post, RENDERABLE, TASTES_NICE_POSTER, THEN_WHAT_POSTER } from "@/data/posts";
 import { v } from "@/lib/asset-version";
 
 export const metadata = pageMeta({
@@ -59,15 +59,15 @@ export default async function HomePage() {
   const comingSoon = sorted.filter((c) => c.status !== "live");
   const showCounter = CAFES_SWITCHED >= CAFES_MIN;
 
-  // Then what? The city has a problem; drink it, then wonder; then the pile (Greg's poster stands in for 05 here, user 2026-11-26).
-  const problem = [post("01"), post("02"), THEN_WHAT_POSTER].filter((p): p is NonNullable<typeof p> => !!p);
+  // Then what? The city has a problem; drink it, then wonder; then the pile (Greg's posters stand in for 02 and 05 here, user 2026-11-26).
+  const problem = [post("01"), TASTES_NICE_POSTER, THEN_WHAT_POSTER].filter((p): p is NonNullable<typeof p> => !!p);
   const captions: Record<string, React.ReactNode> = {
     "01": (
       <>
         Victoria runs on takeaway coffee. <Claim verified={false}>Thousands of cups a day,</Claim> and almost none of them go where the label says.
       </>
     ),
-    "02": (
+    "tastes-nice": (
       <>
         Most takeaway cups say &ldquo;compostable.&rdquo; <Claim verified={false}>Most need an industrial facility that Victoria&rsquo;s curbside compost doesn&rsquo;t send them to.</Claim>
         {SHOW_UNVERIFIED ? null : " Most need an industrial facility to break down."}
