@@ -33,6 +33,20 @@ export const metadata = pageMeta({
  * and a visually hidden heading. Poster type elsewhere, the highlighter under
  * the mission and "From the street" lines, one moss band around the clip.
  */
+function FounderTile({ f }: { f: (typeof FOUNDERS)[number] }) {
+  return (
+    <div>
+      <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
+        <Image src={f.photo} alt={f.alt} fill quality={90} sizes="(min-width: 1120px) 340px, (min-width: 768px) 30vw, 100vw" className="object-cover" style={{ filter: "grayscale(1) contrast(1.05)" }} />
+      </div>
+      <p className="mt-2 text-[15px] font-bold">
+        {f.first}, {f.age}
+      </p>
+      <p className="text-[13px] text-stone">{f.role}</p>
+    </div>
+  );
+}
+
 export default async function HomePage() {
   const catalog = await getCatalog();
   const { categories, products } = catalog;
@@ -228,7 +242,7 @@ export default async function HomePage() {
             ) : (
               <Reveal>
                 <p className="t-label md:!text-paper/80">The plan</p>
-                <h2 id="mission" className="t-section mt-3 max-w-[16ch] md:max-w-[11ch] md:!text-paper md:!text-[clamp(28px,2.6vw,44px)]">
+                <h2 id="mission" className="t-section mt-3 max-w-[16ch] md:max-w-[9ch] md:!text-paper md:!text-[clamp(40px,4vw,68px)]">
                   {LINES.mission}
                 </h2>
               </Reveal>
@@ -276,39 +290,33 @@ export default async function HomePage() {
         </RevealGroup>
       </section>
 
-      {/* 6.8 founders: text, then the two portraits large; the founder video takes the right column once it exists. */}
+      {/* 6.8 founders: Sulli, then the headline and the line between the two portraits, then Jack (user, 2026-11-26).
+          The founder video, once it exists, goes beneath the row. Phones put the text first. */}
       <section className="mt-16 md:mt-24" aria-labelledby="founders-h">
-        <div className={`grid gap-10 ${FOUNDER_VIDEO ? "md:grid-cols-2 md:items-start md:gap-14" : ""}`}>
-          <Reveal>
-            <h2 id="founders-h" className="t-section max-w-[9ch]">
+        <div className="grid gap-6 md:grid-cols-[1fr_1.15fr_1fr] md:items-center md:gap-10">
+          <Reveal className="order-2 md:order-1">
+            <FounderTile f={FOUNDERS[0]} />
+          </Reveal>
+          <Reveal className="order-1 md:order-2 md:px-2 md:text-center">
+            <h2 id="founders-h" className="t-section mx-auto max-w-[9ch]">
               Two locals. One cup problem.
             </h2>
-            <p className="mt-6 max-w-[42ch] text-[18px] leading-[1.45]">{LINES.founders}</p>
-            <ul className={`mt-8 grid grid-cols-2 gap-4 ${FOUNDER_VIDEO ? "" : "md:gap-6 lg:max-w-4xl"}`}>
-              {FOUNDERS.map((f) => (
-                <li key={f.name}>
-                  <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
-                    <Image src={f.photo} alt={f.alt} fill quality={90} sizes={FOUNDER_VIDEO ? "(min-width: 768px) 25vw, 50vw" : "(min-width: 1120px) 440px, (min-width: 768px) 40vw, 50vw"} className="object-cover" style={{ filter: "grayscale(1) contrast(1.05)" }} />
-                  </div>
-                  <p className="mt-2 text-[15px] font-bold">
-                    {f.first}, {f.age}
-                  </p>
-                  <p className="text-[13px] text-stone">{f.role}</p>
-                </li>
-              ))}
-            </ul>
+            <p className="mx-auto mt-6 max-w-[30ch] text-[18px] leading-[1.45]">{LINES.founders}</p>
             <p className="mt-6">
               <Link href="/about" className="font-bold underline underline-offset-4">
                 Our story &rarr;
               </Link>
             </p>
           </Reveal>
-          {FOUNDER_VIDEO ? (
-            <div>
-              <DecomposeVideo mp4={FOUNDER_VIDEO.mp4} webm={FOUNDER_VIDEO.webm} poster={FOUNDER_VIDEO.poster} className="!bg-paper-light" />
-            </div>
-          ) : null}
+          <Reveal className="order-3">
+            <FounderTile f={FOUNDERS[1]} />
+          </Reveal>
         </div>
+        {FOUNDER_VIDEO ? (
+          <div className="mx-auto mt-10 max-w-3xl">
+            <DecomposeVideo mp4={FOUNDER_VIDEO.mp4} webm={FOUNDER_VIDEO.webm} poster={FOUNDER_VIDEO.poster} className="!bg-paper-light" />
+          </div>
+        ) : null}
       </section>
 
       {/* 6.9 closing: the pocket cup, the one handwritten line, two actions (the user asked for this photo back over 11). */}
