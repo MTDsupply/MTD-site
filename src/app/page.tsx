@@ -76,6 +76,11 @@ export default async function HomePage() {
     "then-what": <>Every paper cup has a thin lining so it holds liquid. In most cups it is plastic. So the cup ends up in the dump. Or on Fort Street.</>,
   };
   const lookout = post("10");
+  // "Every takeaway cup in Victoria, made to disappear." | "Then the rest of Canada."
+  const missionHalves = (() => {
+    const i = LINES.mission.indexOf(". ");
+    return i > 0 ? [LINES.mission.slice(0, i + 1), LINES.mission.slice(i + 2)] : [LINES.mission, ""];
+  })();
   const street = [post("08"), post("09")].filter((p): p is NonNullable<typeof p> => !!p);
 
   return (
@@ -241,9 +246,11 @@ export default async function HomePage() {
               </Reveal>
             ) : (
               <Reveal>
+                {/* Two halves on the photo: Victoria at the left, the rest of Canada at the right, so the line reads across the view (user, 2026-11-26). */}
                 <p className="t-label md:!text-paper/80">The plan</p>
-                <h2 id="mission" className="t-section mt-3 max-w-[16ch] md:max-w-[9ch] md:!text-paper md:!text-[clamp(40px,4vw,68px)]">
-                  {LINES.mission}
+                <h2 id="mission" className="t-section mt-3 max-w-[16ch] md:mt-4 md:flex md:max-w-none md:items-end md:justify-between md:gap-8 md:!text-paper md:!text-[clamp(44px,5vw,84px)]">
+                  <span className="md:block md:max-w-[9ch]">{missionHalves[0]}</span>{" "}
+                  <span className="md:block md:max-w-[8ch] md:text-right">{missionHalves[1]}</span>
                 </h2>
               </Reveal>
             )}
