@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { site } from "@/lib/site";
-import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -15,27 +14,42 @@ export const metadata = pageMeta({
   path: "/about",
 });
 
+function FounderPortrait({ f }: { f: (typeof FOUNDERS)[number] }) {
+  return (
+    <div>
+      <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
+        <Image src={f.photo} alt={f.alt} fill quality={90} sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" style={{ filter: "grayscale(1) contrast(1.05)" }} />
+      </div>
+      <h2 className="t-heading mt-4">
+        {f.first}, {f.age}.
+      </h2>
+      <p className="mt-1 text-[15px] text-stone">
+        {f.name} &middot; {f.role}
+      </p>
+    </div>
+  );
+}
+
 export default function AboutPage() {
   const lookout = post("10");
   const street = [post("08"), post("09")].filter((p): p is NonNullable<typeof p> => !!p);
   return (
     <div className="mx-auto max-w-7xl px-4 pb-8">
-      <PageHeader eyebrow="About" title={<>Two locals. One cup <span className="hl">problem.</span></>} description={LINES.founders} />
-
-      <section className="mt-10 grid grid-cols-2 gap-4 md:mt-12 md:gap-8" aria-label="The founders">
-        {FOUNDERS.map((f) => (
-          <Reveal key={f.name}>
-            <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
-              <Image src={f.photo} alt={f.alt} fill quality={90} sizes="(min-width: 768px) 50vw, 50vw" className="object-cover" style={{ filter: "grayscale(1) contrast(1.05)" }} />
-            </div>
-            <h2 className="t-heading mt-4">
-              {f.first}, {f.age}.
-            </h2>
-            <p className="mt-1 text-[15px] text-stone">
-              {f.name} &middot; {f.role}
-            </p>
-          </Reveal>
-        ))}
+      {/* The opening: Sulli, the headline and the line, Jack. One row from md; on phones the text first, then the two portraits. */}
+      <section className="grid gap-6 pt-10 md:grid-cols-[1fr_1.15fr_1fr] md:items-center md:gap-10 md:pt-14" aria-label="The founders">
+        <Reveal className="order-2 md:order-1">
+          <FounderPortrait f={FOUNDERS[0]} />
+        </Reveal>
+        <Reveal className="order-1 md:order-2 md:px-2 md:text-center">
+          <p className="t-label">About</p>
+          <h1 className="t-section mt-3 text-ink">
+            Two locals. One cup <span className="hl">problem.</span>
+          </h1>
+          <p className="t-lead mt-5 text-ink md:mx-auto md:max-w-[30ch]">{LINES.founders}</p>
+        </Reveal>
+        <Reveal className="order-3">
+          <FounderPortrait f={FOUNDERS[1]} />
+        </Reveal>
       </section>
 
       <div className="mt-16 space-y-16 text-[17px] leading-[1.6] md:mt-24 md:space-y-24">

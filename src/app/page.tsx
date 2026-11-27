@@ -194,23 +194,23 @@ export default async function HomePage() {
         </Reveal>
       </section>
 
-      {/* 6.6 the plan: from md the lookout photo runs full width with the mission set on it (the user asked for the text on the image, 2026-11-26),
-          framed from the bottom so the photo's own "No cup left behind." line stays out of view and the two headlines never double up.
-          Phones get the whole photo, then the headline on paper, because a phone-width frame cannot crop that line away. */}
+      {/* 6.6 the plan: from md the lookout photo, outpainted to 16:9 so the whole picture stays in frame (Higgsfield, master
+          docs/brand/posts/10_no-cup-left-behind-wide.png), runs full width at its own ratio with the mission set bottom-left over
+          the dark trees (the user asked for the text on the image and for the full image, 2026-11-26). Phones get the whole 4:5
+          photo, then the headline on paper. */}
       <section className="bleed relative mt-16 md:mt-24" aria-labelledby="mission">
         {lookout ? (
-          <div aria-hidden="true" className="absolute inset-0 hidden md:block">
-            <Image src={lookout.src} alt="" fill sizes="100vw" className="object-cover" style={{ objectPosition: "50% 100%" }} />
-            <div className="photo-shade absolute inset-0" />
+          <div className="relative hidden aspect-[2752/1536] md:block">
+            <Image src={v("/media/posts/10_no-cup-left-behind-wide.jpg")} alt={lookout.alt} fill sizes="100vw" quality={75} className="object-cover" />
           </div>
         ) : null}
-        <div className="relative mx-auto max-w-7xl px-4">
+        <div className={`mx-auto max-w-7xl px-4 ${lookout ? "md:absolute md:inset-x-0 md:bottom-0" : ""}`}>
           {lookout ? (
             <div className="-mx-4 md:hidden">
               <PostImage post={lookout} sizes="100vw" />
             </div>
           ) : null}
-          <div className="flex flex-col justify-end py-10 md:min-h-[82vh] md:pb-32 md:pt-20">
+          <div className="py-10 md:pb-14 md:pt-0">
             {showCounter ? (
               <Reveal>
                 <h2 id="mission" className="t-section max-w-[12ch] md:!text-paper">
@@ -228,7 +228,7 @@ export default async function HomePage() {
             ) : (
               <Reveal>
                 <p className="t-label md:!text-paper/80">The plan</p>
-                <h2 id="mission" className="t-section mt-3 max-w-[16ch] md:!text-paper md:text-[clamp(56px,6.4vw,96px)]">
+                <h2 id="mission" className="t-section mt-3 max-w-[16ch] md:max-w-[11ch] md:!text-paper md:text-[clamp(28px,2.6vw,44px)]">
                   {LINES.mission}
                 </h2>
               </Reveal>
