@@ -64,19 +64,21 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4">
-      {/* 6.1 hero: photo 01 carries the headline; the h1 is for readers and search. */}
-      <section className="hero-in grid gap-6 py-6 md:min-h-[calc(100dvh-72px)] md:grid-cols-[1fr_1fr] md:items-center md:gap-16 md:py-10">
+      {/* 6.1 hero: photo 01 carries the headline and fills the hero height, whole, edge to edge on the left; the h1 is for readers and search. */}
+      <section className="hero-in bleed grid md:min-h-[calc(100dvh-72px)] md:grid-cols-[auto_1fr]">
         <h1 className="sr-only">{LINES.cupProblem}</h1>
-        {hero ? <PostImage post={hero} sizes="(min-width: 1120px) 560px, (min-width: 768px) 50vw, 100vw" priority quality={65} className="md:max-h-[calc(100dvh-120px)] md:w-auto md:max-w-full" /> : null}
-        <div>
-          <p className="max-w-[40ch] text-[18px] leading-[1.45] md:text-[22px]">{LINES.heroSub}</p>
-          <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
-            <Link href="/cafes#inquiry" className="btn btn-primary btn-lg">
-              Switch your café
-            </Link>
-            <a href="#disappear" className="btn btn-outline btn-lg">
-              Watch it disappear
-            </a>
+        {hero ? <PostImage post={hero} sizes="(min-width: 768px) 80vh, 100vw" priority quality={65} className="hero-fig w-full md:h-[calc(100dvh-72px)] md:max-h-[1000px] md:w-auto md:max-w-[60vw]" /> : null}
+        <div className="flex items-center bg-paper-light px-4 py-10 md:px-12 md:py-16 lg:px-20">
+          <div>
+            <p className="max-w-[26ch] text-[20px] leading-[1.4] md:text-[26px] lg:text-[30px]">{LINES.heroSub}</p>
+            <div className="mt-7 flex flex-wrap gap-3 md:mt-10">
+              <Link href="/cafes#inquiry" className="btn btn-primary btn-lg">
+                Switch your café
+              </Link>
+              <a href="#disappear" className="btn btn-outline btn-lg">
+                Watch it disappear
+              </a>
+            </div>
           </div>
         </div>
       </section>
