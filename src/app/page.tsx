@@ -13,6 +13,8 @@ import { NotifyForm } from "@/components/NotifyForm";
 import { PlaVsPha } from "@/components/PlaVsPha";
 import { PostImage } from "@/components/PostImage";
 import { PosterWall } from "@/components/PosterWall";
+import { StreetInterviews } from "@/components/StreetInterviews";
+import { INTERVIEWS } from "@/data/interviews";
 import { CAFES, CAFES_MIN, CAFES_SWITCHED, FOUNDERS, FOUNDER_VIDEO, LINES } from "@/data/site";
 import { post, RENDERABLE } from "@/data/posts";
 import { v } from "@/lib/asset-version";
@@ -43,17 +45,18 @@ export default async function HomePage() {
   const showCounter = CAFES_SWITCHED >= CAFES_MIN;
 
   const hero = post("01");
-  const problem = [post("05"), post("04"), post("02")].filter((p): p is NonNullable<typeof p> => !!p);
+  // Then what? Drink it, then wonder; then the lining answers the question.
+  const problem = [post("02"), post("05")].filter((p): p is NonNullable<typeof p> => !!p);
   const captions: Record<string, React.ReactNode> = {
-    "05": <>Every paper cup has a thin lining so it holds liquid. In most cups it is plastic.</>,
-    "04": (
+    "02": (
       <>
-        Most say &ldquo;compostable.&rdquo; <Claim verified={false}>Most need an industrial facility that Victoria&rsquo;s curbside compost doesn&rsquo;t send them to.</Claim>
+        Most takeaway cups say &ldquo;compostable.&rdquo; <Claim verified={false}>Most need an industrial facility that Victoria&rsquo;s curbside compost doesn&rsquo;t send them to.</Claim>
         {SHOW_UNVERIFIED ? null : " Most need an industrial facility to break down."}
       </>
     ),
-    "02": <>So they end up in the dump. Or on Fort Street.</>,
+    "05": <>Every paper cup has a thin lining so it holds liquid. In most cups it is plastic. So the cup ends up in the dump. Or on Fort Street.</>,
   };
+  const bottom = post("04");
   const boiled = post("06");
   const street = [post("08"), post("09")].filter((p): p is NonNullable<typeof p> => !!p);
   const scrap = { big: post("07"), mid: post("10"), small: post("03") };
@@ -62,9 +65,9 @@ export default async function HomePage() {
   return (
     <div className="mx-auto max-w-7xl px-4">
       {/* 6.1 hero: photo 01 carries the headline; the h1 is for readers and search. */}
-      <section className="hero-in grid gap-6 py-6 md:min-h-[calc(100dvh-72px)] md:grid-cols-[45fr_55fr] md:items-center md:gap-14 md:py-10">
+      <section className="hero-in grid gap-6 py-6 md:min-h-[calc(100dvh-72px)] md:grid-cols-[1fr_1fr] md:items-center md:gap-16 md:py-10">
         <h1 className="sr-only">{LINES.cupProblem}</h1>
-        {hero ? <PostImage post={hero} sizes="(min-width: 768px) 45vw, 100vw" priority quality={65} /> : null}
+        {hero ? <PostImage post={hero} sizes="(min-width: 1120px) 560px, (min-width: 768px) 50vw, 100vw" priority quality={65} className="md:max-h-[calc(100dvh-120px)] md:w-auto md:max-w-full" /> : null}
         <div>
           <p className="max-w-[40ch] text-[18px] leading-[1.45] md:text-[22px]">{LINES.heroSub}</p>
           <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
@@ -78,24 +81,40 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6.2 the problem: three posters, a swipe row on phones, three columns from md. */}
+      {/* 6.2 the problem: two posters side by side (a swipe row on phones). */}
       <section className="mt-12 md:mt-20" aria-labelledby="problem">
         <Reveal>
           <h2 id="problem" className="t-section max-w-[12ch]">
             Then what?
           </h2>
         </Reveal>
-        <ul className="carousel mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto md:grid md:grid-cols-3 md:gap-5 md:overflow-visible" aria-label="The problem, in three pictures">
+        <ul className="carousel -mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0" aria-label="The problem, in two pictures">
           {problem.map((p) => (
-            <li key={p.id} className="w-[85%] shrink-0 snap-start md:w-auto">
-              <PostImage post={p} sizes="(min-width: 768px) 33vw, 85vw" />
-              <p className="mt-3 text-[16px] leading-[1.45]">{captions[p.id]}</p>
+            <li key={p.id} className="w-[85%] shrink-0 snap-center md:w-auto">
+              <PostImage post={p} sizes="(min-width: 1120px) 550px, (min-width: 768px) 50vw, 85vw" />
+              <p className="mt-3 max-w-[48ch] text-[16px] leading-[1.45]">{captions[p.id]}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* 6.3 watch it disappear: the one dark band, the clip, and the boiling test beside it. */}
+      {/* 6.2b we asked Victoria: the street interviews, with the city doing the talking. */}
+      <section className="mt-16 md:mt-24" aria-labelledby="asked-h">
+        <div className="grid gap-8 md:grid-cols-[1fr_2fr] md:gap-14">
+          <Reveal>
+            <p className="t-label">Market research</p>
+            <h2 id="asked-h" className="t-section mt-3 max-w-[9ch]">
+              We asked Victoria.
+            </h2>
+            <p className="mt-6 max-w-[38ch] text-[18px] leading-[1.45]">One sign. One cooler of freezies. Four questions. Would you pay 15&cent; more for a cup that composts at home?</p>
+            <p className="mt-4 max-w-[38ch] text-[18px] leading-[1.45]">Victoria said yes. Then asked for a freezie. So this is not us telling you what the city wants. This is the city telling you.</p>
+            <p className="mt-4 max-w-[38ch] text-[14px] leading-[1.5] text-stone">Tap a clip. Sound on.</p>
+          </Reveal>
+          <StreetInterviews items={INTERVIEWS} />
+        </div>
+      </section>
+
+      {/* 6.3 watch it disappear: the one dark band, the clip, and the cup with no bottom beside it. */}
       <section id="disappear" className="bleed band-moss mt-16 scroll-mt-20 md:mt-24" aria-labelledby="disappear-h">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.1fr_1fr_1fr] md:items-center md:gap-10 md:py-24">
           <Reveal>
@@ -115,32 +134,43 @@ export default async function HomePage() {
           <div className="mx-auto w-full max-w-[460px]">
             <DecomposeVideo mp4="/media/decompose.mp4" webm="/media/decompose.webm" poster="/media/decompose-poster.jpg" />
           </div>
-          {boiled ? (
+          {bottom ? (
             <div className="mx-auto w-full max-w-[460px]">
-              <PostImage post={boiled} sizes="(min-width: 768px) 30vw, 100vw" className="!bg-moss" />
-              <Claim verified={false} as="p" className="mt-3 text-[15px] leading-[1.5] text-paper/85">
-                We test our own cups. Hot coffee, boiling water, the lot.
-              </Claim>
+              <PostImage post={bottom} sizes="(min-width: 768px) 30vw, 100vw" className="!bg-moss" />
+              <p className="mt-3 text-[15px] leading-[1.5] text-paper/85">Into the compost. That&rsquo;s where.</p>
             </div>
           ) : null}
         </div>
       </section>
 
-      {/* 6.4 PLA vs PHA, the 15-second version. */}
+      {/* 6.4 PLA vs PHA, the 15-second version, with the boiling test beside it. */}
       <section className="mt-16 md:mt-24" aria-labelledby="pla-pha">
-        <Reveal>
-          <h2 id="pla-pha" className="t-section max-w-[22ch]">
-            PLA vs PHA. The 15-second version.
-          </h2>
-        </Reveal>
-        <Reveal className="mt-8">
-          <PlaVsPha />
-        </Reveal>
-        <p className="mt-5 text-[16px]">
-          <Link href="/why-pha" className="font-bold underline underline-offset-4">
-            The full explanation →
-          </Link>
-        </p>
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr] md:items-start md:gap-14">
+          <div>
+            <Reveal>
+              <h2 id="pla-pha" className="t-section max-w-[16ch]">
+                PLA vs PHA. The 15-second version.
+              </h2>
+            </Reveal>
+            <Reveal className="mt-8">
+              <PlaVsPha />
+            </Reveal>
+            <p className="mt-5 text-[16px]">
+              <Link href="/why-pha" className="font-bold underline underline-offset-4">
+                The full explanation &rarr;
+              </Link>
+            </p>
+          </div>
+          {boiled ? (
+            <Reveal className="md:pt-2">
+              <PostImage post={boiled} sizes="(min-width: 1120px) 400px, (min-width: 768px) 36vw, 100vw" className="mx-auto max-w-[420px]" />
+              <p className="mx-auto mt-3 max-w-[420px] text-[15px] leading-[1.5]">
+                Hot cups, built for hot coffee. The difference is what happens after.{" "}
+                <Claim verified={false}>We test our own cups. Hot coffee, boiling water, the lot.</Claim>
+              </p>
+            </Reveal>
+          ) : null}
+        </div>
       </section>
 
       {/* 6.5 for cafés: calm, the cup-base image, no campaign photo. */}
@@ -245,7 +275,7 @@ export default async function HomePage() {
         </RevealGroup>
       </section>
 
-      {/* 6.8 founders: the video placeholder, then the scrapbook of 07, 10 and 03. */}
+      {/* 6.8 founders: photo 07 stands in for the video until it exists, then the lookout and the garage. */}
       <section className="mt-16 md:mt-24" aria-labelledby="founders-h">
         <div className="grid gap-10 md:grid-cols-2 md:items-start md:gap-14">
           <Reveal>
@@ -275,6 +305,8 @@ export default async function HomePage() {
           <div>
             {FOUNDER_VIDEO ? (
               <DecomposeVideo mp4={FOUNDER_VIDEO.mp4} webm={FOUNDER_VIDEO.webm} poster={FOUNDER_VIDEO.poster} className="!bg-paper-light" />
+            ) : scrap.big ? (
+              <PostImage post={scrap.big} sizes="(min-width: 1120px) 540px, (min-width: 768px) 50vw, 100vw" />
             ) : (
               <div className="flex aspect-[4/5] items-end border border-line bg-paper-light p-4">
                 <p className="text-[13px] font-bold uppercase tracking-[0.15em]">Founder video coming.</p>
@@ -282,12 +314,12 @@ export default async function HomePage() {
             )}
           </div>
         </div>
-        {/* the scrapbook: three photos at different sizes, offset, the small one leaning */}
-        {scrap.big || scrap.mid || scrap.small ? (
-          <div className="relative mt-10 grid grid-cols-12 gap-4 md:mt-14">
-            {scrap.big ? <PostImage post={scrap.big} sizes="(min-width: 768px) 55vw, 100vw" className="col-span-12 md:col-span-7" /> : null}
-            {scrap.mid ? <PostImage post={scrap.mid} sizes="(min-width: 768px) 35vw, 60vw" className="col-span-8 md:col-span-4 md:col-start-9 md:mt-24" /> : null}
-            {scrap.small ? <PostImage post={scrap.small} sizes="(min-width: 768px) 22vw, 40vw" className="col-span-5 col-start-8 -mt-10 rotate-[2.5deg] md:col-span-3 md:col-start-6 md:-mt-28" /> : null}
+        {/* the scrapbook: the lookout over Victoria and the garage, offset, the garage leaning */}
+        {scrap.mid || scrap.small ? (
+          <div className="mt-10 grid grid-cols-12 gap-4 md:mt-14">
+            {scrap.mid ? <PostImage post={scrap.mid} sizes="(min-width: 768px) 40vw, 60vw" className="col-span-7 md:col-span-5" /> : null}
+            {scrap.small ? <PostImage post={scrap.small} sizes="(min-width: 768px) 28vw, 40vw" className="col-span-5 mt-10 rotate-[2.5deg] md:col-span-4 md:col-start-7 md:mt-20" /> : null}
+            {FOUNDER_VIDEO && scrap.big ? <PostImage post={scrap.big} sizes="(min-width: 768px) 25vw, 60vw" className="col-span-7 md:col-span-3 md:col-start-10" /> : null}
           </div>
         ) : null}
       </section>

@@ -10,6 +10,7 @@ Everything the brief marks `[TBD]` or `[VERIFY]`, and where it sits in the code.
 4. **A real photo of Sulli and Jack together.** The home and about pages use the two separate portraits in public/team.
 5. **cup-base-studio.jpg** was not among the photos Greg sent. The "for cafés" sections use cup-sky-trees.jpg and cup-fisheye.jpg instead.
 5b. **Consent for photos 08 and 09** (the Legislature crowd, including children). Both are `consentConfirmed: false` in src/data/posts.ts and do not render anywhere; flip the flag once every person has given written permission, and the home mission section, the about page and the poster wall pick them up.
+5b2. **Consent for the street interview clips** (home, "We asked Victoria."): Sydney, Christina and Cassidy, interviewed at the Inner Harbour, in the founders' own social edits (src/data/interviews.ts, public/media/interviews). They are on the site at the founders' request; the same written-permission rule as 08/09 applies, so remove an entry from `INTERVIEWS` if anyone asks.
 5c. **The boiling-test caption** ("We test our own cups. Hot coffee, boiling water, the lot.") is an unverified claim until the founders confirm the wording; photo 06 shows without it in production.
 6. **Straw price and product name.** MTD-STRAW-BAMBOO in src/lib/catalog/seed.ts carries a placeholder price ($24 a pack of 250) and the white straw photo from docs/source-photos/straws. Set the real price, the name if straws get their own brand, and the "Also on Amazon" link.
 7. **Company email.** site.email defaults to hello@madetodisappear.com (NEXT_PUBLIC_CONTACT_EMAIL overrides).
@@ -38,4 +39,5 @@ Everything the brief marks `[TBD]` or `[VERIFY]`, and where it sits in the code.
 - Café inquiry form end to end (src/components/CafeInquiryForm.tsx → src/app/actions/cafe.ts).
 - Title, description, the hand-made 1200×630 share image (public/og.png: photo 01 whole on paper, never auto-cropped) and LocalBusiness schema (src/lib/seo.ts).
 - The twelve campaign photos compressed to AVIF, WebP and JPG under 300 KB (scripts/compress-posts.mjs), `src/data/posts.ts` with consent flags, the hero on photo 01 with a visually hidden h1, the problem carousel (05, 04, 02), the founders scrapbook (07, 10, 03), the closing on 11, the "From the street" wall with a lightbox, the 404 on 12, photos 05/04/06 on /why-pha and 07/03/10 on /about.
+- The street interviews on the home page (StreetInterviews: poster frame, tap to play with sound and the browser's controls, one at a time; clips trimmed of the old Cup Casa end card and encoded to 576×1024 MP4).
 - The favicon is the supplied short mark ("mtd." from website assets/mtd-icon-transparent.PNG) on paper.
