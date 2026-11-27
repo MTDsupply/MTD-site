@@ -15,7 +15,7 @@ import { PostImage } from "@/components/PostImage";
 import { Wordmark } from "@/components/Wordmark";
 import { PosterWall } from "@/components/PosterWall";
 import { ClipRow } from "@/components/ClipRow";
-import { GARDEN, INTERVIEWS, OUTTAKES } from "@/data/clips";
+import { INTERVIEWS, OUTTAKES } from "@/data/clips";
 import { CAFES, CAFES_MIN, CAFES_SWITCHED, FOUNDERS, FOUNDER_VIDEO, LINES } from "@/data/site";
 import { post, RENDERABLE } from "@/data/posts";
 import { v } from "@/lib/asset-version";
@@ -264,19 +264,19 @@ export default async function HomePage() {
         </RevealGroup>
       </section>
 
-      {/* 6.8 founders: text and the two portraits, with Sulli's garden clip in the column the founder video will take. */}
+      {/* 6.8 founders: text, then the two portraits large; the founder video takes the right column once it exists. */}
       <section className="mt-16 md:mt-24" aria-labelledby="founders-h">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr] md:items-center md:gap-14">
+        <div className={`grid gap-10 ${FOUNDER_VIDEO ? "md:grid-cols-2 md:items-start md:gap-14" : ""}`}>
           <Reveal>
             <h2 id="founders-h" className="t-section max-w-[9ch]">
               Two locals. One cup problem.
             </h2>
             <p className="mt-6 max-w-[42ch] text-[18px] leading-[1.45]">{LINES.founders}</p>
-            <ul className="mt-8 grid grid-cols-2 gap-4 md:gap-6">
+            <ul className={`mt-8 grid grid-cols-2 gap-4 ${FOUNDER_VIDEO ? "" : "md:gap-6 lg:max-w-4xl"}`}>
               {FOUNDERS.map((f) => (
                 <li key={f.name}>
                   <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
-                    <Image src={f.photo} alt={f.alt} fill quality={90} sizes="(min-width: 768px) 30vw, 50vw" className="object-cover" style={{ filter: "grayscale(1) contrast(1.05)" }} />
+                    <Image src={f.photo} alt={f.alt} fill quality={90} sizes={FOUNDER_VIDEO ? "(min-width: 768px) 25vw, 50vw" : "(min-width: 1120px) 440px, (min-width: 768px) 40vw, 50vw"} className="object-cover" style={{ filter: "grayscale(1) contrast(1.05)" }} />
                   </div>
                   <p className="mt-2 text-[15px] font-bold">
                     {f.first}, {f.age}
@@ -291,9 +291,11 @@ export default async function HomePage() {
               </Link>
             </p>
           </Reveal>
-          <div className="mx-auto w-full max-w-[380px]">
-            {FOUNDER_VIDEO ? <DecomposeVideo mp4={FOUNDER_VIDEO.mp4} webm={FOUNDER_VIDEO.webm} poster={FOUNDER_VIDEO.poster} className="!bg-paper-light" /> : <ClipRow items={[GARDEN]} cols={1} label="Sulli, from the garden" />}
-          </div>
+          {FOUNDER_VIDEO ? (
+            <div>
+              <DecomposeVideo mp4={FOUNDER_VIDEO.mp4} webm={FOUNDER_VIDEO.webm} poster={FOUNDER_VIDEO.poster} className="!bg-paper-light" />
+            </div>
+          ) : null}
         </div>
       </section>
 
