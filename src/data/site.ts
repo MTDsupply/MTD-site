@@ -11,8 +11,8 @@ export const CAFES_MIN = 5;
 export const CAFES: { name: string; logo?: string; href?: string }[] = [];
 
 export const FOUNDERS = [
-  { first: "Sulli", name: "Sullivan Bryan", age: 18, role: "CEO", photo: "/team/sullivan-bryan.jpg", alt: "Sulli Bryan, outdoors, in a dark suit" },
-  { first: "Jack", name: "Jack Hill", age: 22, role: "President & COO", photo: "/team/jack-hill.jpg", alt: "Jack Hill, in a light blue shirt, under a garden pergola" },
+  { first: "Sulli", name: "Sullivan Bryan", age: 18, role: "Co-founder", photo: "/team/sullivan-bryan.jpg", alt: "Sulli Bryan, outdoors, in a dark suit" },
+  { first: "Jack", name: "Jack Hill", age: 22, role: "Co-founder", photo: "/team/jack-hill.jpg", alt: "Jack Hill, in a light blue shirt, under a garden pergola" },
 ] as const;
 
 /** The founder film is not shot yet; while this is null the home page shows the labelled 4:5 placeholder the brief asks for. */

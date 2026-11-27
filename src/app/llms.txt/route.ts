@@ -72,7 +72,7 @@ export async function GET() {
     `- [Learn](${base}/learn): sourced explainers on cup linings.`,
     ...ARTICLES.map((a) => `  - [${a.title}](${base}/learn/${a.slug}): ${a.description}`),
     `- [Shipping and returns](${base}/shipping-returns)`,
-    `- [About](${base}/about): founders Sullivan Bryan (Chief Executive Officer) and Jack Hill (President and Chief Operating Officer).`,
+    `- [About](${base}/about): co-founders Sullivan Bryan and Jack Hill.`,
     `- [Contact](${base}/contact): ${site.email}${site.phone ? `, ${site.phone}` : ""}.`,
     ...site.social.map((s) => `- [${s.name}](${s.url}): ${s.handle}`),
     `- [Price list (PDF)](${base}/price-list.pdf)`,

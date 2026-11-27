@@ -101,8 +101,8 @@ export function organizationLd() {
       { "@type": "Country", name: "United States" },
     ],
     founder: [
-      { "@type": "Person", name: "Sullivan Bryan", jobTitle: "CEO" },
-      { "@type": "Person", name: "Jack Hill", jobTitle: "President & COO" },
+      { "@type": "Person", name: "Sullivan Bryan", jobTitle: "Co-founder" },
+      { "@type": "Person", name: "Jack Hill", jobTitle: "Co-founder" },
     ],
     brand: [
       { "@type": "Brand", name: site.name },
