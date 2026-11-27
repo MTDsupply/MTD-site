@@ -109,7 +109,7 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
       <section className="mt-16 grid gap-8 md:mt-24 md:grid-cols-[1fr_380px] md:items-center md:gap-14">
         <Reveal>
           <h2 className="t-section max-w-[10ch]">We went door to door.</h2>
-          <p className="mt-5 max-w-[44ch] text-[17px] leading-[1.5]">Jack printed 15 pamphlets and walked them around downtown. 12 cafés got one. The rest were closed. If that was you, this page is the pamphlet.</p>
+          <p className="mt-5 max-w-[44ch] text-[17px] leading-[1.5]">We printed 15 pamphlets and walked them around downtown to the cafés that were open. If yours was closed, this page is the pamphlet.</p>
           <p className="mt-6">
             <a href="#inquiry" className="btn btn-primary">
               Switch your café
