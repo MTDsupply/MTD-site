@@ -65,10 +65,16 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
   const tagline = taglines[product.sku];
 
   // The gallery: the product alone, then the base mark, then the shared shots.
-  const own = [
-    { src: product.photo ?? null, alt: name },
-    { src: photoFor(product.sku, "alt"), alt: isLid ? `${name} on a 12 oz cup` : `${name} on its side, the mark on its base showing` },
-  ];
+  const own = isStraw
+    ? [
+        { src: product.photo ?? null, alt: `a ${name.replace(/s$/, "")} in a paper cup, held up over Victoria` },
+        { src: photoFor(product.sku, "alt"), alt: `a ${name.replace(/s$/, "")} in a mojito` },
+        { src: photoFor(product.sku, "life"), alt: `a ${name.replace(/s$/, "")} in an iced coffee` },
+      ]
+    : [
+        { src: product.photo ?? null, alt: name },
+        { src: photoFor(product.sku, "alt"), alt: isLid ? `${name} on a 12 oz cup` : `${name} on its side, the mark on its base showing` },
+      ];
   const shared = isLid
     ? [
         { src: sharedPhoto("life-hand"), alt: "A barista holding a lidded cup" },
@@ -80,8 +86,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
         { src: sharedPhoto("life-hand"), alt: "A barista holding a lidded cup" },
         { src: sharedPhoto("case"), alt: "A shipping case of cups, flaps open" },
       ];
-  // The straws are not a cup: their page shows their own photo only, none of the cup shots.
-  const photos = (isStraw ? own.slice(0, 1) : [...own, ...shared]).filter((p): p is { src: string; alt: string } => !!p.src);
+  // The straws show their own three photos and none of the cup shots.
+  const photos = (isStraw ? own : [...own, ...shared]).filter((p): p is { src: string; alt: string } => !!p.src);
 
   const goesWith = product.goesWith
     .map((s) => catalog.products.find((p) => p.sku === s))
