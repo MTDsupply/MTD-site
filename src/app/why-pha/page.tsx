@@ -10,6 +10,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { ARTICLES, SOURCES } from "@/lib/learn";
 import { PostImage } from "@/components/PostImage";
 import { post } from "@/data/posts";
+import { ClipRow } from "@/components/ClipRow";
+import { LIED_TO, LINING } from "@/data/clips";
 
 export const metadata = pageMeta({
   title: "Why PHA · PLA vs PHA, explained simply",
@@ -46,7 +48,10 @@ export default function WhyPhaPage() {
             <h2 className="t-page">Every cup has a lining.</h2>
             <p className="mt-4">Paper on its own soaks up coffee. So every hot cup gets a thin coat on the inside. You cannot see it, but it is there, and it is the part that matters.</p>
             <p className="mt-3">Most cups use ordinary plastic for that coat. That cup will never compost, anywhere. Some cups use PLA. Some use a water-based coating. Ours use PHA.</p>
-            {lining ? <PostImage post={lining} sizes="(min-width: 768px) 40vw, 100vw" className="mt-6 max-w-md" /> : null}
+            <div className="mt-6 grid grid-cols-2 gap-4 md:max-w-xl">
+              {lining ? <PostImage post={lining} sizes="(min-width: 768px) 20vw, 50vw" /> : null}
+              <ClipRow items={[LINING]} cols={1} label="The lining, peeled out" />
+            </div>
           </Reveal>
 
           <Reveal as="section">
@@ -155,6 +160,9 @@ export default function WhyPhaPage() {
         </div>
 
         <aside className="md:sticky md:top-24 md:self-start">
+          <div className="mb-4">
+            <ClipRow items={[LIED_TO]} cols={1} label="Sulli on the word compostable" />
+          </div>
           <div className="band-moss p-4">
             <DecomposeVideo mp4="/media/decompose.mp4" webm="/media/decompose.webm" poster="/media/decompose-poster.jpg" />
             <p className="mt-3 text-[13px] text-paper/75">Shown sped up. Breaks down in home compost conditions, so please don&rsquo;t litter.</p>
