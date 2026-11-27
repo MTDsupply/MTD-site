@@ -17,7 +17,7 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 
 /** How many cases of this product make up the volume threshold (10 for a case of 1,000). */
 export function bulkCasesFor(product: Product): number {
-  return Math.ceil(BULK_MIN_UNITS / product.caseCount);
+  return product.caseCount > 0 ? Math.ceil(BULK_MIN_UNITS / product.caseCount) : 0;
 }
 
 /** The volume price for one case, or null when the SKU has no volume tier. */

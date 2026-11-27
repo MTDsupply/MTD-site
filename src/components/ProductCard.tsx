@@ -30,14 +30,14 @@ export function ProductCard({
   const status = availabilityShort(product);
 
   return (
-    <article className="shot-card @container relative aspect-[2/3] h-full overflow-hidden" data-sku={product.sku} data-availability={availability} data-tone={product.categorySlug === "straws" ? "light" : undefined}>
+    <article className="shot-card @container relative aspect-[2/3] h-full overflow-hidden" data-sku={product.sku} data-availability={availability} data-tone={product.categorySlug === "straws" ? "sky" : undefined}>
       {/* The photo well is 12% taller than the card and anchored above it, so the product sits in the middle band, clear of the text. */}
       <Link href={href} aria-label={product.name} className="absolute inset-0 block">
         {photo ? <HoverSwap front={photo} hover={product.hover} alt={product.name} priority={priority} aspect="" className="shot-well" sizes="(min-width: 1024px) 33vw, 50vw" /> : null}
       </Link>
 
       {/* top: name and use, over the back wall */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 p-3.5 @[15rem]:p-5 @[22rem]:p-6">
+      <div className="card-top pointer-events-none absolute inset-x-0 top-0 p-3.5 @[15rem]:p-5 @[22rem]:p-6">
         <div className="flex items-baseline justify-between gap-3">
           <p className="t-label">{label}</p>
           <span className="sku hidden text-[11px] opacity-60 @[15rem]:inline">{product.sku}</span>

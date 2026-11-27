@@ -3,6 +3,7 @@ import { ARTICLES } from "@/lib/learn";
 import { site, restockNote } from "@/lib/site";
 import { claims } from "@/lib/copy";
 import { SHIPPING } from "@/lib/shipping";
+import { hasCase } from "@/lib/units";
 import { money, unitMoney, count } from "@/lib/format";
 import { hasVolumeTier, BULK_MIN_UNITS, PRINT_MIN_UNITS } from "@/lib/pricing";
 import { homeFaq } from "@/lib/faq";
@@ -37,7 +38,7 @@ export async function GET() {
     lines.push(
       `- [${p.name}](${base}/products/${p.categorySlug}/${p.sku.toLowerCase()}): SKU ${p.sku}. ${p.size}${p.specs.capacity ? ` (${p.specs.capacity})` : ""}. ${p.material}${
         p.specs.rimDiameter ? `, rim ${p.specs.rimDiameter}` : ""
-      }. ${money(p.casePrice)} per case of ${count(p.caseCount)} (${unitMoney(p.unitPrice)} per unit)${
+      }. ${hasCase(p) ? `${money(p.casePrice)} per case of ${count(p.caseCount)} (${unitMoney(p.unitPrice)} per unit)` : "Packs only, no case"}${
         p.bulkUnitPrice != null ? `; ${unitMoney(p.bulkUnitPrice)} per unit on orders of ${count(BULK_MIN_UNITS)}+ cups` : ""
       }. Packs: ${packs}. ${cert ? `${cert.name}, ${cert.certifier}${cert.number ? `, certificate ${cert.number}` : ""}.` : ""}${
         restockNote(p.restockWhen) ? ` ${restockNote(p.restockWhen)}; orders are accepted now.` : " In stock."

@@ -1,3 +1,4 @@
+import { hasCase } from "@/lib/units";
 import { getCatalog } from "@/lib/catalog/queries";
 import { site, restockNote } from "@/lib/site";
 import { SHIPPING } from "@/lib/shipping";
@@ -22,7 +23,7 @@ export async function GET() {
       const image = p.photo ? `${base}${p.photo}` : `${base}/og.png`;
       const availability = restockNote(p.restockWhen) ? "backorder" : "in_stock";
       const title = `${p.name}, pack of ${p.packCount.toLocaleString("en-CA")} · ${p.material}`;
-      const description = `${p.name}, ${p.material}. ${p.size}. 100% certified home-compostable material${cert ? `, certified by ${cert.certifier}` : ""}. Pack of ${p.packCount.toLocaleString("en-CA")}; cases of ${p.caseCount.toLocaleString("en-CA")} also available.`;
+      const description = `${p.name}, ${p.material}. ${p.size}.${cert ? ` 100% certified home-compostable material, certified by ${cert.certifier}.` : ""} Pack of ${p.packCount.toLocaleString("en-CA")}${hasCase(p) ? `; cases of ${p.caseCount.toLocaleString("en-CA")} also available` : ""}.`;
       return `  <item>
     <g:id>${esc(p.sku)}</g:id>
     <g:title>${esc(title)}</g:title>

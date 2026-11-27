@@ -1,3 +1,4 @@
+import { hasCase, unitsFor } from "@/lib/units";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -31,11 +32,13 @@ export async function generateMetadata({ params }: PageProps<"/products/[categor
   const p = products.find((x) => x.sku.toLowerCase() === sku.toLowerCase());
   if (!p) return {};
   const volume = p.bulkUnitPrice != null ? ` ${unitMoney(p.bulkUnitPrice)} each from ${count(BULK_MIN_UNITS)} cups.` : "";
+  const packs = unitsFor(p).filter((u) => u.kind === "pack");
+  const packLine = hasCase(p) ? `Packs of ${count(p.packCount)} from ${money(p.packPrice)}.` : `Packs of ${packs.map((u) => count(u.count)).join(", ")}, from ${money(p.packPrice)}.`;
   return pageMeta({
-    title: `${p.name}, certified home-compostable (${p.sku})`,
-    description: `${p.name} in ${p.material}${p.specs.capacity ? `, ${p.specs.capacity}` : ""}. 100% certified home-compostable material, TÜV Austria. ${money(
-      p.casePrice,
-    )} per case of ${count(p.caseCount)} (${unitMoney(p.unitPrice)} each).${volume} Packs of ${count(p.packCount)} from ${money(p.packPrice)}. Ships to Canada and the US.`,
+    title: hasCase(p) ? `${p.name}, certified home-compostable (${p.sku})` : `${p.name} (${p.sku})`,
+    description: hasCase(p)
+      ? `${p.name} in ${p.material}${p.specs.capacity ? `, ${p.specs.capacity}` : ""}. 100% certified home-compostable material, TÜV Austria. ${money(p.casePrice)} per case of ${count(p.caseCount)} (${unitMoney(p.unitPrice)} each).${volume} ${packLine} Ships to Canada and the US.`
+      : `${p.name}, ${p.material.toLowerCase()}. ${packLine} Ships to Canada and the US.`,
     path: productPath(p),
     image: p.photo ?? null,
     imageAlt: p.name,
@@ -45,6 +48,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[categor
 /** True of every product; the row under the description. */
 const CUP_FACTS = ["paper with a PHA lining", "100% certified home-compostable material", "certified by TÜV Austria"];
 const LID_FACTS = ["PHA, the same material as the lining", "100% certified home-compostable material", "certified by TÜV Austria"];
+const STRAW_FACTS = ["bamboo", "packs of 50, 100 and 200", "for anyone, not only cafés"];
 
 export default async function ProductPage({ params }: PageProps<"/products/[category]/[sku]">) {
   const { category, sku } = await params;
@@ -55,6 +59,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
 
   const cert = catalog.certs.find((c) => c.id === product.certId);
   const isLid = cat.slug === "lids";
+  const isStraw = cat.slug === "straws";
   const siblings = catalog.products.filter((p) => p.categorySlug === cat.slug && p.status === "live").sort((a, b) => a.sortOrder - b.sortOrder);
   const name = product.name.toLowerCase();
   const tagline = taglines[product.sku];
@@ -75,7 +80,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
         { src: sharedPhoto("life-hand"), alt: "A barista holding a lidded cup" },
         { src: sharedPhoto("case"), alt: "A shipping case of cups, flaps open" },
       ];
-  const photos = [...own, ...shared].filter((p): p is { src: string; alt: string } => !!p.src);
+  // The straws are not a cup: their page shows their own photo only, none of the cup shots.
+  const photos = (isStraw ? own.slice(0, 1) : [...own, ...shared]).filter((p): p is { src: string; alt: string } => !!p.src);
 
   const goesWith = product.goesWith
     .map((s) => catalog.products.find((p) => p.sku === s))
@@ -105,6 +111,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
         {/* the photographs */}
         <div>
           <ProductGallery name={product.name} photos={photos} />
+          {isStraw ? null : (
           <div className="mt-6 hidden items-center gap-5 border border-line bg-card p-4 lg:flex">
             <div className="relative h-[88px] w-[88px] shrink-0 overflow-hidden bg-card">
               {sharedPhoto("case") ? <Image src={sharedPhoto("case")!} alt="" fill sizes="88px" className="object-cover" /> : null}
@@ -117,6 +124,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
               get a quote
             </Link>
           </div>
+          )}
         </div>
 
         {/* the buy box */}
@@ -127,14 +135,16 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
           <h1 className="t-section mt-3 text-ink">{name}.</h1>
           <p className="t-lead mt-4 max-w-[40ch] text-ink">
             {tagline ? `${tagline.charAt(0).toUpperCase()}${tagline.slice(1)} ` : ""}
-            {product.material}, {count(product.caseCount)} to a case.
+            {product.material}, {hasCase(product) ? `${count(product.caseCount)} to a case.` : `in packs of ${unitsFor(product).map((u) => count(u.count)).join(", ")}.`}
           </p>
-          <div className="mt-3">
-            <CertChip cert={cert} sku={product.sku} compact />
-          </div>
+          {cert ? (
+            <div className="mt-3">
+              <CertChip cert={cert} sku={product.sku} compact />
+            </div>
+          ) : null}
 
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-y border-line py-3" aria-label="About this product">
-            {(isLid ? LID_FACTS : CUP_FACTS).map((f) => (
+            {(isStraw ? STRAW_FACTS : isLid ? LID_FACTS : CUP_FACTS).map((f) => (
               <li key={f} className="t-label flex items-center gap-2 !text-stone">
                 <span aria-hidden="true" className="inline-block h-1.5 w-1.5 rounded-full bg-ink" />
                 {f}
@@ -209,7 +219,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
         </div>
       </Reveal>
 
-      {counter ? (
+      {counter && !isStraw ? (
         <Reveal as="section" className="mt-16 grid md:mt-24 md:grid-cols-2">
           <div className="relative aspect-[3/2] overflow-hidden bg-soil-band md:aspect-auto md:min-h-[460px]">
             <Image src={counter} alt="A lidded cup on a café counter beside a croissant" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
@@ -231,7 +241,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
 
       {related.length ? (
         <Reveal as="section" className="mt-16 md:mt-24">
-          <h2 className="t-section text-ink">goes with it.</h2>
+          <h2 className="t-section text-ink">{isStraw ? "the rest of the range." : "goes with it."}</h2>
           <div className={`mt-8 grid grid-cols-2 gap-3 md:gap-4 ${related.length >= 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
             {related.map((p) => (
               <ProductCard key={p.sku} product={p} categoryName={catalog.categories.find((c) => c.slug === p.categorySlug)?.name.toLowerCase()} />

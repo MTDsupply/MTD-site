@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Cert, Product } from "@/lib/catalog/types";
 import { count } from "@/lib/format";
+import { hasCase, unitsFor } from "@/lib/units";
 
 export function SpecTable({ product, cert }: { product: Product; cert?: Cert }) {
   const rows: [string, React.ReactNode][] = [
@@ -11,12 +12,13 @@ export function SpecTable({ product, cert }: { product: Product; cert?: Cert }) 
     ["Capacity", product.specs.capacity ?? "—"],
     ["Rim diameter", product.specs.rimDiameter ?? "—"],
     ["Length", product.specs.length ?? "—"],
-    ["Case count", `${count(product.caseCount)} units`],
-    ["Pack count", `${count(product.packCount)} units`],
+    ["Case count", hasCase(product) ? `${count(product.caseCount)} units` : "—"],
+    ["Pack sizes", unitsFor(product).filter((u) => u.kind === "pack").map((u) => count(u.count)).join(", ")],
     ["Case dimensions", product.specs.caseDimensions ?? "—"],
     ["Case weight", product.specs.caseWeight ?? "—"],
-    ["Certification", cert ? cert.name : "In testing"],
-    ["Certifier", cert ? cert.certifier : "TÜV Austria"],
+    // The certification rows belong to the certified material (cups and lids); the bamboo straws carry no claim.
+    ["Certification", product.categorySlug === "straws" ? "—" : cert ? cert.name : "In testing"],
+    ["Certifier", product.categorySlug === "straws" ? "—" : cert ? cert.certifier : "TÜV Austria"],
     [
       "Certificate",
       cert ? (

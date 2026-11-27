@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { Category, Cert, Product } from "@/lib/catalog/types";
 import { site, restockNote } from "@/lib/site";
 import { SHIPPING } from "@/lib/shipping";
-import { unitsFor } from "@/lib/units";
+import { hasCase, unitsFor } from "@/lib/units";
 import { bulkCasePrice, bulkCasesFor, BULK_MIN_UNITS } from "@/lib/pricing";
 
 /*
@@ -284,7 +284,8 @@ export function productLd(p: Product, cert: Cert | undefined, category: Category
     ["Capacity", p.specs.capacity],
     ["Rim diameter", p.specs.rimDiameter],
     ["Lining", p.specs.lining],
-    ["Case count", `${p.caseCount.toLocaleString("en-CA")} units`],
+    ["Length", p.specs.length],
+    ["Case count", hasCase(p) ? `${p.caseCount.toLocaleString("en-CA")} units` : undefined],
     ["Case dimensions", p.specs.caseDimensions],
     ["Case weight", p.specs.caseWeight],
   ];
@@ -298,16 +299,16 @@ export function productLd(p: Product, cert: Cert | undefined, category: Category
     mpn: p.sku,
     url,
     ...(images.length ? { image: images } : {}),
-    description: `${p.name}, ${p.material}. ${p.size}. Made from 100% certified home-compostable material, certified by ${site.certifier}. Sold in packs of ${units
+    description: `${p.name}, ${p.material}. ${p.size}.${cert ? ` Made from 100% certified home-compostable material, certified by ${cert.certifier}.` : ""} Sold in packs of ${units
       .filter((u) => u.kind === "pack")
       .map((u) => u.count)
-      .join(", ")} and cases of ${p.caseCount.toLocaleString("en-CA")}.`,
+      .join(", ")}${hasCase(p) ? ` and cases of ${p.caseCount.toLocaleString("en-CA")}` : ""}.`,
     brand: { "@type": "Brand", name: site.name },
     manufacturer: { "@id": ORG_ID },
     material: p.material,
     category: category?.name ?? p.categorySlug,
     ...(p.specs.capacity ? { size: p.size } : {}),
-    color: "White",
+    ...(p.categorySlug === "straws" ? {} : { color: "White" }),
     ...(cert
       ? {
           hasCertification: {

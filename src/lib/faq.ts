@@ -1,4 +1,5 @@
 import type { Catalog, Product } from "@/lib/catalog/types";
+import { hasCase } from "@/lib/units";
 import { site, stockSentence } from "@/lib/site";
 import { SHIPPING } from "@/lib/shipping";
 import { money, unitMoney, count } from "@/lib/format";
@@ -69,9 +70,12 @@ export function productFaq(p: Product, catalog: Catalog): [string, string][] {
     .map((s) => catalog.products.find((x) => x.sku === s))
     .filter((x): x is Product => !!x && x.status === "live");
   const packs = (p.packs?.length ? p.packs : [{ count: p.packCount, price: p.packPrice }]).slice().sort((a, b) => a.count - b.count);
-  const price = `${money(p.casePrice)} per case of ${count(p.caseCount)} (${unitMoney(p.unitPrice)} each)${
-    p.bulkUnitPrice != null ? `, or ${unitMoney(p.bulkUnitPrice)} each on orders of ${count(BULK_MIN_UNITS)} cups or more (${count(bulkCasesFor(p))} cases)` : ""
-  }. Packs: ${list(packs.map((t) => `${money(t.price)} for ${count(t.count)}`))}. Prices in CAD before tax.`;
+  const packLine = `Packs: ${list(packs.map((t) => `${money(t.price)} for ${count(t.count)}`))}. Prices in CAD before tax.`;
+  const price = hasCase(p)
+    ? `${money(p.casePrice)} per case of ${count(p.caseCount)} (${unitMoney(p.unitPrice)} each)${
+        p.bulkUnitPrice != null ? `, or ${unitMoney(p.bulkUnitPrice)} each on orders of ${count(BULK_MIN_UNITS)} cups or more (${count(bulkCasesFor(p))} cases)` : ""
+      }. ${packLine}`
+    : `${packLine} There is no case size; a pack is the biggest unit.`;
   const out: [string, string][] = [];
   if (p.categorySlug === "cups") {
     out.push([
@@ -86,6 +90,11 @@ export function productFaq(p: Product, catalog: Catalog): [string, string][] {
     out.push([`Which cups does the ${lc(p.name)} fit?`, `The ${list(partners.map((x) => x.size))} hot cups. ${p.specs.rimDiameter ? `Rim: ${p.specs.rimDiameter}.` : ""}`.trim()]);
   }
   out.push([`How much does the ${lc(p.name)} cost?`, price]);
+  if (p.categorySlug === "straws") {
+    out.push([`Can the ${lc(p.name)} go in a home compost pile?`, `Yes. They are bamboo. Snap them up and bury them in the pile with food scraps.`]);
+    out.push([`What are the ${lc(p.name)} made of?`, `${p.material}. ${p.specs.length ? `Each one is ${p.specs.length} long. ` : ""}Not a cup, not paper, and there is no lining.`]);
+    return out;
+  }
   out.push([
     `Can the ${lc(p.name)} go in a home compost pile?`,
     `Yes. It is made from 100% certified home-compostable material, certified by ${site.certifier}. Tear it up, bury it in the pile with food scraps and turn the pile as usual.`,

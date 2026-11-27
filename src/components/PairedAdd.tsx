@@ -5,7 +5,7 @@ import { useState } from "react";
 import { addToCart, type Unit } from "@/lib/store/cart";
 import { useMode } from "@/lib/store/mode";
 import { money, unitMoney, count } from "@/lib/format";
-import { unitsFor } from "@/lib/units";
+import { productNoun, unitsFor } from "@/lib/units";
 import type { Product } from "@/lib/catalog/types";
 
 /**
@@ -20,7 +20,7 @@ export function PairedAdd({ product }: { product: Product; label?: string }) {
   const pick = mode === "business" ? units.find((u) => u.kind === "case") ?? units[0] : units[0];
   const [added, setAdded] = useState(false);
   const href = `/products/${product.categorySlug}/${product.sku.toLowerCase()}`;
-  const noun = product.categorySlug === "lids" ? "lid" : "cup";
+  const noun = productNoun(product);
 
   const submit = () => {
     addToCart({ sku: product.sku, unit: pick.unit as Unit, qty: 1 });

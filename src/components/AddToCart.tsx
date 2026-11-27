@@ -4,7 +4,7 @@ import Link from "next/link";
 import { addToCart, type Unit } from "@/lib/store/cart";
 import { useMode } from "@/lib/store/mode";
 import { money, count, unitMoney } from "@/lib/format";
-import { unitsFor, unitInfo } from "@/lib/units";
+import { unitsFor, unitInfo, hasCase, productNoun } from "@/lib/units";
 import { priceFor, bulkCasesFor } from "@/lib/pricing";
 import type { Product } from "@/lib/catalog/types";
 import { availabilityOf, buyLabel } from "@/lib/availability";
@@ -21,7 +21,7 @@ export function AddToCart({ product, compact = false }: { product: Product; comp
   const mode = useMode();
   const units = unitsFor(product);
   const [chosen, setChosen] = useState<Unit | null>(null);
-  const unit: Unit = chosen ?? (mode === "business" ? "case" : units[0].unit);
+  const unit: Unit = chosen ?? (mode === "business" && hasCase(product) ? "case" : units[0].unit);
   const info = unitInfo(product, unit);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
@@ -29,7 +29,7 @@ export function AddToCart({ product, compact = false }: { product: Product; comp
   const priced = priceFor(product, info, qty);
   const perUnit = priced.price / info.count;
   const lineTotal = qty * priced.price;
-  const noun = product.categorySlug === "lids" ? "lid" : product.categorySlug === "straws" ? "straw" : "cup";
+  const noun = productNoun(product);
   const nouns = `${noun}s`;
   // Brief, section 6.7: nothing that is not available shows "add to cart"; a reserve takes the order for the restock month.
   const availability = availabilityOf(product);
@@ -43,7 +43,7 @@ export function AddToCart({ product, compact = false }: { product: Product; comp
   };
 
   const volumeLine =
-    mode === "business" || !compact ? (
+    hasCase(product) && (mode === "business" || !compact) ? (
       product.bulkUnitPrice != null ? (
         <p className="text-[13px] tnum text-stone">
           {count(bulkCasesFor(product))} cases or more in one order: {unitMoney(product.bulkUnitPrice)} per unit, applied in the cart.
@@ -62,7 +62,7 @@ export function AddToCart({ product, compact = false }: { product: Product; comp
     return (
       <div className="space-y-2">
         <div className="grid grid-cols-[auto_1fr] gap-1.5 sm:flex sm:flex-wrap">
-          <select aria-label="Pack or case" className="input col-span-2 min-w-0 sm:col-span-1 sm:min-w-[7.5rem] sm:flex-1" value={unit} onChange={(e) => setChosen(e.target.value as Unit)}>
+          <select aria-label={hasCase(product) ? "Pack or case" : "Pack size"} className="input col-span-2 min-w-0 sm:col-span-1 sm:min-w-[7.5rem] sm:flex-1" value={unit} onChange={(e) => setChosen(e.target.value as Unit)}>
             {units.map((u) => (
               <option key={u.unit} value={u.unit}>
                 {u.label}
@@ -81,8 +81,8 @@ export function AddToCart({ product, compact = false }: { product: Product; comp
 
   return (
     <div>
-      <p className="t-label">pack or case</p>
-      <div role="radiogroup" aria-label="Pack or case" className="mt-2 flex flex-wrap gap-2">
+      <p className="t-label">{hasCase(product) ? "pack or case" : "pack size"}</p>
+      <div role="radiogroup" aria-label={hasCase(product) ? "Pack or case" : "Pack size"} className="mt-2 flex flex-wrap gap-2">
         {units.map((u) => {
           const on = u.unit === unit;
           return (

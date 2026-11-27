@@ -1006,7 +1006,10 @@ html[data-scrolled] .header-surface { border-bottom-color: var(--color-line); }
 /* Headings on paper keep ink, whatever opacity utility they came with; the hero fills the width. */
 .t-hero, .t-section, .t-page, .t-heading { color: var(--color-ink); }
 .text-stone, .text-ash { color: var(--color-stone); }
-/* A card whose photograph is light (the straws) takes ink type and an ink order button. */
+/* A card whose photograph is sky at the top and trees at the bottom (the straws, held up over Victoria): ink type up top, the usual white below. */
+.shot-card[data-tone="sky"] .card-top h3, .shot-card[data-tone="sky"] .card-top .t-label, .shot-card[data-tone="sky"] .card-top p, .shot-card[data-tone="sky"] .card-top .sku { color: var(--color-ink); }
+.shot-card[data-tone="sky"], .shot-card[data-tone="sky"] .hover-swap { background: #2a3a2f; }
+/* A card whose photograph is light takes ink type and an ink order button. */
 .shot-card[data-tone="light"] h3, .shot-card[data-tone="light"] .t-label, .shot-card[data-tone="light"] p, .shot-card[data-tone="light"] .sku { color: var(--color-ink); }
 .shot-card[data-tone="light"] p.border-white\/70 { border-color: var(--color-ink); }
 .shot-card[data-tone="light"] .btn-order { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }

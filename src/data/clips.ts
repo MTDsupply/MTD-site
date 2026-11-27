@@ -26,12 +26,12 @@ export const INTERVIEWS: Clip[] = [
 /** Sulli, to camera, on the word "compostable" (captions burnt in). */
 export const LIED_TO: Clip = { id: "lied-to", title: "Listen up, coffee", line: "Sulli on what “compostable” on a cup actually means. Captions on.", mp4: "/media/interviews/lied-to.mp4", poster: "/media/interviews/lied-to.jpg", seconds: 49 };
 
-/** Sulli, from the garden. */
-export const GARDEN: Clip = { id: "garden", title: "Sulli", line: "From the garden, which is also the office.", mp4: "/media/interviews/garden.mp4", poster: "/media/interviews/garden.jpg", seconds: 17 };
+/** Jack, with pliers and a lighter, setting the lining from a paper cup on fire. */
+export const LINING: Clip = { id: "lining", title: "Jack", line: "Pulls the lining out of a paper cup and lights it.", mp4: "/media/interviews/lining.mp4", poster: "/media/interviews/lining.jpg", seconds: 26 };
 
 /** The ones we could not leave out: Sulli eating the lining, Jack on the dock, Jack by the hedge. */
 export const OUTTAKES: Clip[] = [
-  { id: "lining", title: "Sulli", line: "Peels the lining out of a paper cup. Then eats it.", mp4: "/media/interviews/lining.mp4", poster: "/media/interviews/lining.jpg", seconds: 26 },
+  { id: "garden", title: "Sulli", line: "Eats the lining.", mp4: "/media/interviews/garden.mp4", poster: "/media/interviews/garden.jpg", seconds: 17 },
   { id: "dock", title: "Jack", line: "A plastic cup, a dock, and the harbour.", mp4: "/media/interviews/dock.mp4", poster: "/media/interviews/dock.jpg", seconds: 15 },
   { id: "hedge", title: "Jack", line: "By the hedge.", mp4: "/media/interviews/hedge.mp4", poster: "/media/interviews/hedge.jpg", seconds: 8 },
 ];
