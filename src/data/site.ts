@@ -30,7 +30,7 @@ export const LINES = {
   mission: "Every takeaway cup in Victoria, made to disappear. Then the rest of Canada.",
   heroSub: "Most 'compostable' cups never compost. Ours disappear in your backyard bin. Two locals, fixing Victoria first.",
   cafePromise: "We love your brand. We'll never compete with it. Your logo stays on the cup; ours sits quietly on the base so your customers know it's the real thing.",
-  founders: "We're Sulli (18) and Jack (22). We grew up here. Our HQ is a garage. We got tired of cups that say 'compostable' and aren't. So we fixed the cup.",
+  founders: "We're Sulli (18) and Jack (22). We grew up here. We got tired of cups that say 'compostable' and aren't. So we fixed the cup.",
   madeIn: "Made in Victoria, BC. Made to Disappear Packaging Ltd.",
 };
 
