@@ -58,7 +58,6 @@ export default async function HomePage() {
   };
   const street = [post("08"), post("09")].filter((p): p is NonNullable<typeof p> => !!p);
   const lookout = post("10");
-  const closing = post("11");
 
   return (
     <div className="mx-auto max-w-7xl px-4">
@@ -296,15 +295,17 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6.9 closing: photo 11 carries the line; the actions sit beside it. */}
+      {/* 6.9 closing: the pocket cup, the one handwritten line, two actions (the user asked for this photo back over 11). */}
       <section className="bleed mt-16 md:mt-24" aria-labelledby="closing">
-        <h2 id="closing" className="sr-only">
-          {LINES.weGotYou}
-        </h2>
         <div className="grid md:grid-cols-2">
-          {closing ? <PostImage post={closing} sizes="(min-width: 768px) 50vw, 100vw" className="w-full md:max-h-[720px]" /> : null}
+          <div className="relative aspect-[4/5] bg-paper-light md:aspect-auto md:min-h-[640px]">
+            <Image src={v("/media/pocket-cup.jpg")} alt="A lidded cup in the back pocket of a pair of jeans, with don't worry, we got you written on the side" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          </div>
           <div className="flex flex-col justify-center px-4 py-12 md:px-16 md:py-20">
-            <p className="max-w-[40ch] text-[18px] leading-[1.45] md:text-[20px]">Switch your café, or get one email when the first cups land in Victoria.</p>
+            <h2 id="closing" className="t-hand max-w-[12ch]">
+              {LINES.weGotYou}
+            </h2>
+            <p className="mt-5 max-w-[40ch] text-[17px] leading-[1.45]">Switch your café, or get one email when the first cups land in Victoria.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/cafes#inquiry" className="btn btn-primary btn-lg">
                 Switch your café
