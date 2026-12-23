@@ -16,8 +16,9 @@ export function ChromeGate({ children }: { children: ReactNode }) {
   );
 }
 
+/** The coming-soon branch shows no site header or footer anywhere; only /admin keeps them so the team can get around. */
 function Gate({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  if (pathname.startsWith("/go/")) return null;
+  if (!pathname.startsWith("/admin")) return null;
   return <>{children}</>;
 }

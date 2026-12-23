@@ -12,7 +12,7 @@ import { Plausible } from "@/components/Plausible";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { site } from "@/lib/site";
-import { SITE_DESCRIPTION, organizationLd, websiteLd } from "@/lib/seo";
+import { SITE_DESCRIPTION, organizationLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 
 // Headlines: Anton stands in for the condensed poster face until Greg confirms the exact font (TODO.md).
@@ -32,7 +32,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Home-compostable coffee cups for cafés`,
+    default: `${site.name} | Coming soon, starting in Victoria`,
     template: `%s · ${site.name}`,
   },
   description: SITE_DESCRIPTION,
@@ -47,10 +47,10 @@ export const metadata: Metadata = {
     locale: "en_CA",
     siteName: site.name,
     url: "/",
-    title: `${site.name} | Home-compostable coffee cups for cafés`,
+    title: `${site.name} | Coming soon, starting in Victoria`,
     description: SITE_DESCRIPTION,
   },
-  twitter: { card: "summary_large_image", title: `${site.name} | Home-compostable coffee cups for cafés`, description: SITE_DESCRIPTION },
+  twitter: { card: "summary_large_image", title: `${site.name} | Coming soon, starting in Victoria`, description: SITE_DESCRIPTION },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   formatDetection: { telephone: false },
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : undefined,
@@ -60,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-CA" className={`${anton.variable} ${caveat.variable} ${jetbrains.variable} h-full`}>
       <body className="flex min-h-full flex-col">
-        <JsonLd data={[organizationLd(), websiteLd()]} />
+        <JsonLd data={[organizationLd()]} />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

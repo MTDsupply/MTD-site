@@ -41,7 +41,7 @@ export async function subscribeNotify(_prev: NotifyState, formData: FormData): P
   }
 
   await notifyTeam({
-    subject: `New product alert signup: ${category?.name ?? "all products"}`,
+    subject: `New launch signup: ${category?.name ?? "coming-soon page"}`,
     text: `${email} asked to be notified when ${category?.name ?? "new products"} go live.`,
     replyTo: email,
   });
@@ -50,6 +50,6 @@ export async function subscribeNotify(_prev: NotifyState, formData: FormData): P
     ok: true,
     message: category
       ? `We'll email you when ${category.name.toLowerCase()} are in stock.`
-      : "We'll email you when new products go live.",
+      : "Thanks. We'll email you when the cups land in Victoria.",
   };
 }

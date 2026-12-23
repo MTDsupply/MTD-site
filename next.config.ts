@@ -5,12 +5,15 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  // Routes renamed by MTD_Website_Brief.md (section 5). The old URLs were live, so they redirect for good.
+  // Coming-soon branch: every page sends visitors to the one page at / until launch. Temporary (307) so search engines keep
+  // the real URLs for the launch. Left alone: the team area, sign-in, API routes (the Stripe webhook), the privacy page the
+  // sign-up links to, and anything with a file extension (images, robots.txt, the sitemap).
   async redirects() {
     return [
-      { source: "/business", destination: "/cafes", permanent: true },
-      { source: "/whats-in-your-cup", destination: "/why-pha", permanent: true },
-      { source: "/products/bamboo-straws", destination: "/products/straws/mtd-straw-bamboo", permanent: true },
+      { source: "/:path((?!api/|admin|auth/|_next/|privacy$)[^.]+)", destination: "/", permanent: false },
+      { source: "/llms.txt", destination: "/", permanent: false },
+      { source: "/merchant-feed.xml", destination: "/", permanent: false },
+      { source: "/price-list.pdf", destination: "/", permanent: false },
     ];
   },
   images: {
