@@ -123,8 +123,8 @@ export default function ComingSoonPage() {
         </div>
       </section>
 
-      {/* 4. The board: every café in Victoria we want to switch, a box to tick beside each (user, 2026-12-23). A café's logo
-          replaces its name, and its box is ticked, only once that café has agreed (src/data/victoria-cafes.ts). */}
+      {/* 4. The board: every café in Victoria we want to switch, a box to tick beside each (user, 2026-12-23). The wording is our
+          ambition, never a call-out of anyone on it. Logos stand in for names where we have the file (src/data/victoria-cafes.ts). */}
       <section className="mt-14 md:mt-24" aria-labelledby="board-h">
         <Reveal>
           <p className="t-label">The mission</p>
@@ -134,25 +134,26 @@ export default function ComingSoonPage() {
             </h2>
             <div>
               <p className="max-w-[42ch] text-[18px] leading-[1.45]">
-                This is the board. Our mission is to get every café in the city onto a cup that actually composts, and we cross each one off here when its cups arrive.
+                Victoria has some of the best cafés in the country, and our ambition is to see every one of them serving a cup that actually composts. This is the board we keep, and we tick a café off when its cups arrive.
               </p>
               <p className="mt-4 text-[15px] font-bold">
-                {crossed} of {VICTORIA_CAFES.length} crossed off. {NUMBER_WORDS[CAFES_SWITCHED] ?? CAFES_SWITCHED} Victoria cafés are already switching.
+                {crossed} of {VICTORIA_CAFES.length} ticked off. {NUMBER_WORDS[CAFES_SWITCHED] ?? CAFES_SWITCHED} Victoria cafés are already switching.
               </p>
             </div>
           </div>
         </Reveal>
         <ul className="mt-10 grid grid-cols-2 border-l border-t-[3px] border-ink sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" aria-label="Cafés in Victoria on our board">
           {VICTORIA_CAFES.map((c, i) => (
-            <li key={c.name} className={`relative flex aspect-[5/3] items-center justify-center border-b border-r border-ink p-4 text-center ${c.switched ? "bg-highlight" : "bg-paper-light"}`}>
-              <span className="tnum absolute left-2.5 top-2 text-[11px] text-stone">{String(i + 1).padStart(2, "0")}</span>
-              <span className="absolute right-2.5 top-2.5 flex h-4 w-4 items-center justify-center border border-ink text-[12px] font-bold leading-none" aria-hidden="true">
-                {c.switched ? "✕" : ""}
+            <li key={c.name} className={`relative flex aspect-[5/3] items-center justify-center border-b border-r border-ink p-4 text-center ${c.switched ? "bg-highlight" : c.dark ? "bg-ink" : "bg-paper-light"}`}>
+              <span className={`tnum absolute left-2.5 top-2 text-[11px] ${c.dark && !c.switched ? "text-paper/70" : "text-stone"}`}>{String(i + 1).padStart(2, "0")}</span>
+              <span className={`absolute right-2.5 top-2.5 flex h-4 w-4 items-center justify-center border text-[12px] font-bold leading-none ${c.dark && !c.switched ? "border-paper" : "border-ink"}`} aria-hidden="true">
+                {c.switched ? "✓" : ""}
               </span>
               {c.logo ? (
-                <Image src={c.logo} alt={c.name} width={220} height={110} className="max-h-[56%] w-auto max-w-[78%] object-contain" />
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={c.logo} alt={c.name} loading="lazy" className="absolute left-[14%] top-[24%] h-[58%] w-[72%] object-contain" />
               ) : (
-                <span className={`t-heading !text-[clamp(17px,1.9vw,26px)] !leading-[0.95] ${c.switched ? "line-through" : ""}`}>{c.name}</span>
+                <span className={`t-heading !text-[clamp(17px,1.9vw,26px)] !leading-[0.95] `}>{c.name}</span>
               )}
               <span className="sr-only">{c.switched ? ", switched" : ", not yet"}</span>
             </li>
@@ -164,7 +165,7 @@ export default function ComingSoonPage() {
           </li>
         </ul>
         <p className="mt-4 max-w-[60ch] text-[14px] leading-[1.5] text-stone">
-          If you run one of these cafés and want to be crossed off first, email <a href={`mailto:${site.email}`} className="font-bold underline underline-offset-4">{site.email}</a>.
+          If you run one of these cafés and want to be ticked off first, or would rather not be on the board, email <a href={`mailto:${site.email}`} className="font-bold underline underline-offset-4">{site.email}</a>.
         </p>
       </section>
 
