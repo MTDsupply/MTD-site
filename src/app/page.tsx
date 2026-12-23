@@ -114,7 +114,7 @@ export default function ComingSoonPage() {
         <Reveal>
           <div className="text-center">
             <p className="t-label">The mission</p>
-            <h2 id="board-h" className="t-section mx-auto mt-3 max-w-[22ch]">
+            <h2 id="board-h" className="t-section mx-auto mt-7 max-w-[22ch] md:mt-10">
               Every café in Greater Victoria. One at a time.
             </h2>
             <p className="mx-auto mt-7 max-w-[64ch] text-[18px] leading-[1.45] md:text-[20px]">
