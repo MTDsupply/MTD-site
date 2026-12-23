@@ -44,6 +44,11 @@ export const SOURCES: Record<string, Source> = {
     cite: "Capital Regional District, Organics: food scraps accepted and not accepted, and compostable plastics (read 27 November 2026).",
     href: "https://www.crd.ca/node/4948",
   },
+  tuvOk02: {
+    id: "tuvOk02",
+    cite: "TÜV Austria, OK compost HOME: initial acceptance tests, document OK02-e, sections 7.2.1 (90% biodegradation within twelve months at 20 to 30 °C) and 7.2.2 (disintegration test of at most six months).",
+    href: "https://be.tuvaustria.com/wp-content/uploads/sites/73/2024/03/CS-OK02-EN_OK_compost_HOME.pdf",
+  },
   tuvHome: {
     id: "tuvHome",
     cite: "TÜV Austria, OK compost HOME certification mark: scope and the standards based on it (AS 5810, NF T 51-800, EN 17427).",

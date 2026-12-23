@@ -82,7 +82,7 @@ export default function ComingSoonPage() {
               {[
                 ["25,000", <>plastic particles came off an ordinary lined paper cup into one cup of hot water in fifteen minutes.<sup>1</sup></>],
                 ["3.6x", <>as many particles came off cups with the &ldquo;compostable&rdquo; PLA lining as off the ordinary ones.<sup>2</sup></>],
-                ["12", <>months is how long the home-compost certification gives our material to break down in a backyard pile.</>],
+                ["6", <>months is the most the home-compost certification allows the material to break apart in a pile at garden temperature, and 90% of it has to be eaten by microbes within twelve.<sup>3</sup></>],
                 [`${SURVEY[0][0]}%`, <>of the {SURVEY_N} people we asked on the Inner Harbour would pay 15&cent; more for a cup that composts at home and has no microplastics.</>],
               ].map(([n, text], i) => (
                 <li key={i} className={`border-b border-line py-5 ${i % 2 === 0 ? "border-r pr-5" : "pl-5"}`}>
@@ -94,7 +94,8 @@ export default function ComingSoonPage() {
             <p className="mt-4 text-[11.5px] leading-[1.5] text-stone">
               1. <a href={SOURCES.ranjan.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{SOURCES.ranjan.cite}</a>{" "}
               2. <a href={SOURCES.yang.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{SOURCES.yang.cite}</a>{" "}
-              Neither study claims a proven health effect.
+              Neither study claims a proven health effect.{" "}
+              3. <a href={SOURCES.tuvOk02.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{SOURCES.tuvOk02.cite}</a>
             </p>
           </Reveal>
           <div className="mx-auto w-full max-w-[360px]">
