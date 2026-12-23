@@ -1024,3 +1024,11 @@ html[data-scrolled] .header-surface { border-bottom-color: var(--color-line); }
 @media (prefers-reduced-motion: no-preference) { .wall-tile { transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); } .wall-tile:hover { transform: rotate(0deg) scale(1.02); z-index: 1; } }
 .carousel { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .carousel::-webkit-scrollbar { display: none; }
+/* The coming-soon hero (HeroSpecks.tsx): the highlighter draws itself and the word crumbles on scroll. Without JavaScript the
+   stroke simply appears after a moment; under reduced motion it is there from the start and nothing moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .hl-draw::after { clip-path: inset(-20% calc(100% - var(--hl-p, 0%)) -20% -2%); animation: hl-fallback 0.01s 3.5s forwards; }
+  .hl-draw.hl-live::after { animation: none; }
+  .hl-draw.hl-live { clip-path: inset(-10% calc(var(--erode, 0) * 106% - 6%) -45% -6%); }
+}
+@keyframes hl-fallback { to { clip-path: none; } }

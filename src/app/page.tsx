@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { NotifyForm } from "@/components/NotifyForm";
+import { HeroSpecks } from "@/components/HeroSpecks";
 import { Wordmark } from "@/components/Wordmark";
 import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
@@ -30,6 +31,7 @@ export default function ComingSoonPage() {
   const crossed = VICTORIA_CAFES.filter((c) => c.switched).length;
   return (
     <div className="mx-auto max-w-7xl px-4">
+    <HeroSpecks />
     <div className="flex flex-col lg:min-h-dvh">
       <header className="py-6">
         <Wordmark className="h-5" />
@@ -40,7 +42,7 @@ export default function ComingSoonPage() {
       <section className="flex flex-1 flex-col pb-10" aria-labelledby="soon">
         <p className="t-label">Coming soon &middot; Starting in Victoria</p>
         <h1 id="soon" className="t-hero mt-4 !text-[clamp(46px,12.2vw,172px)]">
-          Coffee without <span className="hl">microplastics.</span>
+          Coffee without <span className="hl hl-draw">microplastics.</span>
         </h1>
         <div className="mt-10 flex flex-1 items-end">
           <div>
