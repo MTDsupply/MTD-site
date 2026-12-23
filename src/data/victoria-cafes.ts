@@ -3,7 +3,7 @@
  * The founders keep this list: add, remove or fix names here. `logo` is a file under public/cafes,
  * shown in place of the name. The logos were taken from each café's own website on 2026-12-23 at the
  * user's request, without asking the cafés, wherever a usable file was found: take
- * one down at once if its café asks. `switched` ticks the café off, only with the café's say-so.
+ * one down at once if its café asks. `switched` ticks the café off: it means the café has signed up to switch (not that it already serves our cups), and is set only with the café's say-so.
  */
 export type BoardCafe = { name: string; logo?: string; /** The logo is white, so its tile is ink. */ dark?: boolean; switched?: boolean };
 

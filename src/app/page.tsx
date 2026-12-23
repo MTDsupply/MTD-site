@@ -115,10 +115,10 @@ export default function ComingSoonPage() {
             </h2>
             <div>
               <p className="max-w-[42ch] text-[18px] leading-[1.45]">
-                Victoria and the towns around it have some of the best cafés in the country, and our ambition is to see every one of them, from Sooke to Sidney, serving a cup that actually composts. This is the board we keep, and we tick a café off when its cups arrive.
+                Victoria and the towns around it have some of the best cafés in the country, and our ambition is to see every one of them, from Sooke to Sidney, serving a cup that actually composts. This is the board we keep, and we tick a café off when it signs up to switch.
               </p>
               <p className="mt-4 text-[15px] font-bold">
-                {crossed} of {VICTORIA_CAFES.length} ticked off. {NUMBER_WORDS[CAFES_SWITCHED] ?? CAFES_SWITCHED} cafés are already switching.
+                {NUMBER_WORDS[CAFES_SWITCHED] ?? CAFES_SWITCHED} cafés have signed up to switch so far{crossed ? `, and ${crossed} of the ${VICTORIA_CAFES.length} on the board are ticked` : ", and we will tick them off here as soon as they say we can name them"}.
               </p>
             </div>
           </div>
@@ -136,7 +136,7 @@ export default function ComingSoonPage() {
               ) : (
                 <span className={`t-heading !text-[clamp(17px,1.9vw,26px)] !leading-[0.95] `}>{c.name}</span>
               )}
-              <span className="sr-only">{c.switched ? ", switched" : ", not yet"}</span>
+              <span className="sr-only">{c.switched ? ", signed up to switch" : ", not yet"}</span>
             </li>
           ))}
           <li className="col-span-2 flex items-center justify-center border-b border-r border-ink bg-ink p-4 text-center sm:col-span-1 sm:aspect-[5/3]">
@@ -146,7 +146,7 @@ export default function ComingSoonPage() {
           </li>
         </ul>
         <p className="mt-4 max-w-[60ch] text-[14px] leading-[1.5] text-stone">
-          If you run one of these cafés and want to be ticked off first, or would rather not be on the board, email <a href={`mailto:${site.email}`} className="font-bold underline underline-offset-4">{site.email}</a>.
+          If you run one of these cafés and want to sign up to switch, or would rather not be on the board, email <a href={`mailto:${site.email}`} className="font-bold underline underline-offset-4">{site.email}</a>.
         </p>
       </section>
 
