@@ -29,6 +29,7 @@ const NUMBER_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven
 
 export default function ComingSoonPage() {
   const crossed = VICTORIA_CAFES.filter((c) => c.switched).length;
+  const sulli = FOUNDERS[0];
   return (
     <div className="mx-auto max-w-7xl px-4">
     <HeroSpecks />
@@ -73,7 +74,7 @@ export default function ComingSoonPage() {
               There&rsquo;s plastic in your coffee.
             </h2>
             <p className="mt-7 max-w-[46ch] text-[18px] leading-[1.5] md:text-[20px]">
-              Almost every paper cup is lined with plastic, and some of it ends up in your drink. Our cup has a lining that microbes can eat, so the whole cup goes back to soil in a backyard compost.
+              Most paper cups have a thin plastic lining to stop them leaking, and hot coffee loosens tiny bits of that plastic into your drink. We made a cup with a lining that composts instead, so when you&rsquo;re done the whole cup can go in a backyard compost and turn back into soil.
             </p>
           </Reveal>
           <div className="w-full max-w-[300px] md:w-[280px]">
@@ -114,21 +115,8 @@ export default function ComingSoonPage() {
               Every café in Greater Victoria. One at a time.
             </h2>
             <div>
-              {/* The two of us, in colour, above the board's intro (user, 2026-12-23: photos to make it personable, not in the hero, not black and white). */}
-              <ul className="mb-6 grid max-w-[330px] grid-cols-2 gap-4" aria-label="The founders">
-                {FOUNDERS.map((f) => (
-                  <li key={f.first}>
-                    <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
-                      <Image src={f.photo} alt={f.alt} fill quality={90} sizes="160px" className="object-cover" />
-                    </div>
-                    <p className="mt-2 text-[14px] font-bold">
-                      {f.first}, {f.age}
-                    </p>
-                  </li>
-                ))}
-              </ul>
               <p className="max-w-[42ch] text-[18px] leading-[1.45]">
-                We&rsquo;re Sulli and Jack, and we grew up here. Victoria and the towns around it have some of the best cafés in the country, and our ambition is to see every one of them, from Sooke to Sidney, serving a cup that actually composts. This is the board we keep, and we tick a café off when it signs up to switch.
+                Victoria and the towns around it have some of the best cafés in the country, and our ambition is to see every one of them, from Sooke to Sidney, serving a cup that actually composts. This is the board we keep, and we tick a café off when it signs up to switch.
               </p>
               <p className="mt-4 text-[15px] font-bold">
                 {NUMBER_WORDS[CAFES_SWITCHED] ?? CAFES_SWITCHED} cafés have signed up to switch so far{crossed ? `, and ${crossed} of the ${VICTORIA_CAFES.length} on the board are ticked` : ", and we will tick them off here as soon as they say we can name them"}.
@@ -161,6 +149,37 @@ export default function ComingSoonPage() {
         <p className="mt-4 max-w-[60ch] text-[14px] leading-[1.5] text-stone">
           If you run one of these cafés and want to sign up to switch, or would rather not be on the board, email <a href={`mailto:${site.email}`} className="font-bold underline underline-offset-4">{site.email}</a>.
         </p>
+      </section>
+
+      {/* The closing: a message from Sulli, co-founder, in place of the two portraits that sat above the board (user, 2026-12-23).
+          The words are a stand-in for the layout; Sulli is writing the real message. */}
+      <section className="pb-14 md:pb-24" aria-labelledby="letter-h">
+        <Reveal>
+          <div className="grid gap-8 bg-paper-light p-6 md:grid-cols-[220px_1fr] md:gap-14 md:p-12 lg:grid-cols-[280px_1fr] lg:p-16">
+            <div className="max-w-[220px] md:max-w-none">
+              <div className="relative aspect-[4/5] overflow-hidden bg-[#ffffff]">
+                <Image src={sulli.photo} alt={sulli.alt} fill quality={90} sizes="280px" className="object-cover" />
+              </div>
+            </div>
+            <div className="max-w-[58ch]">
+              <p id="letter-h" className="t-label">A message from Sulli, co-founder</p>
+              <div className="mt-5 space-y-5 text-[18px] leading-[1.55] md:text-[20px]">
+                <p>
+                  Thanks for reading this far. Jack and I grew up in Victoria, and we started this because we found out the paper cups we drank from every day were lined with plastic.
+                </p>
+                <p>
+                  We spent a long time finding a lining that composts, and the first cups are going to cafés here at home before they go anywhere else. If you leave your email above, I&rsquo;ll let you know when you can get a coffee in one.
+                </p>
+                <p>If you run a café, or you just want to say hi, my inbox is open.</p>
+              </div>
+              <p className="t-hand mt-7 text-[44px] leading-none">Sulli</p>
+              <p className="mt-2 text-[14px]">
+                <span className="font-bold">{sulli.name}</span>, {sulli.role} &middot;{" "}
+                <a href={`mailto:${site.email}`} className="underline underline-offset-4">{site.email}</a>
+              </p>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       <footer className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line py-5 text-[14px]">
