@@ -112,19 +112,17 @@ export default function ComingSoonPage() {
           ambition, never a call-out of anyone on it. Logos stand in for names where we have the file (src/data/victoria-cafes.ts). */}
       <section className="pb-14 md:pb-20" aria-labelledby="board-h">
         <Reveal>
-          <p className="t-label">The mission</p>
-          <div className="mt-3 grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-14">
-            <h2 id="board-h" className="t-section max-w-[15ch]">
+          <div className="text-center">
+            <p className="t-label">The mission</p>
+            <h2 id="board-h" className="t-section mx-auto mt-3 max-w-[22ch]">
               Every café in Greater Victoria. One at a time.
             </h2>
-            <div>
-              <p className="max-w-[42ch] text-[18px] leading-[1.45]">
-                Victoria and the towns around it have some of the best cafés in the country, and our ambition is to see every one of them, from Sooke to Sidney, serving coffee without microplastics. This is the board we keep, and we tick a café off when it signs up to switch.
-              </p>
-              <p className="mt-4 text-[15px] font-bold">
-                {NUMBER_WORDS[CAFES_SWITCHED] ?? CAFES_SWITCHED} cafés have signed up to switch so far{crossed ? `, and ${crossed} of the ${VICTORIA_CAFES.length} on the board are ticked` : ", and we will tick them off here as soon as they say we can name them"}.
-              </p>
-            </div>
+            <p className="mx-auto mt-7 max-w-[64ch] text-[18px] leading-[1.45] md:text-[20px]">
+              Victoria and the towns around it have some of the best cafés in the country, and our ambition is to see every one of them, from Sooke to Sidney, serving coffee without microplastics. This is the board we keep, and we tick a café off when it signs up to switch.
+            </p>
+            <p className="mx-auto mt-4 max-w-[64ch] text-[15px] font-bold">
+              {NUMBER_WORDS[CAFES_SWITCHED] ?? CAFES_SWITCHED} cafés have signed up to switch so far{crossed ? `, and ${crossed} of the ${VICTORIA_CAFES.length} on the board are ticked` : ", and we will tick them off here as soon as they say we can name them"}.
+            </p>
           </div>
         </Reveal>
         <ul className="mt-10 grid grid-cols-2 border-l border-t-[3px] border-ink sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" aria-label="Cafés in Greater Victoria on our board">
