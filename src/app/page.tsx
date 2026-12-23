@@ -3,9 +3,10 @@ import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { NotifyForm } from "@/components/NotifyForm";
 import { Wordmark } from "@/components/Wordmark";
+import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
 import { DecomposeVideo } from "@/components/DecomposeVideo";
-import { CAFES_SWITCHED, SURVEY, SURVEY_N } from "@/data/site";
+import { CAFES_SWITCHED, FOUNDERS, SURVEY, SURVEY_N } from "@/data/site";
 import { SOURCES } from "@/lib/learn";
 import { VICTORIA_CAFES } from "@/data/victoria-cafes";
 
@@ -41,7 +42,7 @@ export default function ComingSoonPage() {
         <h1 id="soon" className="t-hero mt-4 !text-[clamp(46px,12.2vw,172px)]">
           Coffee without <span className="hl">microplastics.</span>
         </h1>
-        <div className="mt-10 flex flex-1 items-end">
+        <div className="mt-10 grid flex-1 items-end gap-10 lg:grid-cols-[1fr_auto] lg:gap-14">
           <div>
             <p className="max-w-[44ch] text-[18px] leading-[1.45] md:text-[21px]">
               Our mission is to make Victoria the first city that takes its coffee without microplastics. We&rsquo;re two locals who made a paper cup with a lining that microbes can eat, and the first cups are going to cafés here before the rest of Canada.
@@ -53,6 +54,20 @@ export default function ComingSoonPage() {
               </div>
             </div>
           </div>
+          {/* The two of us beside the line that says "two locals" (user, 2026-12-23: photos of Jack or Sulli to make it personable). */}
+          <ul className="grid max-w-[440px] grid-cols-2 gap-4 lg:w-[420px]" aria-label="The founders">
+            {FOUNDERS.map((f) => (
+              <li key={f.first}>
+                <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
+                  <Image src={f.photo} alt={f.alt} fill priority quality={90} sizes="(min-width: 1024px) 210px, 45vw" className="object-cover" style={{ filter: "grayscale(1) contrast(1.05)" }} />
+                </div>
+                <p className="mt-2 text-[15px] font-bold">
+                  {f.first}, {f.age}
+                </p>
+                <p className="text-[13px] text-stone">{f.role}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>
