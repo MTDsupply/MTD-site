@@ -48,7 +48,7 @@ export default function ComingSoonPage() {
         <div className="mt-10 flex flex-1 items-end">
           <div>
             <p className="max-w-[44ch] text-[18px] leading-[1.45] md:text-[21px]">
-              Our mission is to make Victoria the first city that takes its coffee without microplastics. We&rsquo;re two locals who made a paper cup with a lining that microbes can eat, and the first cups are going to cafés here before the rest of Canada.
+              Our mission is to make Victoria the first city that takes its coffee without microplastics. We&rsquo;re two locals who made a paper cup with no microplastics, and the first cups are going to cafés here before the rest of Canada.
             </p>
             <div id="signup" className="mt-8 max-w-[420px] scroll-mt-10">
               <p className="text-[15px] font-bold">Leave your email and we&rsquo;ll tell you when the cups land.</p>
@@ -74,7 +74,10 @@ export default function ComingSoonPage() {
               There&rsquo;s plastic in your coffee.
             </h2>
             <p className="mt-7 max-w-[46ch] text-[18px] leading-[1.5] md:text-[20px]">
-              Most paper cups have a thin plastic lining to stop them leaking, and hot coffee loosens tiny bits of that plastic into your drink. We made a cup with a lining that composts instead, so when you&rsquo;re done the whole cup can go in a backyard compost and turn back into soil.
+              Most paper cups have a thin plastic lining to stop them leaking, and hot coffee loosens tiny bits of that plastic into your drink. We made a cup without that lining, so your coffee has no microplastics in it.
+            </p>
+            <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.5] text-stone md:text-[17px]">
+              (Oh yeah, it&rsquo;s also home compostable.)
             </p>
           </Reveal>
           <div className="w-full max-w-[300px] md:w-[280px]">
@@ -116,7 +119,7 @@ export default function ComingSoonPage() {
             </h2>
             <div>
               <p className="max-w-[42ch] text-[18px] leading-[1.45]">
-                Victoria and the towns around it have some of the best cafés in the country, and our ambition is to see every one of them, from Sooke to Sidney, serving a cup that actually composts. This is the board we keep, and we tick a café off when it signs up to switch.
+                Victoria and the towns around it have some of the best cafés in the country, and our ambition is to see every one of them, from Sooke to Sidney, serving coffee without microplastics. This is the board we keep, and we tick a café off when it signs up to switch.
               </p>
               <p className="mt-4 text-[15px] font-bold">
                 {NUMBER_WORDS[CAFES_SWITCHED] ?? CAFES_SWITCHED} cafés have signed up to switch so far{crossed ? `, and ${crossed} of the ${VICTORIA_CAFES.length} on the board are ticked` : ", and we will tick them off here as soon as they say we can name them"}.
@@ -168,7 +171,7 @@ export default function ComingSoonPage() {
                   Thanks for reading this far. Jack and I grew up in Victoria, and we started this because we found out the paper cups we drank from every day were lined with plastic.
                 </p>
                 <p>
-                  We spent a long time finding a lining that composts, and the first cups are going to cafés here at home before they go anywhere else. If you leave your email above, I&rsquo;ll let you know when you can get a coffee in one.
+                  We spent a long time making a cup with no microplastics, and the first cups are going to cafés here at home before they go anywhere else. If you leave your email above, I&rsquo;ll let you know when you can get a coffee in one.
                 </p>
                 <p>If you run a café, or you just want to say hi, my inbox is open.</p>
               </div>
