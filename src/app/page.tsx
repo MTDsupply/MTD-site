@@ -42,7 +42,7 @@ export default function ComingSoonPage() {
         <h1 id="soon" className="t-hero mt-4 !text-[clamp(46px,12.2vw,172px)]">
           Coffee without <span className="hl">microplastics.</span>
         </h1>
-        <div className="mt-10 grid flex-1 items-end gap-10 lg:grid-cols-[1fr_auto] lg:gap-14">
+        <div className="mt-10 flex flex-1 items-end">
           <div>
             <p className="max-w-[44ch] text-[18px] leading-[1.45] md:text-[21px]">
               Our mission is to make Victoria the first city that takes its coffee without microplastics. We&rsquo;re two locals who made a paper cup with a lining that microbes can eat, and the first cups are going to cafés here before the rest of Canada.
@@ -54,20 +54,6 @@ export default function ComingSoonPage() {
               </div>
             </div>
           </div>
-          {/* The two of us beside the line that says "two locals" (user, 2026-12-23: photos of Jack or Sulli to make it personable). */}
-          <ul className="grid max-w-[440px] grid-cols-2 gap-4 lg:w-[420px]" aria-label="The founders">
-            {FOUNDERS.map((f) => (
-              <li key={f.first}>
-                <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
-                  <Image src={f.photo} alt={f.alt} fill priority quality={90} sizes="(min-width: 1024px) 210px, 45vw" className="object-cover" style={{ filter: "grayscale(1) contrast(1.05)" }} />
-                </div>
-                <p className="mt-2 text-[15px] font-bold">
-                  {f.first}, {f.age}
-                </p>
-                <p className="text-[13px] text-stone">{f.role}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     </div>
@@ -127,8 +113,21 @@ export default function ComingSoonPage() {
               Every café in Greater Victoria. One at a time.
             </h2>
             <div>
+              {/* The two of us, in colour, above the board's intro (user, 2026-12-23: photos to make it personable, not in the hero, not black and white). */}
+              <ul className="mb-6 grid max-w-[330px] grid-cols-2 gap-4" aria-label="The founders">
+                {FOUNDERS.map((f) => (
+                  <li key={f.first}>
+                    <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
+                      <Image src={f.photo} alt={f.alt} fill quality={90} sizes="160px" className="object-cover" />
+                    </div>
+                    <p className="mt-2 text-[14px] font-bold">
+                      {f.first}, {f.age}
+                    </p>
+                  </li>
+                ))}
+              </ul>
               <p className="max-w-[42ch] text-[18px] leading-[1.45]">
-                Victoria and the towns around it have some of the best cafés in the country, and our ambition is to see every one of them, from Sooke to Sidney, serving a cup that actually composts. This is the board we keep, and we tick a café off when it signs up to switch.
+                We&rsquo;re Sulli and Jack, and we grew up here. Victoria and the towns around it have some of the best cafés in the country, and our ambition is to see every one of them, from Sooke to Sidney, serving a cup that actually composts. This is the board we keep, and we tick a café off when it signs up to switch.
               </p>
               <p className="mt-4 text-[15px] font-bold">
                 {NUMBER_WORDS[CAFES_SWITCHED] ?? CAFES_SWITCHED} cafés have signed up to switch so far{crossed ? `, and ${crossed} of the ${VICTORIA_CAFES.length} on the board are ticked` : ", and we will tick them off here as soon as they say we can name them"}.
