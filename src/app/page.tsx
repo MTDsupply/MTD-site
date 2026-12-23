@@ -9,6 +9,7 @@ import { Reveal } from "@/components/Reveal";
 import { DecomposeVideo } from "@/components/DecomposeVideo";
 import { post } from "@/data/posts";
 import { CAFES_SWITCHED, FOUNDERS, LINES, SURVEY, SURVEY_N } from "@/data/site";
+import { SOURCES } from "@/lib/learn";
 import { VICTORIA_CAFES } from "@/data/victoria-cafes";
 
 const DESCRIPTION = "Made to Disappear makes a coffee cup that composts at home, lining and all. We are launching in Victoria, BC first. Leave your email and we will tell you when the cups land.";
@@ -31,6 +32,7 @@ export default function ComingSoonPage() {
   const poster = post("g12");
   const problem = post("01");
   const hereToday = post("g03");
+  const lining = post("05");
   const crossed = VICTORIA_CAFES.filter((c) => c.switched).length;
   return (
     <div className="mx-auto max-w-7xl px-4">
@@ -68,6 +70,46 @@ export default function ComingSoonPage() {
       </div>
 
     </div>
+
+      {/* 1b. Microplastics (user, 2026-12-23: lean into this angle). Every number is from a study already in learn.ts SOURCES.
+          The founders have no document for a flat "no microplastics" claim about our cup, so this says what the studies found
+          in ordinary cups and what a PHA particle is, in the words of the why-PHA article, and no more than that. */}
+      <section className="mt-14 md:mt-24" aria-labelledby="micro-h">
+        <div className="grid gap-10 md:grid-cols-[1.35fr_1fr] md:items-center md:gap-14">
+          <Reveal>
+            <p className="t-label">Microplastics</p>
+            <h2 id="micro-h" className="t-section mt-3 max-w-[11ch]">
+              There&rsquo;s plastic in your <span className="hl">coffee.</span>
+            </h2>
+            <p className="mt-6 max-w-[46ch] text-[18px] leading-[1.45] md:text-[20px]">
+              Almost every paper cup is lined with a thin film of plastic, and when you pour a hot drink into it some of that film comes off into the coffee you are about to drink.
+            </p>
+            <ul className="mt-8 grid max-w-[560px] grid-cols-2 border-t-[3px] border-ink">
+              <li className="border-b border-r border-line py-5 pr-5">
+                <p className="t-section !text-[clamp(52px,6.4vw,96px)]">25,000</p>
+                <p className="mt-3 text-[14px] leading-[1.45]">plastic particles came off an ordinary lined paper cup into one cup of hot water in fifteen minutes.<sup>1</sup></p>
+              </li>
+              <li className="border-b border-line py-5 pl-5">
+                <p className="t-section !text-[clamp(52px,6.4vw,96px)]">3.6x</p>
+                <p className="mt-3 text-[14px] leading-[1.45]">as many particles came off cups with the &ldquo;compostable&rdquo; PLA lining as off the ordinary ones.<sup>2</sup></p>
+              </li>
+            </ul>
+            <p className="mt-7 max-w-[46ch] text-[18px] leading-[1.45]">
+              Our lining is PHA, which is made by microbes and eaten by microbes. Any lining can shed a particle, and the difference is what that particle is, because a fragment of an ordinary lining stays plastic for good and a fragment of PHA is food for the same microbes that compost the cup.
+            </p>
+            <p className="mt-6 max-w-[60ch] text-[12px] leading-[1.5] text-stone">
+              1. <a href={SOURCES.ranjan.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{SOURCES.ranjan.cite}</a>{" "}
+              2. <a href={SOURCES.yang.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{SOURCES.yang.cite}</a>{" "}
+              Neither study claims a proven health effect.
+            </p>
+          </Reveal>
+          {lining ? (
+            <Reveal>
+              <PostImage post={lining} quality={90} sizes="(min-width: 768px) 40vw, 100vw" className="w-full" />
+            </Reveal>
+          ) : null}
+        </div>
+      </section>
 
       {/* 2. Why: the problem in two sentences beside photo 01, and what 167 people on the Inner Harbour said. */}
       <section className="mt-14 md:mt-24" aria-labelledby="problem-h">
