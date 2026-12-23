@@ -45,12 +45,12 @@ export default function ComingSoonPage() {
         <h1 id="soon" className="t-hero mt-4 !text-[clamp(46px,12.2vw,172px)]">
           Coffee without <span className="hl hl-draw">microplastics.</span>
         </h1>
-        <div className="mt-10 flex flex-1 items-end">
-          <div>
-            <p className="max-w-[44ch] text-[18px] leading-[1.45] md:text-[21px]">
+        <div className="mt-10 flex flex-1 items-end justify-center">
+          <div className="w-full text-center">
+            <p className="mx-auto max-w-[62ch] text-[18px] leading-[1.45] md:text-[21px]">
               Our mission is to make Victoria the first city that takes its coffee without microplastics. We&rsquo;re two locals who made a paper cup with no microplastics, and the first cups are going to cafés here before the rest of Canada.
             </p>
-            <div id="signup" className="mt-8 max-w-[420px] scroll-mt-10">
+            <div id="signup" className="mx-auto mt-8 max-w-[420px] scroll-mt-10">
               <p className="text-[15px] font-bold">Leave your email and we&rsquo;ll tell you when the cups land.</p>
               <div className="mt-3">
                 <NotifyForm categorySlug="all" compact buttonLabel="Tell me when you launch" />
