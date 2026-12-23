@@ -158,14 +158,15 @@ export default function ComingSoonPage() {
           The words are a stand-in for the layout; Sulli is writing the real message. */}
       <section className="pb-14 md:pb-24" aria-labelledby="letter-h">
         <Reveal>
-          <div className="grid gap-8 bg-paper-light p-6 md:grid-cols-[220px_1fr] md:gap-14 md:p-12 lg:grid-cols-[280px_1fr] lg:p-16">
-            <div className="max-w-[220px] md:max-w-none">
-              <div className="relative aspect-[4/5] overflow-hidden bg-[#ffffff]">
-                <Image src={sulli.photo} alt={sulli.alt} fill quality={90} sizes="280px" className="object-cover" />
+          <div className="bg-paper-light p-6 md:p-12 lg:p-16">
+            <div className="mx-auto max-w-[58ch]">
+              <div className="flex items-center gap-4">
+                {/* A small round portrait (user, 2026-12-23), the one round thing on a square page. */}
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden !rounded-full bg-[#ffffff] md:h-[72px] md:w-[72px]">
+                  <Image src={sulli.photo} alt={sulli.alt} fill quality={90} sizes="72px" className="object-cover object-top" />
+                </div>
+                <p id="letter-h" className="t-label">A message from Sulli, co-founder</p>
               </div>
-            </div>
-            <div className="max-w-[58ch]">
-              <p id="letter-h" className="t-label">A message from Sulli, co-founder</p>
               <div className="mt-5 space-y-5 text-[18px] leading-[1.55] md:text-[20px]">
                 <p>
                   Thanks for reading this far. Jack and I grew up in Victoria, and we started this because we found out the paper cups we drank from every day were lined with plastic.
