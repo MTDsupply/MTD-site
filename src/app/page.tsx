@@ -61,46 +61,45 @@ export default function ComingSoonPage() {
       {/* 2. The one info screen (user, 2026-12-23: hero, one page of info, then the board). Microplastics lead, because that
           is the angle the founders want. Every number is from a study in learn.ts SOURCES, the survey or the certification;
           there is no document yet for a flat "no microplastics" claim about our cup, so the copy says what a PHA particle is. */}
+      {/* Layout (user, 2026-12-23, who disliked the three cramped columns): the headline and two lines on the left with the clip
+          on the right, then the four numbers in one row across the full width with room around each. */}
       <section className="flex flex-col justify-center py-14 lg:min-h-dvh lg:py-16" aria-labelledby="info-h">
-        <div className="grid gap-10 lg:grid-cols-[1.05fr_1.25fr_0.8fr] lg:items-center lg:gap-12">
+        <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-end md:gap-16">
           <Reveal>
             <p className="t-label">Why we made it</p>
-            <h2 id="info-h" className="t-section mt-3 max-w-[10ch]">
+            <h2 id="info-h" className="t-section mt-3 max-w-[15ch] !text-[clamp(48px,7.6vw,112px)]">
               There&rsquo;s plastic in your coffee.
             </h2>
-            <p className="mt-6 max-w-[40ch] text-[18px] leading-[1.5]">
-              Almost every paper cup is lined with plastic, and some of it ends up in your drink.
-            </p>
-            <p className="mt-4 max-w-[40ch] text-[18px] leading-[1.5]">
-              Our cup has a lining that microbes can eat, so the whole cup goes back to soil in a backyard compost.
+            <p className="mt-7 max-w-[46ch] text-[18px] leading-[1.5] md:text-[20px]">
+              Almost every paper cup is lined with plastic, and some of it ends up in your drink. Our cup has a lining that microbes can eat, so the whole cup goes back to soil in a backyard compost.
             </p>
           </Reveal>
-          <Reveal>
-            <ul className="grid grid-cols-2 border-t-[3px] border-ink">
-              {[
-                ["25,000", <>bits of plastic came off one ordinary paper cup into a hot drink in fifteen minutes.<sup>1</sup></>],
-                ["3.6x", <>as many came off the cups that are sold as compostable.<sup>2</sup></>],
-                ["6", <>months is the longest our material is allowed to take to break apart in a home compost.<sup>3</sup></>],
-                [`${SURVEY[0][0]}%`, <>of the {SURVEY_N} people we asked in Victoria would pay 15&cent; more for a cup like this.</>],
-              ].map(([n, text], i) => (
-                <li key={i} className={`border-b border-line py-5 ${i % 2 === 0 ? "border-r pr-5" : "pl-5"}`}>
-                  <p className="t-section !text-[clamp(44px,5.2vw,78px)]">{n}</p>
-                  <p className="mt-3 text-[14px] leading-[1.45]">{text}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-[11.5px] leading-[1.5] text-stone">
-              Sources: 1.{" "}
-              <a href={SOURCES.ranjan.href} target="_blank" rel="noopener noreferrer" title={SOURCES.ranjan.cite} className="underline underline-offset-2">Journal of Hazardous Materials, 2021</a>. 2.{" "}
-              <a href={SOURCES.yang.href} target="_blank" rel="noopener noreferrer" title={SOURCES.yang.cite} className="underline underline-offset-2">Chemical Engineering Journal, 2023</a>. 3.{" "}
-              <a href={SOURCES.tuvOk02.href} target="_blank" rel="noopener noreferrer" title={SOURCES.tuvOk02.cite} className="underline underline-offset-2">T&Uuml;V Austria, OK compost HOME</a>. Neither study claims a proven health effect.
-            </p>
-          </Reveal>
-          <div className="mx-auto w-full max-w-[360px]">
+          <div className="w-full max-w-[300px] md:w-[280px]">
             <DecomposeVideo mp4="/media/decompose.mp4" webm="/media/decompose.webm" poster="/media/decompose-poster.jpg" />
             <p className="mt-3 text-[12.5px] leading-[1.5] text-stone">Our cup in soil, sped up. It needs a compost to do this, so please don&rsquo;t litter.</p>
           </div>
         </div>
+        <Reveal className="mt-12 md:mt-16">
+          <ul className="grid grid-cols-2 gap-x-8 gap-y-8 border-t-[3px] border-ink pt-7 lg:grid-cols-4 lg:gap-x-12">
+            {[
+              ["25,000", <>bits of plastic came off one ordinary paper cup into a hot drink in fifteen minutes.<sup>1</sup></>],
+              ["3.6x", <>as many came off the cups that are sold as compostable.<sup>2</sup></>],
+              ["6 months", <>is the longest our material is allowed to take to break apart in a home compost.<sup>3</sup></>],
+              [`${SURVEY[0][0]}%`, <>of the {SURVEY_N} people we asked in Victoria would pay 15&cent; more for a cup like this.</>],
+            ].map(([n, text], i) => (
+              <li key={i}>
+                <p className="t-section whitespace-nowrap !text-[clamp(40px,4.6vw,68px)]">{n}</p>
+                <p className="mt-3 max-w-[26ch] text-[15px] leading-[1.45]">{text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-[11.5px] leading-[1.5] text-stone">
+            Sources: 1.{" "}
+            <a href={SOURCES.ranjan.href} target="_blank" rel="noopener noreferrer" title={SOURCES.ranjan.cite} className="underline underline-offset-2">Journal of Hazardous Materials, 2021</a>. 2.{" "}
+            <a href={SOURCES.yang.href} target="_blank" rel="noopener noreferrer" title={SOURCES.yang.cite} className="underline underline-offset-2">Chemical Engineering Journal, 2023</a>. 3.{" "}
+            <a href={SOURCES.tuvOk02.href} target="_blank" rel="noopener noreferrer" title={SOURCES.tuvOk02.cite} className="underline underline-offset-2">T&Uuml;V Austria, OK compost HOME</a>. Neither study claims a proven health effect.
+          </p>
+        </Reveal>
       </section>
 
       {/* 4. The board: every café in Victoria we want to switch, a box to tick beside each (user, 2026-12-23). The wording is our
