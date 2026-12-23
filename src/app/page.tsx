@@ -2,11 +2,9 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { NotifyForm } from "@/components/NotifyForm";
-import { PostImage } from "@/components/PostImage";
 import { Wordmark } from "@/components/Wordmark";
 import { Reveal } from "@/components/Reveal";
 import { DecomposeVideo } from "@/components/DecomposeVideo";
-import { post } from "@/data/posts";
 import { CAFES_SWITCHED, SURVEY, SURVEY_N } from "@/data/site";
 import { SOURCES } from "@/lib/learn";
 import { VICTORIA_CAFES } from "@/data/victoria-cafes";
@@ -28,7 +26,6 @@ export const metadata = pageMeta({
 const NUMBER_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
 export default function ComingSoonPage() {
-  const poster = post("g12");
   const crossed = VICTORIA_CAFES.filter((c) => c.switched).length;
   return (
     <div className="mx-auto max-w-7xl px-4">
@@ -44,7 +41,7 @@ export default function ComingSoonPage() {
         <h1 id="soon" className="t-hero mt-4 !text-[clamp(46px,12.2vw,172px)]">
           Coffee without <span className="hl">microplastics.</span>
         </h1>
-        <div className="mt-10 grid flex-1 items-end gap-10 lg:grid-cols-[1fr_auto] lg:gap-14">
+        <div className="mt-10 flex flex-1 items-end">
           <div>
             <p className="max-w-[44ch] text-[18px] leading-[1.45] md:text-[21px]">
               Our mission is to make Victoria the first city that takes its coffee without microplastics. We&rsquo;re two locals who made a paper cup with a lining that microbes can eat, and the first cups are going to cafés here before the rest of Canada.
@@ -56,15 +53,6 @@ export default function ComingSoonPage() {
               </div>
             </div>
           </div>
-          {poster ? (
-            <PostImage
-              post={poster}
-              priority
-              quality={90}
-              sizes="(min-width: 640px) 576px, 100vw"
-              className="w-full max-w-[560px] lg:h-[min(calc(100dvh-470px),560px)] lg:min-h-[300px] lg:w-auto lg:max-w-none"
-            />
-          ) : null}
         </div>
       </section>
     </div>
