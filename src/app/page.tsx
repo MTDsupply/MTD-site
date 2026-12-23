@@ -121,28 +121,30 @@ export default function ComingSoonPage() {
               Victoria and the towns around it have some of the best cafés in the country, and our ambition is to see every one of them, from Sooke to Sidney, serving coffee without microplastics. This is the board we keep, and we tick a café off when it signs up to switch.
             </p>
             <p className="mx-auto mt-4 max-w-[64ch] text-[15px] font-bold">
-              {NUMBER_WORDS[CAFES_SWITCHED] ?? CAFES_SWITCHED} cafés have signed up to switch so far{crossed ? `, and ${crossed} of the ${VICTORIA_CAFES.length} on the board are ticked` : ", and we will tick them off here as soon as they say we can name them"}.
+              {crossed
+                ? `${NUMBER_WORDS[crossed] ?? crossed} of the ${VICTORIA_CAFES.length} cafés on the board have signed up to switch so far, and they are the ones ticked in yellow.`
+                : `${NUMBER_WORDS[CAFES_SWITCHED] ?? CAFES_SWITCHED} cafés have signed up to switch so far, and we will tick them off here as soon as they say we can name them.`}
             </p>
           </div>
         </Reveal>
-        <ul className="mt-10 grid grid-cols-2 border-l border-t-[3px] border-ink sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" aria-label="Cafés in Greater Victoria on our board">
+        <ul className="mt-10 grid grid-cols-3 border-l border-t-[3px] border-ink sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8" aria-label="Cafés in Greater Victoria on our board">
           {VICTORIA_CAFES.map((c, i) => (
-            <li key={c.name} className={`relative flex aspect-[5/3] items-center justify-center border-b border-r border-ink p-4 text-center ${c.switched ? "bg-highlight" : c.dark ? "bg-ink" : "bg-[#ffffff]"}`}>
-              <span className={`tnum absolute left-2.5 top-2 text-[11px] ${c.dark && !c.switched ? "text-paper/70" : "text-stone"}`}>{String(i + 1).padStart(2, "0")}</span>
-              <span className={`absolute right-2.5 top-2.5 flex h-4 w-4 items-center justify-center border text-[12px] font-bold leading-none ${c.dark && !c.switched ? "border-paper" : "border-ink"}`} aria-hidden="true">
+            <li key={c.name} className={`relative flex aspect-[4/3] items-center justify-center border-b border-r border-ink px-1.5 pb-1 pt-5 text-center ${c.dark ? "bg-ink" : c.switched ? "bg-highlight" : "bg-[#ffffff]"}`}>
+              <span className={`tnum absolute left-1.5 top-1 text-[9px] ${c.dark ? "text-paper/70" : "text-stone"}`}>{String(i + 1).padStart(2, "0")}</span>
+              <span className={`absolute right-1.5 top-1.5 flex h-3 w-3 items-center justify-center border text-[10px] font-bold leading-none ${c.dark ? (c.switched ? "border-highlight bg-highlight text-ink" : "border-paper") : "border-ink"}`} aria-hidden="true">
                 {c.switched ? "✓" : ""}
               </span>
               {c.logo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={c.logo} alt={c.name} loading="lazy" className="absolute left-[14%] top-[24%] h-[58%] w-[72%] object-contain" />
+                <img src={c.logo} alt={c.name} loading="lazy" className="absolute left-[12%] top-[24%] h-[60%] w-[76%] object-contain" />
               ) : (
-                <span className={`t-heading !text-[clamp(17px,1.9vw,26px)] !leading-[0.95] `}>{c.name}</span>
+                <span className={`t-heading !text-[clamp(12px,1.25vw,16px)] !leading-[1] `}>{c.name}</span>
               )}
               <span className="sr-only">{c.switched ? ", signed up to switch" : ", not yet"}</span>
             </li>
           ))}
-          <li className="col-span-2 flex items-center justify-center border-b border-r border-ink bg-ink p-4 text-center sm:col-span-1 sm:aspect-[5/3]">
-            <a href={`mailto:${site.email}?subject=Put%20our%20caf%C3%A9%20on%20the%20board`} className="text-[15px] font-bold !text-paper underline underline-offset-4">
+          <li className="col-span-3 flex items-center justify-center border-b border-r border-ink bg-ink p-3 text-center sm:col-span-2">
+            <a href={`mailto:${site.email}?subject=Put%20our%20caf%C3%A9%20on%20the%20board`} className="text-[13px] font-bold !text-paper underline underline-offset-4">
               Not on the board? Tell us and we&rsquo;ll add you.
             </a>
           </li>
