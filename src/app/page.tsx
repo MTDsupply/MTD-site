@@ -153,7 +153,7 @@ export default function ComingSoonPage() {
       </section>
 
       {/* The closing: a message from Sulli, co-founder, in place of the two portraits that sat above the board (user, 2026-12-23).
-          The words are a stand-in for the layout; Sulli is writing the real message. */}
+          The words are Sulli's own (pasted 2026-12-23), with typos fixed and two facts matched to the page's sources. */}
       <section className="pb-14 md:pb-24" aria-labelledby="letter-h">
         <Reveal>
           <div className="bg-paper-light p-6 md:p-12 lg:p-16">
@@ -167,12 +167,26 @@ export default function ComingSoonPage() {
               </div>
               <div className="mt-5 space-y-5 text-[18px] leading-[1.55] md:text-[20px]">
                 <p>
-                  Thanks for reading this far. Jack and I grew up in Victoria, and we started this because we found out the paper cups we drank from every day were lined with plastic.
+                  We started Made to Disappear because we were tired and frustrated with how deceptive most cup suppliers are when it comes to compostability and health.
                 </p>
                 <p>
-                  We spent a long time making a cup with no microplastics, and the first cups are going to cafés here at home before they go anywhere else. If you leave your email above, I&rsquo;ll let you know when you can get a coffee in one.
+                  Before we started this journey we thought it was wonderful that there were &ldquo;compostable&rdquo; coffee cups (PLA) that cafés were serving, but once you look one layer deeper you find out that the cups must be industrially composted to even have a chance at breaking down. If the cup doesn&rsquo;t make it to one of those facilities, and Victoria&rsquo;s compost program doesn&rsquo;t take them, it takes just as long as regular plastic.
                 </p>
-                <p>If you run a café, or you just want to say hi, my inbox is open.</p>
+                <p>
+                  Worse than that, the &ldquo;compostable&rdquo; cups release 3.6 times more microplastics into your coffee than regular plastic-lined cups.
+                </p>
+                <p>
+                  Microplastics have become a huge concern in my life recently and something I have been very conscious of avoiding wherever I can, because I want to live a long, healthy life and protect my future children, and even my grandchildren, from having any health complications.
+                </p>
+                <p>
+                  Our mission with MTD is to give you all a cup that you can trust is not harming you or the environment. We want to make people healthier and protect them from the effects of microplastics that we believe will come out in the future.
+                </p>
+                <p>
+                  We believe the things you use every single day should not be quietly taking away from your health. A cup should do its job for the 20 minutes you need it and then disappear, not stay in the ground for hundreds of years or stay in your body.
+                </p>
+                <p>
+                  I think one day people will look back at what we used to drink out of the same way we look back at smoking on airplanes, and I want us to be on the right side of that.
+                </p>
               </div>
               <p className="t-hand mt-7 text-[44px] leading-none">Sulli</p>
               <p className="mt-2 text-[14px]">
