@@ -4,18 +4,17 @@ import { pageMeta } from "@/lib/seo";
 import { NotifyForm } from "@/components/NotifyForm";
 import { PostImage } from "@/components/PostImage";
 import { Wordmark } from "@/components/Wordmark";
-import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
 import { DecomposeVideo } from "@/components/DecomposeVideo";
 import { post } from "@/data/posts";
-import { CAFES_SWITCHED, FOUNDERS, LINES, SURVEY, SURVEY_N } from "@/data/site";
+import { CAFES_SWITCHED, SURVEY, SURVEY_N } from "@/data/site";
 import { SOURCES } from "@/lib/learn";
 import { VICTORIA_CAFES } from "@/data/victoria-cafes";
 
-const DESCRIPTION = "Made to Disappear makes a coffee cup that composts at home, lining and all. We are launching in Victoria, BC first. Leave your email and we will tell you when the cups land.";
+const DESCRIPTION = "Made to Disappear wants to make Victoria the first city that takes its coffee without microplastics, with a paper cup that composts at home, lining and all. Leave your email and we will tell you when the cups land.";
 
 export const metadata = pageMeta({
-  title: `${site.name} | Coming soon, starting in Victoria`,
+  title: `${site.name} | Coffee without microplastics, starting in Victoria`,
   description: DESCRIPTION,
   path: "/",
 });
@@ -30,9 +29,6 @@ const NUMBER_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven
 
 export default function ComingSoonPage() {
   const poster = post("g12");
-  const problem = post("01");
-  const hereToday = post("g03");
-  const lining = post("05");
   const crossed = VICTORIA_CAFES.filter((c) => c.switched).length;
   return (
     <div className="mx-auto max-w-7xl px-4">
@@ -41,152 +37,107 @@ export default function ComingSoonPage() {
         <Wordmark className="h-5" />
       </header>
 
-      <div className="grid flex-1 items-center gap-10 pb-10 lg:grid-cols-[1fr_auto] lg:gap-14">
-        <section aria-labelledby="soon">
-          <p className="t-label">Coming soon</p>
-          <h1 id="soon" className="t-hero mt-4 max-w-[9ch] !text-[clamp(60px,9vw,136px)]">
-            Starting in <span className="hl">Victoria.</span>
-          </h1>
-          <p className="mt-9 max-w-[40ch] text-[18px] leading-[1.45] md:text-[20px]">
-            We make a coffee cup that actually composts, in a backyard compost pile, lining and all. We grew up in Victoria, so the first cups are going to cafés here, and the rest of Canada comes after that.
-          </p>
-          <div id="signup" className="mt-8 max-w-[420px] scroll-mt-10">
-            <p className="text-[15px] font-bold">Leave your email and we&rsquo;ll tell you when the cups land.</p>
-            <div className="mt-3">
-              <NotifyForm categorySlug="all" compact buttonLabel="Tell me when you launch" />
+      {/* Brand guide v4 (December 2026, the four sheets at the repo root): health leads, so the headline is the no-microplastics
+          mission and Victoria is the label; white ground, ink, and the highlighter once on the whole page, here. */}
+      <section className="flex flex-1 flex-col pb-10" aria-labelledby="soon">
+        <p className="t-label">Coming soon &middot; Starting in Victoria</p>
+        <h1 id="soon" className="t-hero mt-4 !text-[clamp(46px,12.2vw,172px)]">
+          Coffee without <span className="hl">microplastics.</span>
+        </h1>
+        <div className="mt-10 grid flex-1 items-end gap-10 lg:grid-cols-[1fr_auto] lg:gap-14">
+          <div>
+            <p className="max-w-[44ch] text-[18px] leading-[1.45] md:text-[21px]">
+              Our mission is to make Victoria the first city that takes its coffee without microplastics. We&rsquo;re two locals who made a paper cup with a lining that microbes can eat, and the first cups are going to cafés here before the rest of Canada.
+            </p>
+            <div id="signup" className="mt-8 max-w-[420px] scroll-mt-10">
+              <p className="text-[15px] font-bold">Leave your email and we&rsquo;ll tell you when the cups land.</p>
+              <div className="mt-3">
+                <NotifyForm categorySlug="all" compact buttonLabel="Tell me when you launch" />
+              </div>
             </div>
           </div>
-        </section>
-
-        {poster ? (
-          <PostImage
-            post={poster}
-            priority
-            quality={90}
-            sizes="(min-width: 640px) 576px, 100vw"
-            className="w-full max-w-[560px] lg:h-[min(calc(100dvh-170px),720px,52vw)] lg:w-auto lg:max-w-none"
-          />
-        ) : null}
-      </div>
-
+          {poster ? (
+            <PostImage
+              post={poster}
+              priority
+              quality={90}
+              sizes="(min-width: 640px) 576px, 100vw"
+              className="w-full max-w-[560px] lg:h-[min(calc(100dvh-470px),560px)] lg:min-h-[300px] lg:w-auto lg:max-w-none"
+            />
+          ) : null}
+        </div>
+      </section>
     </div>
 
-      {/* 1b. Microplastics (user, 2026-12-23: lean into this angle). Every number is from a study already in learn.ts SOURCES.
-          The founders have no document for a flat "no microplastics" claim about our cup, so this says what the studies found
-          in ordinary cups and what a PHA particle is, in the words of the why-PHA article, and no more than that. */}
-      <section className="mt-14 md:mt-24" aria-labelledby="micro-h">
-        <div className="grid gap-10 md:grid-cols-[1.35fr_1fr] md:items-center md:gap-14">
+      {/* 2. The one info screen (user, 2026-12-23: hero, one page of info, then the board). Microplastics lead, because that
+          is the angle the founders want. Every number is from a study in learn.ts SOURCES, the survey or the certification;
+          there is no document yet for a flat "no microplastics" claim about our cup, so the copy says what a PHA particle is. */}
+      <section className="flex flex-col justify-center py-14 lg:min-h-dvh lg:py-16" aria-labelledby="info-h">
+        <div className="grid gap-10 lg:grid-cols-[1.05fr_1.25fr_0.8fr] lg:items-center lg:gap-12">
           <Reveal>
-            <p className="t-label">Microplastics</p>
-            <h2 id="micro-h" className="t-section mt-3 max-w-[11ch]">
-              There&rsquo;s plastic in your <span className="hl">coffee.</span>
+            <p className="t-label">Why we made it</p>
+            <h2 id="info-h" className="t-section mt-3 max-w-[10ch]">
+              There&rsquo;s plastic in your coffee.
             </h2>
-            <p className="mt-6 max-w-[46ch] text-[18px] leading-[1.45] md:text-[20px]">
-              Almost every paper cup is lined with a thin film of plastic, and when you pour a hot drink into it some of that film comes off into the coffee you are about to drink.
+            <p className="mt-6 max-w-[42ch] text-[17px] leading-[1.5]">
+              Almost every paper cup is lined with a thin film of plastic. Some of it comes off into a hot drink, and the rest is the reason the cup can&rsquo;t be composted.
             </p>
-            <ul className="mt-8 grid max-w-[560px] grid-cols-2 border-t-[3px] border-ink">
-              <li className="border-b border-r border-line py-5 pr-5">
-                <p className="t-section !text-[clamp(52px,6.4vw,96px)]">25,000</p>
-                <p className="mt-3 text-[14px] leading-[1.45]">plastic particles came off an ordinary lined paper cup into one cup of hot water in fifteen minutes.<sup>1</sup></p>
-              </li>
-              <li className="border-b border-line py-5 pl-5">
-                <p className="t-section !text-[clamp(52px,6.4vw,96px)]">3.6x</p>
-                <p className="mt-3 text-[14px] leading-[1.45]">as many particles came off cups with the &ldquo;compostable&rdquo; PLA lining as off the ordinary ones.<sup>2</sup></p>
-              </li>
+            <p className="mt-4 max-w-[42ch] text-[17px] leading-[1.5]">
+              Our lining is PHA, which is made by microbes and eaten by microbes, so the whole cup goes back to soil in a backyard compost pile, and a particle of it is food for those microbes instead of plastic that stays for good.
+            </p>
+            <p className="mt-4 max-w-[42ch] text-[14px] leading-[1.5] text-stone">
+              What we don&rsquo;t know yet: we don&rsquo;t have a lab&rsquo;s particle count for our own cup, and we&rsquo;ll publish it here when we do.
+            </p>
+          </Reveal>
+          <Reveal>
+            <ul className="grid grid-cols-2 border-t-[3px] border-ink">
+              {[
+                ["25,000", <>plastic particles came off an ordinary lined paper cup into one cup of hot water in fifteen minutes.<sup>1</sup></>],
+                ["3.6x", <>as many particles came off cups with the &ldquo;compostable&rdquo; PLA lining as off the ordinary ones.<sup>2</sup></>],
+                ["12", <>months is how long the home-compost certification gives our material to break down in a backyard pile.</>],
+                [`${SURVEY[0][0]}%`, <>of the {SURVEY_N} people we asked on the Inner Harbour would pay 15&cent; more for a cup that composts at home and has no microplastics.</>],
+              ].map(([n, text], i) => (
+                <li key={i} className={`border-b border-line py-5 ${i % 2 === 0 ? "border-r pr-5" : "pl-5"}`}>
+                  <p className="t-section !text-[clamp(44px,5.2vw,78px)]">{n}</p>
+                  <p className="mt-3 text-[14px] leading-[1.45]">{text}</p>
+                </li>
+              ))}
             </ul>
-            <p className="mt-7 max-w-[46ch] text-[18px] leading-[1.45]">
-              Our lining is PHA, which is made by microbes and eaten by microbes. Any lining can shed a particle, and the difference is what that particle is, because a fragment of an ordinary lining stays plastic for good and a fragment of PHA is food for the same microbes that compost the cup.
-            </p>
-            <p className="mt-6 max-w-[60ch] text-[12px] leading-[1.5] text-stone">
+            <p className="mt-4 text-[11.5px] leading-[1.5] text-stone">
               1. <a href={SOURCES.ranjan.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{SOURCES.ranjan.cite}</a>{" "}
               2. <a href={SOURCES.yang.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{SOURCES.yang.cite}</a>{" "}
               Neither study claims a proven health effect.
             </p>
           </Reveal>
-          {lining ? (
-            <Reveal>
-              <PostImage post={lining} quality={90} sizes="(min-width: 768px) 40vw, 100vw" className="w-full" />
-            </Reveal>
-          ) : null}
-        </div>
-      </section>
-
-      {/* 2. Why: the problem in two sentences beside photo 01, and what 167 people on the Inner Harbour said. */}
-      <section className="mt-14 md:mt-24" aria-labelledby="problem-h">
-        <div className="grid gap-10 md:grid-cols-[1fr_1.2fr] md:items-center md:gap-14">
-          {problem ? (
-            <Reveal>
-              <PostImage post={problem} quality={90} sizes="(min-width: 768px) 40vw, 100vw" className="w-full" />
-            </Reveal>
-          ) : null}
-          <Reveal>
-            <p className="t-label">The problem</p>
-            <h2 id="problem-h" className="t-section mt-3 max-w-[13ch]">
-              Most compostable cups never compost.
-            </h2>
-            <p className="mt-6 max-w-[44ch] text-[18px] leading-[1.45]">
-              Most takeaway cups say compostable on the side, but most of them need an industrial facility to break down, and the Capital Region&rsquo;s food scraps program doesn&rsquo;t take them, so they end up in the garbage.
-            </p>
-            <p className="mt-4 max-w-[44ch] text-[18px] leading-[1.45]">
-              We asked {SURVEY_N} people on the Inner Harbour if they would pay 15&cent; more for a coffee in a cup that composted at home and had no microplastics.
-            </p>
-            <ul className="mt-6 grid max-w-[44ch] grid-cols-3 gap-4 border-t border-line pt-4" aria-label={`What ${SURVEY_N} people said`}>
-              {SURVEY.map(([n, label]) => (
-                <li key={label}>
-                  <p className="tnum text-[32px] font-bold leading-none tracking-[-0.03em] md:text-[40px]">{n}%</p>
-                  <p className="mt-1.5 text-[13px] leading-[1.4] text-stone">{label}</p>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 3. The cup: the one dark band, the decomposition clip and "Here today. Gone later." */}
-      <section className="bleed band-moss mt-14 md:mt-24" aria-labelledby="disappear-h">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.1fr_1fr_1fr] md:items-center md:gap-10 md:py-24">
-          <Reveal>
-            <h2 id="disappear-h" className="t-section max-w-[9ch]">
-              No cup left <span className="hl">behind.</span>
-            </h2>
-            <p className="mt-6 max-w-[42ch] text-[18px] leading-[1.45] md:text-[20px]">
-              PHA is made by microbes and eaten by microbes, so in a home compost our cup goes back to soil, and the home-compost certification requires the material to break down within twelve months.
-            </p>
-            <p className="mt-5 max-w-[42ch] text-[14px] leading-[1.5] text-paper/85">This is sped up. The cup breaks down in home compost conditions, so please don&rsquo;t litter.</p>
-          </Reveal>
-          <div className="mx-auto w-full max-w-[460px]">
+          <div className="mx-auto w-full max-w-[360px]">
             <DecomposeVideo mp4="/media/decompose.mp4" webm="/media/decompose.webm" poster="/media/decompose-poster.jpg" />
+            <p className="mt-3 text-[12.5px] leading-[1.5] text-stone">Our cup in soil, sped up. It breaks down in home compost conditions, so please don&rsquo;t litter.</p>
           </div>
-          {hereToday ? (
-            <div className="mx-auto w-full max-w-[460px]">
-              <PostImage post={hereToday} sizes="(min-width: 768px) 30vw, 100vw" className="!bg-moss" />
-            </div>
-          ) : null}
         </div>
       </section>
 
       {/* 4. The board: every café in Victoria we want to switch, a box to tick beside each (user, 2026-12-23). The wording is our
           ambition, never a call-out of anyone on it. Logos stand in for names where we have the file (src/data/victoria-cafes.ts). */}
-      <section className="mt-14 md:mt-24" aria-labelledby="board-h">
+      <section className="pb-14 md:pb-20" aria-labelledby="board-h">
         <Reveal>
           <p className="t-label">The mission</p>
           <div className="mt-3 grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-14">
-            <h2 id="board-h" className="t-section max-w-[12ch]">
-              Every café in Victoria. One at a <span className="hl">time.</span>
+            <h2 id="board-h" className="t-section max-w-[15ch]">
+              Every café in Greater Victoria. One at a time.
             </h2>
             <div>
               <p className="max-w-[42ch] text-[18px] leading-[1.45]">
-                Victoria has some of the best cafés in the country, and our ambition is to see every one of them serving a cup that actually composts. This is the board we keep, and we tick a café off when its cups arrive.
+                Victoria and the towns around it have some of the best cafés in the country, and our ambition is to see every one of them, from Sooke to Sidney, serving a cup that actually composts. This is the board we keep, and we tick a café off when its cups arrive.
               </p>
               <p className="mt-4 text-[15px] font-bold">
-                {crossed} of {VICTORIA_CAFES.length} ticked off. {NUMBER_WORDS[CAFES_SWITCHED] ?? CAFES_SWITCHED} Victoria cafés are already switching.
+                {crossed} of {VICTORIA_CAFES.length} ticked off. {NUMBER_WORDS[CAFES_SWITCHED] ?? CAFES_SWITCHED} cafés are already switching.
               </p>
             </div>
           </div>
         </Reveal>
-        <ul className="mt-10 grid grid-cols-2 border-l border-t-[3px] border-ink sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" aria-label="Cafés in Victoria on our board">
+        <ul className="mt-10 grid grid-cols-2 border-l border-t-[3px] border-ink sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" aria-label="Cafés in Greater Victoria on our board">
           {VICTORIA_CAFES.map((c, i) => (
-            <li key={c.name} className={`relative flex aspect-[5/3] items-center justify-center border-b border-r border-ink p-4 text-center ${c.switched ? "bg-highlight" : c.dark ? "bg-ink" : "bg-paper-light"}`}>
+            <li key={c.name} className={`relative flex aspect-[5/3] items-center justify-center border-b border-r border-ink p-4 text-center ${c.switched ? "bg-highlight" : c.dark ? "bg-ink" : "bg-[#ffffff]"}`}>
               <span className={`tnum absolute left-2.5 top-2 text-[11px] ${c.dark && !c.switched ? "text-paper/70" : "text-stone"}`}>{String(i + 1).padStart(2, "0")}</span>
               <span className={`absolute right-2.5 top-2.5 flex h-4 w-4 items-center justify-center border text-[12px] font-bold leading-none ${c.dark && !c.switched ? "border-paper" : "border-ink"}`} aria-hidden="true">
                 {c.switched ? "✓" : ""}
@@ -209,37 +160,6 @@ export default function ComingSoonPage() {
         <p className="mt-4 max-w-[60ch] text-[14px] leading-[1.5] text-stone">
           If you run one of these cafés and want to be ticked off first, or would rather not be on the board, email <a href={`mailto:${site.email}`} className="font-bold underline underline-offset-4">{site.email}</a>.
         </p>
-      </section>
-
-      {/* 5. Who: the two founders either side of the line, and the way back up to the sign-up. */}
-      <section className="mt-14 pb-14 md:mt-24 md:pb-20" aria-labelledby="founders-h">
-        <div className="grid gap-6 md:grid-cols-[1fr_1.15fr_1fr] md:items-center md:gap-10">
-          {[FOUNDERS[0], null, FOUNDERS[1]].map((f) =>
-            f ? (
-              <Reveal key={f.first} className={f === FOUNDERS[0] ? "order-2 md:order-1" : "order-3"}>
-                <div className="relative aspect-[4/5] overflow-hidden bg-paper-light">
-                  <Image src={f.photo} alt={f.alt} fill quality={90} sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" style={{ filter: "grayscale(1) contrast(1.05)" }} />
-                </div>
-                <p className="mt-2 text-[15px] font-bold">
-                  {f.first}, {f.age}
-                </p>
-                <p className="text-[13px] text-stone">{f.role}</p>
-              </Reveal>
-            ) : (
-              <Reveal key="text" className="order-1 md:order-2 md:px-2 md:text-center">
-                <h2 id="founders-h" className="t-section md:mx-auto md:max-w-[9ch]">
-                  Two locals. One cup problem.
-                </h2>
-                <p className="mt-6 max-w-[34ch] text-[18px] leading-[1.45] md:mx-auto md:max-w-[30ch]">{LINES.founders}</p>
-                <p className="mt-7">
-                  <a href="#signup" className="btn btn-primary btn-lg">
-                    Tell me when you launch
-                  </a>
-                </p>
-              </Reveal>
-            ),
-          )}
-        </div>
       </section>
 
       <footer className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line py-5 text-[14px]">
