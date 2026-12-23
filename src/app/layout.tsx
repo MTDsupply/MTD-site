@@ -32,7 +32,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Home-compostable cups for Victoria cafés`,
+    default: `${site.name} | Home-compostable coffee cups for cafés`,
     template: `%s · ${site.name}`,
   },
   description: SITE_DESCRIPTION,
@@ -47,10 +47,10 @@ export const metadata: Metadata = {
     locale: "en_CA",
     siteName: site.name,
     url: "/",
-    title: `${site.name} | Home-compostable cups for Victoria cafés`,
+    title: `${site.name} | Home-compostable coffee cups for cafés`,
     description: SITE_DESCRIPTION,
   },
-  twitter: { card: "summary_large_image", title: `${site.name} | Home-compostable cups for Victoria cafés`, description: SITE_DESCRIPTION },
+  twitter: { card: "summary_large_image", title: `${site.name} | Home-compostable coffee cups for cafés`, description: SITE_DESCRIPTION },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   formatDetection: { telephone: false },
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : undefined,

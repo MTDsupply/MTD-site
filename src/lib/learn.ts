@@ -39,6 +39,11 @@ export const SOURCES: Record<string, Source> = {
     cite: "TÜV Austria, Comparison of compostability standards (EN 13432, ISO 17088, ASTM D6400, AS 4736, ISO 18606), 2024.",
     href: "https://okcert.tuvaustria.com/wp-content/uploads/sites/76/2024/12/PD-BA-TABE-CERT-BIO-ID-415_comparison_standards_EN_2407.pdf",
   },
+  crd: {
+    id: "crd",
+    cite: "Capital Regional District, Organics: food scraps accepted and not accepted, and compostable plastics (read 27 November 2026).",
+    href: "https://www.crd.ca/node/4948",
+  },
   tuvHome: {
     id: "tuvHome",
     cite: "TÜV Austria, OK compost HOME certification mark: scope and the standards based on it (AS 5810, NF T 51-800, EN 17427).",
@@ -246,7 +251,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "what-is-pha",
     title: "What is PHA? The cup lining that microbes make and microbes eat",
-    heading: "what is PHA? the lining microbes make and eat.",
+    heading: "What is PHA? The lining microbes make and eat.",
     eyebrow: "Deep dive",
     description:
       "PHA (polyhydroxyalkanoate) is a polyester that bacteria build inside their cells. How it is made, why it breaks down in soil, water and a garden compost pile, what the studies show, and what it is like as a hot-cup lining.",
@@ -302,7 +307,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "what-is-pla",
     title: "What is PLA? The compostable plastic that needs a 58 °C facility",
-    heading: "what is PLA? the plastic that needs a 58 °C facility.",
+    heading: "What is PLA? The plastic that needs a 58 °C facility.",
     eyebrow: "Deep dive",
     description:
       "PLA (polylactic acid) is made from fermented plant sugar and polymerised in a reactor. Why it only composts in industrial conditions, what happens to it in a backyard bin, and what the microplastics studies on PLA cups found.",
@@ -356,7 +361,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "water-based-coatings",
     title: "Water-based cup coatings: what the words hide",
-    heading: "water-based coatings: what the words hide.",
+    heading: "Water-based coatings: what the words hide.",
     eyebrow: "Deep dive",
     description:
       "Aqueous, dispersion and water-based cup coatings are plastic polymers applied from water. The chemistry (acrylic, styrene-acrylic, polyolefin), the recycling case for them, the compostability case against them, and how plastic-free claims survive on a plastic film.",
@@ -419,7 +424,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "home-compostable-vs-industrial-compostable",
     title: "Home compostable vs industrial compostable: the two logos are not the same claim",
-    heading: "home compostable vs industrial compostable: not the same claim.",
+    heading: "Home compostable vs industrial compostable: not the same claim.",
     eyebrow: "Compostability, compared",
     description:
       "Industrial compostability is tested at 58 °C for six months. Home compostability is tested at garden temperature for twelve. What each standard requires, which certifiers issue which mark, the 1% rule on untested constituents, and why the difference decides whether a cup composts at all.",

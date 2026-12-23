@@ -20,7 +20,7 @@ export function abs(path: string): string {
 
 /** The default description used on the home page and as the site-wide fallback. */
 export const SITE_DESCRIPTION =
-  "Victoria, BC has a cup problem, because most cups that say compostable need an industrial facility. Ours are PHA-lined paper made from 100% certified home-compostable material (TÜV Austria) that breaks down in a backyard compost, sold in cases of 1,000 to cafés by two locals who are fixing Victoria first.";
+  "Most cups that say compostable need an industrial facility. Ours are PHA-lined paper made from 100% certified home-compostable material (TÜV Austria) that breaks down in a backyard compost, sold in cases of 1,000 to cafés by two locals from Victoria, BC, who are starting with their hometown.";
 
 /**
  * Per-page metadata with a canonical URL and a complete Open Graph block.

@@ -1,3 +1,4 @@
+import { PressLine } from "@/components/PressBand";
 import Link from "next/link";
 import Image from "next/image";
 import { site } from "@/lib/site";
@@ -33,7 +34,6 @@ function FounderPortrait({ f }: { f: (typeof FOUNDERS)[number] }) {
 export default function AboutPage() {
   const lookout = post("10");
   const breakdowns = post("g06");
-  const street = [post("08"), post("09")].filter((p): p is NonNullable<typeof p> => !!p);
   return (
     <div className="mx-auto max-w-7xl px-4 pb-8">
       {/* The opening: Sulli, the headline and the line, Jack. One row from md; on phones the text first, then the two portraits. */}
@@ -52,6 +52,8 @@ export default function AboutPage() {
           <FounderPortrait f={FOUNDERS[1]} />
         </Reveal>
       </section>
+
+      <PressLine className="mt-10" />
 
       <div className="mt-16 space-y-16 text-[17px] leading-[1.6] md:mt-24 md:space-y-24">
         <Reveal as="section" className="grid gap-8 md:grid-cols-[minmax(0,62ch)_1fr] md:items-start md:gap-16">
@@ -88,16 +90,6 @@ export default function AboutPage() {
             ))}
           </ol>
           <p className="mt-5">{LINES.mission}</p>
-          {street.length === 2 ? (
-            <div className="mt-10">
-              <div className="grid grid-cols-2 gap-4">
-                {street.map((p) => (
-                  <PostImage key={p.id} post={p} sizes="(min-width: 768px) 30vw, 50vw" />
-                ))}
-              </div>
-              <p className="mt-4">We stood outside the Legislature with a cooler of freezies and asked people about their cups.</p>
-            </div>
-          ) : null}
           {lookout ? <PostImage post={lookout} sizes="(min-width: 768px) 62ch, 100vw" className="mt-10 w-full" /> : null}
         </Reveal>
 

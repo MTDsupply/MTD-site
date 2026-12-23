@@ -2,7 +2,6 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
-import { Claim, SHOW_UNVERIFIED } from "@/components/Claim";
 import { PlaVsPha } from "@/components/PlaVsPha";
 import { DecomposeVideo } from "@/components/DecomposeVideo";
 import { pageMeta, breadcrumbLd, faqLd } from "@/lib/seo";
@@ -34,7 +33,7 @@ const FAQ: [string, string][] = [
 ];
 
 export default function WhyPhaPage() {
-  const sources = ARTICLES.find((a) => a.slug === "pha-vs-pla")?.sources ?? [];
+  const sources = [...(ARTICLES.find((a) => a.slug === "pha-vs-pla")?.sources ?? []), "crd"];
   const lining = post("05");
   const conditions = post("g08");
   const flatWhite = post("g07");
@@ -49,7 +48,8 @@ export default function WhyPhaPage() {
             <h2 className="t-page">Every cup has a lining.</h2>
             <p className="mt-4">Paper on its own soaks up coffee, so every hot cup gets a thin coat on the inside. You cannot see it, but it is there and it is the part that matters.</p>
             <p className="mt-3">Most cups use ordinary plastic for that coat, and that cup will never compost anywhere. Some cups use PLA, some use a water-based coating, and ours use PHA.</p>
-            <div className="mt-6 grid grid-cols-2 gap-4 md:max-w-xl">
+            {/* 64:45 columns make the 4:5 poster and the 9:16 clip the same height with neither cropped (user, 2026-11-27). */}
+            <div className="mt-6 grid grid-cols-[64fr_45fr] items-start gap-4 md:max-w-xl">
               {lining ? <PostImage post={lining} sizes="(min-width: 768px) 20vw, 50vw" /> : null}
               <ClipRow items={[LINING]} cols={1} label="The lining, pulled out and lit" />
             </div>
@@ -58,7 +58,7 @@ export default function WhyPhaPage() {
           <Reveal as="section">
             <h2 className="t-page">What PLA is.</h2>
             <p className="mt-4">PLA is made from plant sugar, usually corn or sugar cane, which is fermented and then turned into a plastic. It is the lining in most cups that say compostable on the side.</p>
-            <p className="mt-3">PLA only breaks down when it is kept at around 58 °C for weeks, which happens inside an industrial compost facility and not in a backyard pile or on the side of the road. <Claim verified={false}>Many facilities will not take cups at all, so a PLA cup usually goes to the dump.</Claim></p>
+            <p className="mt-3">PLA only breaks down when it is kept at around 58 °C for weeks, which happens inside an industrial compost facility and not in a backyard pile or on the side of the road. Many facilities will not take cups at all, so a PLA cup usually goes to the dump.</p>
             {conditions ? <PostImage post={conditions} sizes="(min-width: 768px) 40vw, 100vw" className="mt-6 max-w-md" /> : null}
           </Reveal>
 
@@ -66,7 +66,11 @@ export default function WhyPhaPage() {
             <h2 className="t-page">What PHA is.</h2>
             <p className="mt-4">PHA is made by microbes, which store energy as PHA the way we store fat, and that PHA is collected and used as the lining in our cups.</p>
             <p className="mt-3">The same kinds of microbes that make it can eat it, so when the cup lands in a compost pile the lining is food rather than litter. It holds your coffee the way plastic does and then it goes back to soil.</p>
-            <p className="mt-3">Our cups are made from material certified home-compostable by {site.certifier}, which means it was tested in the conditions of a backyard pile rather than a factory. <Claim verified={false}>The certification requires the material to break down within twelve months in those conditions.</Claim></p>
+            <p className="mt-3">Our cups are made from material certified home-compostable by {site.certifier}, which means it was tested in the conditions of a backyard pile rather than a factory. The certification requires the material to break down within twelve months in those conditions.</p>
+            <div className="band-moss mt-6 max-w-[420px] p-4">
+              <DecomposeVideo mp4="/media/decompose.mp4" webm="/media/decompose.webm" poster="/media/decompose-poster.jpg" />
+              <p className="mt-3 text-[14px] leading-[1.5] text-paper/85">This is sped up. The cup breaks down in home compost conditions, so please don&rsquo;t litter.</p>
+            </div>
           </Reveal>
 
           <Reveal as="section">
@@ -74,13 +78,12 @@ export default function WhyPhaPage() {
             <div className="mt-6">
               <PlaVsPha compact />
             </div>
-            {SHOW_UNVERIFIED ? <p className="mt-3 text-[13px] text-stone">Rows with a dashed outline are waiting on a source and do not show in production.</p> : null}
             {flatWhite ? <PostImage post={flatWhite} sizes="(min-width: 768px) 40vw, 100vw" className="mt-6 max-w-md" /> : null}
           </Reveal>
 
           <Reveal as="section">
             <h2 className="t-page">What happens in Victoria.</h2>
-            <p className="mt-4">Take the cup home, tear it up and put it in the compost with the grounds, and the lid can go in too because it is the same material. <Claim verified={false}>The curbside compost in the Capital Region does not accept most &ldquo;compostable&rdquo; cups, because they need the industrial heat.</Claim></p>
+            <p className="mt-4">Take the cup home, tear it up and put it in the compost with the grounds, and the lid can go in too because it is the same material. The food scraps program in the Capital Region does not accept to-go cups or anything sold as compostable plastic, so the home compost is where ours belongs.</p>
             <p className="mt-3">
               <Link href="/compost" className="font-bold underline underline-offset-4">
                 How to compost it, step by step →
@@ -159,18 +162,7 @@ export default function WhyPhaPage() {
               .
             </p>
           </Reveal>
-        </div>
-
-        <aside className="md:self-start">
-          {/* Sized from the viewport height so the whole 9:16 frame is on screen at once (user, 2026-11-27). */}
-          <div className="mb-4 md:max-w-[calc((100vh-9rem)*9/16)]">
-            <ClipRow items={[LIED_TO]} cols={1} label="Sulli on the word compostable" />
-          </div>
-          <div className="band-moss p-4">
-            <DecomposeVideo mp4="/media/decompose.mp4" webm="/media/decompose.webm" poster="/media/decompose-poster.jpg" />
-            <p className="mt-3 text-[13px] text-paper/75">This is sped up. The cup breaks down in home compost conditions, so please don&rsquo;t litter.</p>
-          </div>
-          <div className="poster mt-4 p-5">
+          <Reveal as="section" className="poster p-5">
             <p className="t-label">For cafés</p>
             <p className="mt-2 text-[16px] leading-[1.5]">Your logo goes on the side and ours on the bottom. Ask for a sample pack and run them on your machines.</p>
             <p className="mt-4">
@@ -178,6 +170,15 @@ export default function WhyPhaPage() {
                 Switch your café
               </Link>
             </p>
+          </Reveal>
+        </div>
+
+        {/* Sulli's explainer follows the reader down the right-hand side while they read (user, 2026-11-27): the aside is
+            the full height of the row and holds only the clip, which sticks under the header. Sized from the viewport
+            height so the whole 9:16 frame is on screen at once. Phones show it first, at a modest width. */}
+        <aside className="order-first md:order-none">
+          <div className="max-w-[260px] md:sticky md:top-24 md:max-w-[calc((100vh-10rem)*9/16)]">
+            <ClipRow items={[LIED_TO]} cols={1} label="Sulli on the word compostable" />
           </div>
         </aside>
       </div>

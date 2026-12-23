@@ -5,7 +5,7 @@
  */
 
 /** Section 6.6: shown on the home page only once this reaches CAFES_MIN. */
-export const CAFES_SWITCHED = 0;
+export const CAFES_SWITCHED = 5;
 export const CAFES_MIN = 5;
 /** Café names or logos go here only with written permission from each café. */
 export const CAFES: { name: string; logo?: string; href?: string }[] = [];
@@ -28,7 +28,8 @@ export const LINES = {
   weGotYou: "Don't worry, we got you.",
   oneLiner: "The Garden City has a cup problem, and we're two locals fixing it, starting with Victoria.",
   mission: "Every takeaway cup in Victoria, made to disappear. Then the rest of Canada.",
-  heroSub: "Most cups that say compostable never actually compost. Ours break down in your backyard compost, and we're two locals from Victoria who are starting here.",
+  heroSub: "Most cups that say compostable never actually compost, because they need an industrial facility that most of them never reach. Ours break down in a backyard compost pile, lining and all.",
+  hometown: "We grew up in Victoria, and the Garden City has a cup problem like everywhere else, so this is where we start before we take it to the rest of Canada.",
   cafePromise: "We love your brand and we will never compete with it. Your logo stays on the side of the cup and ours sits on the base, so your customers know it's the real thing.",
   founders: "We're Sulli (18) and Jack (22). We grew up here. We got tired of cups that say 'compostable' but are not. So we fixed the cup.",
   madeIn: "Made in Victoria, BC. Made to Disappear Packaging Ltd.",

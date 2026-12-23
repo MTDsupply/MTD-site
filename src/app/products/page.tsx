@@ -25,14 +25,14 @@ export default async function ProductsPage() {
   const faq = homeFaq(catalog).slice(0, 6);
 
   const rows: [string, (p: (typeof cups)[number]) => string][] = [
-    ["capacity", (p) => p.specs.capacity ?? p.size],
-    ["rim", (p) => p.specs.rimDiameter ?? ""],
-    ["lid", () => (lid ? lid.name.toLowerCase() : "")],
-    ["pack", (p) => `${count(p.packCount)} · ${money(p.packPrice)}`],
-    ["case", (p) => `${count(p.caseCount)} · ${money(p.casePrice)}`],
-    ["per cup by the case", (p) => unitMoney(p.unitPrice)],
-    ["case size", (p) => p.specs.caseDimensions ?? ""],
-    ["case weight", (p) => p.specs.caseWeight ?? ""],
+    ["Capacity", (p) => p.specs.capacity ?? p.size],
+    ["Rim", (p) => p.specs.rimDiameter ?? ""],
+    ["Lid", () => (lid ? lid.name : "")],
+    ["Pack", (p) => `${count(p.packCount)} · ${money(p.packPrice)}`],
+    ["Case", (p) => `${count(p.caseCount)} · ${money(p.casePrice)}`],
+    ["Per cup by the case", (p) => unitMoney(p.unitPrice)],
+    ["Case size", (p) => p.specs.caseDimensions ?? ""],
+    ["Case weight", (p) => p.specs.caseWeight ?? ""],
   ];
 
   return (

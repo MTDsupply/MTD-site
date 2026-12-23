@@ -34,7 +34,7 @@ export default function LearnIndexPage() {
               <p className="t-label text-soil/55">{a.eyebrow}</p>
               <h3 className="t-card mt-2 text-ink">{a.heading}</h3>
               <p className="mt-2 text-sm leading-6 text-soil/70">{a.description}</p>
-              <span className="link mt-auto self-start pt-5 text-sm font-medium text-ink">read the comparison</span>
+              <span className="link mt-auto self-start pt-5 text-sm font-medium text-ink">Read the comparison</span>
             </Link>
           ))}
         </RevealGroup>
@@ -50,7 +50,7 @@ export default function LearnIndexPage() {
               <p className="t-label text-soil/55">{a.eyebrow}</p>
               <h3 className="t-card mt-2 text-ink">{a.heading}</h3>
               <p className="mt-2 text-sm leading-6 text-soil/70">{a.description}</p>
-              <span className="link mt-auto self-start pt-4 text-sm font-medium text-ink">read</span>
+              <span className="link mt-auto self-start pt-4 text-sm font-medium text-ink">Read</span>
             </Link>
           ))}
         </RevealGroup>

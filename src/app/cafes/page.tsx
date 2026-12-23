@@ -6,7 +6,6 @@ import { pageMeta, faqLd, breadcrumbLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
-import { Claim, SHOW_UNVERIFIED } from "@/components/Claim";
 import { CafeInquiryForm } from "@/components/CafeInquiryForm";
 import { ClipRow } from "@/components/ClipRow";
 import { PAMPHLETS, PLEASE } from "@/data/clips";
@@ -73,21 +72,19 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
           )}
         </Reveal>
         <Reveal>
-          <h2 className="t-page max-w-[14ch]">We&rsquo;re the Gore-Tex and you&rsquo;re the brand.</h2>
+          <h2 className="t-page max-w-[14ch]">We&rsquo;re the <span className="whitespace-nowrap">Gore-Tex</span> and you&rsquo;re the brand.</h2>
           <p className="mt-5 max-w-[44ch] text-[17px] leading-[1.5]">Nobody orders a coffee because of the cup company, they order it because of you, so the outside of the cup is yours, with your logo, your colours, your sleeve and your stamp. The inside is ours, and that is the part that decides where the cup ends up.</p>
           <ol className="mt-6 max-w-[44ch] space-y-3 border-t border-line pt-5 text-[16px] leading-[1.45]">
             <li className="flex gap-4">
               <span className="t-label pt-1 tnum">01</span>
               <span>Ask us for pricing and we will quote by the case and reply within a day.</span>
             </li>
-            {SHOW_UNVERIFIED ? (
-              <Claim verified={false} as="li" className="flex gap-4">
-                <span className="t-label pt-1 tnum">02</span>
-                <span>Local supply out of Victoria.</span>
-              </Claim>
-            ) : null}
             <li className="flex gap-4">
-              <span className="t-label pt-1 tnum">{SHOW_UNVERIFIED ? "03" : "02"}</span>
+              <span className="t-label pt-1 tnum">02</span>
+              <span>Local supply out of Victoria.</span>
+            </li>
+            <li className="flex gap-4">
+              <span className="t-label pt-1 tnum">03</span>
               <span>We help you tell your customers, with a counter sign and a social post template.</span>
             </li>
           </ol>
@@ -145,19 +142,19 @@ export default async function CafesPage({ searchParams }: PageProps<"/cafes">) {
           </p>
         </Reveal>
         <div className="mt-8 overflow-x-auto">
-          <table className="price-table w-full text-[16px]">
+          <table className="price-table w-full text-[15px] max-sm:[&_td]:!px-2 max-sm:[&_th]:!px-2 sm:text-[16px]">
             <thead>
               <tr>
                 <th>Product</th>
-                <th className="num">Per case of 1,000</th>
+                <th className="num">Per case<span className="max-sm:hidden"> of 1,000</span></th>
                 <th className="num">Per cup</th>
-                {volume ? <th className="num">{count(BULK_MIN_UNITS)}+ cups</th> : null}
+                {volume ? <th className="num">{count(BULK_MIN_UNITS)}+<span className="max-sm:hidden"> cups</span></th> : null}
               </tr>
             </thead>
             <tbody>
               {live.map((p) => (
                 <tr key={p.sku}>
-                  <td className="wrap font-bold">{p.name}</td>
+                  <td className="wrap font-bold max-sm:!min-w-0">{p.name}</td>
                   <td className="num">{money(p.casePrice)}</td>
                   <td className="num">{unitMoney(p.unitPrice)}</td>
                   {volume ? <td className="num">{p.bulkUnitPrice != null ? unitMoney(p.bulkUnitPrice) : <span className="text-stone">one price</span>}</td> : null}

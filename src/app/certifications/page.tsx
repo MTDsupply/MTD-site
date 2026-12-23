@@ -37,7 +37,8 @@ const FAQ: [string, string][] = [
 export default async function CertificationsPage() {
   const { categories, products, certs } = await getCatalog();
   const catOrder = new Map(categories.map((c) => [c.slug, c.sortOrder]));
-  const sorted = [...products].sort(
+  // Only products that carry a certificate get a row: the bamboo straws make no certification claim.
+  const sorted = [...products].filter((p) => p.certId).sort(
     (a, b) => (catOrder.get(a.categorySlug) ?? 99) - (catOrder.get(b.categorySlug) ?? 99) || a.sortOrder - b.sortOrder,
   );
   const comingSoon = categories.filter((c) => c.status !== "live").sort((a, b) => a.sortOrder - b.sortOrder);
@@ -119,7 +120,7 @@ export default async function CertificationsPage() {
           Home-compostable certification from {site.certifier} covers the material each product is made from: disintegration and breakdown in a home compost pile at ambient temperature, plus checks for harmful residues.
         </p>
         <p>
-          Our cups have no plastic lining. The lining is PHA, a material made by fermentation, and the certified material includes that lining.
+          The lining in our cups is PHA, a material made by fermentation that composts at home, and the certified material includes that lining.
         </p>
       </Reveal>
       </div>

@@ -30,10 +30,11 @@ export function ProductCard({
   const status = availabilityShort(product);
 
   return (
-    <article className="shot-card @container relative aspect-[2/3] h-full overflow-hidden" data-sku={product.sku} data-availability={availability} data-tone={product.categorySlug === "straws" ? "sky" : undefined}>
-      {/* The photo well is 12% taller than the card and anchored above it, so the product sits in the middle band, clear of the text. */}
+    <article className="shot-card @container relative aspect-[5/8] h-full w-full overflow-hidden sm:aspect-[2/3]" data-sku={product.sku} data-availability={availability} data-tone={product.categorySlug === "straws" ? "sky" : undefined}>
+      {/* The photo well is 12% taller than the card and anchored above it, so the product sits in the middle band, clear of the text.
+          Two-across phone cards lift it further so the product stands clear of the price line. */}
       <Link href={href} aria-label={product.name} className="absolute inset-0 block">
-        {photo ? <HoverSwap front={photo} hover={product.hover} alt={product.name} priority={priority} aspect="" className="shot-well" sizes="(min-width: 1024px) 33vw, 50vw" /> : null}
+        {photo ? <HoverSwap front={photo} hover={product.hover} alt={product.name} priority={priority} aspect="" className="shot-well @max-[15rem]:!top-[-20%] @max-[15rem]:!h-[120%]" sizes="(min-width: 1024px) 33vw, 50vw" /> : null}
       </Link>
 
       {/* top: name and use, over the back wall */}
@@ -41,6 +42,8 @@ export function ProductCard({
         <div className="flex items-baseline justify-between gap-3">
           <p className="t-label">{label}</p>
           <span className="sku hidden text-[11px] opacity-60 @[15rem]:inline">{product.sku}</span>
+          {/* Narrow cards (phones, two across) carry the stock line up here so the product is clear of the price. */}
+          <p className="whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.06em] opacity-85 @[15rem]:hidden">{status === "Available now" ? "In stock" : status.replace(/^Taking orders for /, "")}</p>
         </div>
         <h3 className="mt-1.5 text-[28px] leading-[0.92] text-white @[15rem]:mt-2 @[15rem]:text-[36px] @[22rem]:text-[44px]">
           {product.name}
@@ -50,10 +53,7 @@ export function ProductCard({
       {/* bottom: price, stock, order */}
       <div className="absolute inset-x-0 bottom-0 p-3.5 @[15rem]:p-5 @[22rem]:p-6">
         <div>
-          <p className="pointer-events-none mb-1.5 whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.1em] text-white/85">
-            <span className="hidden @[15rem]:inline">{status}</span>
-            <span className="@[15rem]:hidden">{status.replace(/^Taking orders for /, "")}</span>
-          </p>
+          <p className="pointer-events-none mb-1.5 hidden whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.1em] text-white/85 @[15rem]:block">{status}</p>
           <div className="pointer-events-none min-w-0">
             <CardPrice product={product} />
           </div>

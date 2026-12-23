@@ -3,14 +3,16 @@ import { Claim, SHOW_UNVERIFIED } from "./Claim";
 /**
  * Brief, section 6.4: two columns with identical structure so the difference
  * is obvious. The "needs" row is the certified fact (home-compostable
- * certification versus industrial); the Victoria and residue rows are claims
- * that still want a source, so they render only in development until then.
+ * certification versus industrial). The Victoria row rests on the CRD's
+ * organics page (to-go cups and compostable plastics are not accepted in food
+ * scraps, source `crd` in learn.ts), which is also why our column says home
+ * compost only. The founders confirmed the residue row on 2026-11-27.
  */
 export function PlaVsPha({ compact = false }: { compact?: boolean }) {
   const rows: { label: string; pla: React.ReactNode; pha: React.ReactNode; verified: boolean }[] = [
     { label: "Needs", pla: "An industrial compost facility", pha: "Your backyard bin", verified: true },
-    { label: "In Victoria", pla: "Usually the dump", pha: "Home compost or curbside compost", verified: false },
-    { label: "Leaves behind", pla: "Fragments", pha: "Soil", verified: false },
+    { label: "In Victoria", pla: "Usually the dump", pha: "Your home compost", verified: true },
+    { label: "Leaves behind", pla: "Fragments", pha: "Soil", verified: true },
   ];
   const shown = rows.filter((r) => r.verified || SHOW_UNVERIFIED);
   return (

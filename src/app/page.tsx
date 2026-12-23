@@ -7,22 +7,26 @@ import { homeFaq } from "@/lib/faq";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal, RevealGroup } from "@/components/Reveal";
-import { Claim, SHOW_UNVERIFIED } from "@/components/Claim";
 import { DecomposeVideo } from "@/components/DecomposeVideo";
 import { NotifyForm } from "@/components/NotifyForm";
 import { PlaVsPha } from "@/components/PlaVsPha";
 import { PostImage } from "@/components/PostImage";
-import { Wordmark } from "@/components/Wordmark";
 import { PosterWall } from "@/components/PosterWall";
 import { ClipRow } from "@/components/ClipRow";
+import { PressLine } from "@/components/PressBand";
+import { Wordmark } from "@/components/Wordmark";
 import { INTERVIEWS, OUTTAKES } from "@/data/clips";
 import { SURVEY } from "@/data/site";
 import { CAFES, CAFES_MIN, CAFES_SWITCHED, FOUNDERS, FOUNDER_VIDEO, LINES } from "@/data/site";
 import { post, RENDERABLE, TASTES_NICE_POSTER, THEN_WHAT_POSTER } from "@/data/posts";
 import { v } from "@/lib/asset-version";
 
+/** The 21:9 outpaint of poster g10 for the band under the hero (master docs/brand/posts/set2/10_latte-is-cute-ultrawide.png, made by
+    widening the 16:9 outpaint beside it). Set to null to fall back to the whole 4:5 poster on its band. */
+const HERO_WIDE: { src: string; ratio: string } | null = { src: "/media/posts/g10-ultrawide.jpg", ratio: "3168 / 1344" };
+
 export const metadata = pageMeta({
-  title: `${site.name} | Home-compostable cups for Victoria cafés`,
+  title: `${site.name} | Home-compostable coffee cups for cafés`,
   description: SITE_DESCRIPTION,
   path: "/",
 });
@@ -61,16 +65,17 @@ export default async function HomePage() {
   const showCounter = CAFES_SWITCHED >= CAFES_MIN;
 
   // Then what? The city has a problem; drink it, then wonder; then the pile (Greg's posters stand in for 02 and 05 here, user 2026-11-26).
+  const heroPost = post("g10");
   const problem = [post("01"), TASTES_NICE_POSTER, THEN_WHAT_POSTER].filter((p): p is NonNullable<typeof p> => !!p);
   const captions: Record<string, React.ReactNode> = {
     "01": (
       <>
-        Victoria runs on takeaway coffee<Claim verified={false}>, thousands of cups a day,</Claim> and almost none of those cups go where the label says.
+        Victoria runs on takeaway coffee, thousands of cups a day, and almost none of those cups go where the label says.
       </>
     ),
     "tastes-nice": (
       <>
-        Most takeaway cups say compostable on the side, but most of them need an industrial facility to break down<Claim verified={false}>, and Victoria&rsquo;s curbside compost doesn&rsquo;t send them to one</Claim>.
+        Most takeaway cups say compostable on the side, but most of them need an industrial facility to break down, and the Capital Region&rsquo;s food scraps program doesn&rsquo;t take them.
       </>
     ),
     "then-what": <>Most paper cups are lined with a thin layer of plastic so they hold liquid. That plastic is why they can&rsquo;t go in the compost, so they end up in the garbage. Or on Fort Street.</>,
@@ -84,14 +89,16 @@ export default async function HomePage() {
     const i = LINES.mission.indexOf(". ");
     return i > 0 ? [LINES.mission.slice(0, i + 1), LINES.mission.slice(i + 2)] : [LINES.mission, ""];
   })();
-  const street = [post("08"), post("09")].filter((p): p is NonNullable<typeof p> => !!p);
 
   return (
     <div className="mx-auto max-w-7xl px-4">
-      {/* 6.1 hero (brief, section 6.1): the headline fills the width, the highlighter under the last line, two buttons, the logo bottom-left. Photo 01 lives on the wall and in the share image. */}
-      <section className="hero-in relative flex min-h-[calc(100dvh-72px)] flex-col justify-center py-10 md:py-16">
-        <h1 className="t-hero max-w-[11ch]">
-          The Garden City has a cup <span className="hl">problem.</span>
+      {/* 6.1 hero: the headline fills the width, the highlighter under the last line, two buttons, the logo bottom-left. The line is
+          about the cup, not the city (Greg, 2026-11-27: social is about Victoria, the site hero has to work for someone arriving
+          from anywhere); the Victoria message is the next section down. Photo 01 lives there, on the wall and in the share image. */}
+      {/* The hero is the live headline again (user, 2026-11-27, after seeing the poster as the hero): the highlighter, the sub-line, two buttons, the logo bottom-left. */}
+      <section className="relative flex flex-col justify-center py-14 md:min-h-[calc(100dvh-72px)] md:py-16" aria-label="What we make">
+        <h1 className="t-hero max-w-[12ch]">
+          A coffee cup that actually <span className="hl">composts.</span>
         </h1>
         <p className="mt-10 max-w-[40ch] text-[18px] leading-[1.45] md:text-[21px]">{LINES.heroSub}</p>
         <div className="mt-8 flex flex-wrap gap-3">
@@ -102,17 +109,37 @@ export default async function HomePage() {
             Watch it disappear
           </a>
         </div>
-        <div className="mt-auto pt-12">
+        <div className="mt-12 md:mt-auto md:pt-12">
           <Wordmark className="h-5" />
         </div>
       </section>
 
-      {/* 6.2 the problem: three posters across (a swipe row on phones). */}
+      <PressLine className="mt-6" />
+
+      {/* The secondary, straight under the hero: "Your latte is cute. Your cup is a problem." edge to edge. From md it is the
+          21:9 outpaint (the 16:9 one was too tall, user 2026-11-27); phones show the whole 4:5 poster on a band of its table
+          colour. Nothing is cropped and nothing sits on top of it. */}
+      <section className="bleed relative mt-10 bg-[#553f2b] md:mt-14" aria-label={heroPost?.headline}>
+        {HERO_WIDE ? (
+          <div className="relative hidden md:block" style={{ aspectRatio: HERO_WIDE.ratio }}>
+            <Image src={v(HERO_WIDE.src)} alt={heroPost?.alt ?? ""} fill sizes="100vw" quality={75} className="object-cover" />
+          </div>
+        ) : null}
+        {heroPost ? (
+          <div className={HERO_WIDE ? "md:hidden" : undefined}>
+            <PostImage post={heroPost} quality={90} sizes="100vw" className="mx-auto w-full !bg-transparent" />
+          </div>
+        ) : null}
+      </section>
+
+      {/* 6.2 the problem, told through Victoria: the secondary message under the universal hero, then three posters across (a swipe row on phones). */}
       <section className="mt-12 md:mt-20" aria-labelledby="problem">
         <Reveal>
-          <h2 id="problem" className="t-section max-w-[12ch]">
-            Then what?
+          <p className="t-label">Starting in Victoria</p>
+          <h2 id="problem" className="t-section mt-3 max-w-[14ch]">
+            We&rsquo;re starting with our hometown.
           </h2>
+          <p className="mt-5 max-w-[46ch] text-[18px] leading-[1.45]">{LINES.hometown}</p>
         </Reveal>
         <ul className="carousel -mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0" aria-label="The problem, in three pictures">
           {problem.map((p) => (
@@ -155,7 +182,7 @@ export default async function HomePage() {
               No cup left <span className="hl">behind.</span>
             </h2>
             <p className="mt-6 max-w-[42ch] text-[18px] leading-[1.45] md:text-[20px]">
-              PHA is made by microbes and eaten by microbes, so in a home compost our cup goes back to soil<Claim verified={false}> within a year, which is what the home-compost certification tests for</Claim>.
+              PHA is made by microbes and eaten by microbes, so in a home compost our cup goes back to soil, and the home-compost certification requires the material to break down within twelve months.
             </p>
             <p className="mt-5 max-w-[42ch] text-[14px] leading-[1.5] text-paper/85">This is sped up. The cup breaks down in home compost conditions, so please don&rsquo;t litter.</p>
             <p className="mt-7">
@@ -194,7 +221,7 @@ export default async function HomePage() {
             </p>
           </div>
           {everyCup ? (
-            <Reveal className="md:pt-2">
+            <Reveal className="md:self-center">
               <PostImage post={everyCup} sizes="(min-width: 1120px) 400px, (min-width: 768px) 36vw, 100vw" className="mx-auto max-w-[420px]" />
             </Reveal>
           ) : null}
@@ -223,14 +250,12 @@ export default async function HomePage() {
               <span className="t-label pt-1 tnum">01</span>
               <span>Ask us for pricing and we will quote by the case and reply within a day.</span>
             </li>
-            {SHOW_UNVERIFIED ? (
-              <Claim verified={false} as="li" className="flex gap-4">
-                <span className="t-label pt-1 tnum">02</span>
-                <span>Local supply out of Victoria.</span>
-              </Claim>
-            ) : null}
             <li className="flex gap-4">
-              <span className="t-label pt-1 tnum">{SHOW_UNVERIFIED ? "03" : "02"}</span>
+              <span className="t-label pt-1 tnum">02</span>
+              <span>Local supply out of Victoria.</span>
+            </li>
+            <li className="flex gap-4">
+              <span className="t-label pt-1 tnum">03</span>
               <span>We help you tell your customers, with a counter sign and a social post template that come with your first case.</span>
             </li>
           </ol>
@@ -261,8 +286,8 @@ export default async function HomePage() {
           <div className="py-10 md:pb-14 md:pt-0">
             {showCounter ? (
               <Reveal>
-                <h2 id="mission" className="t-section max-w-[12ch] md:!text-paper">
-                  {CAFES_SWITCHED} Victoria cafés have switched.
+                <h2 id="mission" className="t-section max-w-[12ch] md:!text-[clamp(40px,4.4vw,72px)] md:!text-paper">
+                  {CAFES_SWITCHED} Victoria cafés are switching.
                 </h2>
                 {CAFES.length ? (
                   <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[16px] font-bold md:text-paper">
@@ -286,16 +311,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-      {street.length === 2 ? (
-        <div className="mt-8">
-          <div className="grid grid-cols-2 gap-4 md:max-w-3xl">
-            {street.map((p) => (
-              <PostImage key={p.id} post={p} sizes="(min-width: 768px) 40vw, 50vw" />
-            ))}
-          </div>
-          <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.45]">We stood outside the Legislature with a cooler of freezies and asked people about their cups.</p>
-        </div>
-      ) : null}
 
       {/* 6.7 products: the whole range from day one, with its status. */}
       <section className="mt-16 md:mt-24" aria-labelledby="range">
@@ -334,10 +349,10 @@ export default async function HomePage() {
             <FounderTile f={FOUNDERS[0]} />
           </Reveal>
           <Reveal className="order-1 md:order-2 md:px-2 md:text-center">
-            <h2 id="founders-h" className="t-section mx-auto max-w-[9ch]">
+            <h2 id="founders-h" className="t-section md:mx-auto md:max-w-[9ch]">
               Two locals. One cup problem.
             </h2>
-            <p className="mx-auto mt-6 max-w-[30ch] text-[18px] leading-[1.45]">{LINES.founders}</p>
+            <p className="mt-6 max-w-[34ch] text-[18px] leading-[1.45] md:mx-auto md:max-w-[30ch]">{LINES.founders}</p>
             <p className="mt-6">
               <Link href="/about" className="font-bold underline underline-offset-4">
                 Our story &rarr;
@@ -355,11 +370,11 @@ export default async function HomePage() {
         ) : null}
       </section>
 
-      {/* 6.9 closing: the pocket cup, the one handwritten line, two actions (the user asked for this photo back over 11). */}
+      {/* 6.9 closing: the text exchange photo (generated, user 2026-11-27; it replaced the pocket cup), the one handwritten line, two actions. */}
       <section className="bleed mt-16 md:mt-24" aria-labelledby="closing">
-        <div className="grid md:grid-cols-2">
-          <div className="relative aspect-[4/5] bg-paper-light md:aspect-auto md:min-h-[640px]">
-            <Image src={v("/media/pocket-cup.jpg")} alt="A lidded cup in the back pocket of a pair of jeans, with don't worry, we got you written on the side" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        <div className="grid md:grid-cols-[min(42vw,600px)_1fr]">
+          <div className="relative aspect-[4/5] bg-paper-light">
+            <Image src={v("/media/we-got-you-text.jpg")} alt="A hand holding a phone at a café table beside a paper cup. The text sent reads: I need a cup that actually composts. The reply from made to disappear reads: Don't worry, we got you." fill sizes="(min-width: 768px) 600px, 100vw" quality={90} className="object-cover" />
           </div>
           <div className="flex flex-col justify-center px-4 py-12 md:px-16 md:py-20">
             <h2 id="closing" className="t-hand max-w-[12ch]">

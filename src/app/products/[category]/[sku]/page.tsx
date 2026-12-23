@@ -13,7 +13,6 @@ import { StickyBuyBar } from "@/components/StickyBuyBar";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
 import { photoFor, sharedPhoto } from "@/lib/catalog/assets";
-import { restockNote } from "@/lib/site";
 import { money, unitMoney, count } from "@/lib/format";
 import { BULK_MIN_UNITS, PRINT_MIN_UNITS } from "@/lib/pricing";
 import { taglines } from "@/lib/copy";
@@ -123,11 +122,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
               {sharedPhoto("case") ? <Image src={sharedPhoto("case")!} alt="" fill sizes="88px" className="object-cover" /> : null}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[17px] font-medium text-ink">need your logo on the cup?</p>
+              <p className="text-[17px] font-medium text-ink">Need your logo on the cup?</p>
               <p className="mt-1 text-[14px] text-stone">{`We print on orders of ${count(PRINT_MIN_UNITS)} cups or more. Tell us the sizes and the quantity and we reply with a price.`}</p>
             </div>
             <Link href="/custom-printing" className="btn btn-outline btn-sm shrink-0">
-              get a quote
+              Get a quote
             </Link>
           </div>
           )}
@@ -179,7 +178,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
 
           <div className="mt-6">
             <AddToCart product={product} />
-            {restockNote(cat.restockWhen) ? <p className="mt-3 text-[13px] text-stone">{restockNote(cat.restockWhen)}. Orders placed now are filled from that stock.</p> : null}
           </div>
 
           {goesWith.length ? (
@@ -195,7 +193,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
 
           <details className="group mt-8 border-y border-line">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[17px] font-medium text-ink">
-              details and specs.
+              Details and specs
               <span aria-hidden="true" className="text-[22px] font-light leading-none transition-transform group-open:rotate-45">
                 +
               </span>
@@ -239,7 +237,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
             </p>
             <p className="mt-6">
               <Link href="/compost" className="btn btn-outline">
-                how to compost it
+                How to compost it
               </Link>
             </p>
           </div>

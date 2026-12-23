@@ -35,8 +35,8 @@ export const PAMPHLETS: Clip = { id: "pamphlets", title: "", line: "", mp4: "/me
 /** Jack on the beach: "Buy our cups." Eleven seconds, the whole pitch. */
 export const PLEASE: Clip = { id: "please", title: "", line: "Our sales pitch.", mp4: "/media/interviews/please.mp4", poster: "/media/interviews/please.jpg", seconds: 8 };
 
-/** The ones we could not leave out: Sulli eating the lining (trimmed two seconds short of its end), Jack on the dock. The hedge clip was cut (user, 2026-11-27). */
+/** The ones we could not leave out: Sulli eating the lining (trimmed three seconds short of its end, 13.8 s), Jack on the dock. The hedge clip was cut (user, 2026-11-27). */
 export const OUTTAKES: Clip[] = [
-  { id: "garden", title: "", line: "Sulli eating the lining out of a PHA cup to prove it's safe.", mp4: "/media/interviews/garden.mp4", poster: "/media/interviews/garden.jpg", seconds: 15 },
+  { id: "garden", title: "", line: "Sulli eating the lining out of a PHA cup to prove it's safe.", mp4: "/media/interviews/garden.mp4", poster: "/media/interviews/garden.jpg", seconds: 14 },
   { id: "dock", title: "", line: "Jack and a plastic cup, down at the dock.", mp4: "/media/interviews/dock.mp4", poster: "/media/interviews/dock.jpg", seconds: 15 },
 ];

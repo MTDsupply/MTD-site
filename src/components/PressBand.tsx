@@ -17,6 +17,19 @@ export const PRESS = [
   },
 ];
 
+/** The CBC credit as one plain line on hairlines: "As heard on · CBC Radio One · All Points West with Jason D'Souza" (user, 2026-11-27). */
+export function PressLine({ className = "" }: { className?: string }) {
+  const p = PRESS[0];
+  return (
+    <p className={`flex flex-wrap items-baseline gap-x-4 gap-y-1 border-y border-line py-4 ${className}`}>
+      <span className="t-label">As heard on</span>
+      <span className="text-[16px] font-bold">
+        {p.outlet}, {p.show} with {p.host}
+      </span>
+    </p>
+  );
+}
+
 export function PressBand() {
   return (
     <section aria-labelledby="press-heading" className="mt-10 border-b border-line pb-10">

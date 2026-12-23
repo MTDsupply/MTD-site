@@ -9,7 +9,7 @@ Everything the brief marks `[TBD]` or `[VERIFY]`, and where it sits in the code.
 3. **Founder video.** `FOUNDER_VIDEO` in src/data/site.ts is null, so the home page shows the "Founder video coming." paper placeholder. Set `{ mp4, webm, poster }` once it exists.
 4. **A real photo of Sulli and Jack together.** The home and about pages use the two separate portraits in public/team.
 5. **cup-base-studio.jpg** was not among the photos Greg sent. The "for cafés" sections use cup-sky-trees.jpg and cup-fisheye.jpg instead.
-5b. **Consent for photos 08 and 09** (the Legislature crowd, including children). Both are `consentConfirmed: false` in src/data/posts.ts and do not render anywhere; flip the flag once every person has given written permission, and the home mission section, the about page and the poster wall pick them up.
+5b. **Photos 08 and 09**: the founders confirmed written agreements on 2026-11-27, so both are `consentConfirmed: true` and render on home, about and the wall.
 5b2. **Consent for the street interview clips** (home, "We asked Victoria."): Sydney, Christina and Valentina, Cassidy and Ariel, interviewed at the Inner Harbour, in the founders' own social edits (src/data/clips.ts, public/media/interviews). They are on the site at the founders' request; the same written-permission rule as 08/09 applies, so remove an entry from `INTERVIEWS` if anyone asks.
 5c. **The boiling-test caption** ("We test our own cups. Hot coffee, boiling water, the lot.") is an unverified claim until the founders confirm the wording; photo 06 shows without it in production.
 6. **Straw prices and product name.** MTD-STRAW-BAMBOO in src/lib/catalog/seed.ts comes in packs of 50, 100 and 200 only (no case) at PLACEHOLDER prices ($5.50, $10, $19). Set the real prices and the "Also on Amazon" link. The name is "Slurp straws" (user, 2026-11-27); the category is just "Straws". The photo is the cup-with-a-straw shot over Victoria the founders supplied (2026-11-26).
@@ -20,15 +20,21 @@ Everything the brief marks `[TBD]` or `[VERIFY]`, and where it sits in the code.
 11. **Form destination** is settled: the café inquiry writes to the Supabase `quotes` table and emails the team through Resend (src/app/actions/cafe.ts).
 12. **Real photos**: the twelve campaign photos are in (public/media/posts, addendum). Still mockups: cup-sky-trees, cup-fisheye and cup-sky on the cafés sections (the addendum keeps the cup-base images there). The straw photo is real now.
 
-## Claims waiting on a source (hidden in production)
+## Claims: what the founders answered on 2026-11-27
 
-- "Thousands a day" of takeaway cups in Victoria (home, problem section).
-- "Most need an industrial facility that Victoria's curbside compost doesn't send them to" (home, problem section; check CRD rules).
-- The breakdown timeframe, "within a year" (home, watch it disappear; why-pha).
-- PLA vs PHA rows "In Victoria" and "Leaves behind" (src/components/PlaVsPha.tsx). The "Needs" row is shown: it is the certified home-compostable vs industrial distinction, sourced in src/lib/learn.ts.
-- "Local supply out of Victoria" (home and cafés, point 02).
-- "Many facilities will not take cups at all, so a PLA cup usually goes to the dump" and the Capital Region curbside line (why-pha).
-- **"No microplastics"** is printed on the cup base in the photographs. It is not stated in the site copy on the brief pages; the certifications and learn pages still carry it from before and want the test data behind it.
+Shown now:
+- "Thousands of cups a day" (home): kept at the founders' say-so, no source on file.
+- The Capital Region curbside lines (home, why-pha, the "In Victoria" row): sourced to the CRD organics page (https://www.crd.ca/node/4948, source `crd` in src/lib/learn.ts), which lists to-go cups and compostable plastics as not accepted in food scraps. For the same reason our column says "Your home compost" only, never curbside.
+- The breakdown timeframe: twelve months, worded as what the home-compost certification requires. A "90 days" figure was raised and dropped; that is the industrial number.
+- "Leaves behind: Fragments / Soil" and "Local supply out of Victoria": confirmed by the founders. Do not say where the cups are manufactured.
+- Photos 08 and 09: written agreements are in hand, so both render. The interview clips: everyone agreed.
+- `CAFES_SWITCHED` is 5, so the home mission band reads "5 Victoria cafés are switching." (they have agreed; nothing has shipped, so not "have switched"). No names until a café gives permission.
+- The CBC credit ("As heard on CBC Radio One, All Points West with Jason D'Souza") is a line under the home hero and under the founders on /about (PressLine in src/components/PressBand.tsx). No segment link yet.
+
+Still open:
+- **The TÜV Austria certificates are not in hand.** The whole site says "certified by TÜV Austria"; get the certificate (number and PDF) from the supplier before launch.
+- **"No microplastics"**: the founders say it is true and will look up the document. Nothing on file yet.
+- **Do not add** "breaks down in under a year in the dump": no source, and the certification covers home compost only.
 
 ## Done
 

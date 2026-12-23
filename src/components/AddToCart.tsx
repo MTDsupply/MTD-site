@@ -122,7 +122,7 @@ export function AddToCart({ product, compact = false }: { product: Product; comp
       <button type="button" onClick={submit} className="btn btn-primary btn-lg mt-3 w-full" disabled={added || availability === "coming-soon"}>
         {added ? (reserve ? "Reserved in your cart" : "Added to cart") : label}
       </button>
-      {reserve ? <p className="mt-2 text-[13px] text-stone">Taking orders for {product.restockWhen}. Nothing is charged until we confirm the ship date with you.</p> : null}
+      {reserve ? <p className="mt-2 text-[13px] text-stone">Taking orders for {product.restockWhen}. You pay at checkout and your order ships from that stock when it lands.</p> : null}
       <div className="mt-3">{volumeLine}</div>
     </div>
   );

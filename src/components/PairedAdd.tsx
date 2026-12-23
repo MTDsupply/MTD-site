@@ -38,7 +38,7 @@ export function PairedAdd({ product }: { product: Product; label?: string }) {
       <div className="min-w-0 flex-1">
         <p className="truncate text-[15px] font-medium text-ink">
           <Link href={href} className="hover:underline">
-            {product.name.toLowerCase()}
+            {product.name}
           </Link>
         </p>
         <p className="tnum mt-0.5 text-[13px] text-stone">

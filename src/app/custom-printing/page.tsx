@@ -41,9 +41,9 @@ export default async function CustomPrintingPage() {
           </Reveal>
           <RevealGroup className="mt-6 divide-y divide-line border-y border-line" step={0.07}>
             {[
-              ["tell us what you need", `Cup sizes, how many cups (printing starts at ${count(PRINT_MIN_UNITS)}, which is 100 cases), and what the artwork is: a logo, a wordmark, a pattern.`],
-              ["we reply with options and pricing", "Within one business day. Pricing depends on the sizes, the artwork and the run, so we quote each job rather than publish one number."],
-              ["approve the proof", "You see the print on the cup before anything is made. Nothing runs until you sign it off."],
+              ["Tell us what you need", `Cup sizes, how many cups (printing starts at ${count(PRINT_MIN_UNITS)}, which is 100 cases), and what the artwork is: a logo, a wordmark, a pattern.`],
+              ["We reply with options and pricing", "Within one business day. Pricing depends on the sizes, the artwork and the run, so we quote each job rather than publish one number."],
+              ["Approve the proof", "You see the print on the cup before anything is made. Nothing runs until you sign it off."],
             ].map(([title, text], i) => (
               <div key={title} className="grid grid-cols-[48px_1fr] py-4">
                 <p className="t-label pt-1 tnum">0{i + 1}</p>

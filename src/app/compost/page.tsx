@@ -62,7 +62,7 @@ export default function CompostPage() {
               <div key={title} className="grid grid-cols-[48px_1fr] py-4">
                 <p className="t-label pt-1">0{i + 1}</p>
                 <div>
-                  <h3 className="t-card">{title.charAt(0).toLowerCase() + title.slice(1)}.</h3>
+                  <h3 className="t-card">{title}.</h3>
                   <p className="mt-1 text-[15px] text-ink">{text}</p>
                 </div>
               </div>
