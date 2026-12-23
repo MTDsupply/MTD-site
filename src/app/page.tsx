@@ -67,23 +67,20 @@ export default function ComingSoonPage() {
             <h2 id="info-h" className="t-section mt-3 max-w-[10ch]">
               There&rsquo;s plastic in your coffee.
             </h2>
-            <p className="mt-6 max-w-[42ch] text-[17px] leading-[1.5]">
-              Almost every paper cup is lined with a thin film of plastic. Some of it comes off into a hot drink, and the rest is the reason the cup can&rsquo;t be composted.
+            <p className="mt-6 max-w-[40ch] text-[18px] leading-[1.5]">
+              Almost every paper cup is lined with plastic, and some of it ends up in your drink.
             </p>
-            <p className="mt-4 max-w-[42ch] text-[17px] leading-[1.5]">
-              Our lining is PHA, which is made by microbes and eaten by microbes, so the whole cup goes back to soil in a backyard compost pile, and a particle of it is food for those microbes instead of plastic that stays for good.
-            </p>
-            <p className="mt-4 max-w-[42ch] text-[14px] leading-[1.5] text-stone">
-              What we don&rsquo;t know yet: we don&rsquo;t have a lab&rsquo;s particle count for our own cup, and we&rsquo;ll publish it here when we do.
+            <p className="mt-4 max-w-[40ch] text-[18px] leading-[1.5]">
+              Our cup has a lining that microbes can eat, so the whole cup goes back to soil in a backyard compost.
             </p>
           </Reveal>
           <Reveal>
             <ul className="grid grid-cols-2 border-t-[3px] border-ink">
               {[
-                ["25,000", <>plastic particles came off an ordinary lined paper cup into one cup of hot water in fifteen minutes.<sup>1</sup></>],
-                ["3.6x", <>as many particles came off cups with the &ldquo;compostable&rdquo; PLA lining as off the ordinary ones.<sup>2</sup></>],
-                ["6", <>months is the most the home-compost certification allows the material to break apart in a pile at garden temperature, and 90% of it has to be eaten by microbes within twelve.<sup>3</sup></>],
-                [`${SURVEY[0][0]}%`, <>of the {SURVEY_N} people we asked on the Inner Harbour would pay 15&cent; more for a cup that composts at home and has no microplastics.</>],
+                ["25,000", <>bits of plastic came off one ordinary paper cup into a hot drink in fifteen minutes.<sup>1</sup></>],
+                ["3.6x", <>as many came off the cups that are sold as compostable.<sup>2</sup></>],
+                ["6", <>months is the longest our material is allowed to take to break apart in a home compost.<sup>3</sup></>],
+                [`${SURVEY[0][0]}%`, <>of the {SURVEY_N} people we asked in Victoria would pay 15&cent; more for a cup like this.</>],
               ].map(([n, text], i) => (
                 <li key={i} className={`border-b border-line py-5 ${i % 2 === 0 ? "border-r pr-5" : "pl-5"}`}>
                   <p className="t-section !text-[clamp(44px,5.2vw,78px)]">{n}</p>
@@ -92,15 +89,15 @@ export default function ComingSoonPage() {
               ))}
             </ul>
             <p className="mt-4 text-[11.5px] leading-[1.5] text-stone">
-              1. <a href={SOURCES.ranjan.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{SOURCES.ranjan.cite}</a>{" "}
-              2. <a href={SOURCES.yang.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{SOURCES.yang.cite}</a>{" "}
-              Neither study claims a proven health effect.{" "}
-              3. <a href={SOURCES.tuvOk02.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{SOURCES.tuvOk02.cite}</a>
+              Sources: 1.{" "}
+              <a href={SOURCES.ranjan.href} target="_blank" rel="noopener noreferrer" title={SOURCES.ranjan.cite} className="underline underline-offset-2">Journal of Hazardous Materials, 2021</a>. 2.{" "}
+              <a href={SOURCES.yang.href} target="_blank" rel="noopener noreferrer" title={SOURCES.yang.cite} className="underline underline-offset-2">Chemical Engineering Journal, 2023</a>. 3.{" "}
+              <a href={SOURCES.tuvOk02.href} target="_blank" rel="noopener noreferrer" title={SOURCES.tuvOk02.cite} className="underline underline-offset-2">T&Uuml;V Austria, OK compost HOME</a>. Neither study claims a proven health effect.
             </p>
           </Reveal>
           <div className="mx-auto w-full max-w-[360px]">
             <DecomposeVideo mp4="/media/decompose.mp4" webm="/media/decompose.webm" poster="/media/decompose-poster.jpg" />
-            <p className="mt-3 text-[12.5px] leading-[1.5] text-stone">Our cup in soil, sped up. It breaks down in home compost conditions, so please don&rsquo;t litter.</p>
+            <p className="mt-3 text-[12.5px] leading-[1.5] text-stone">Our cup in soil, sped up. It needs a compost to do this, so please don&rsquo;t litter.</p>
           </div>
         </div>
       </section>
