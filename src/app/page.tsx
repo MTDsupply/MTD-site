@@ -7,7 +7,7 @@ import { Wordmark } from "@/components/Wordmark";
 import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
 import { DecomposeVideo } from "@/components/DecomposeVideo";
-import { CAFES_SWITCHED, FOUNDERS, SURVEY, SURVEY_N } from "@/data/site";
+import { FOUNDERS, SURVEY, SURVEY_N } from "@/data/site";
 import { SOURCES } from "@/lib/learn";
 import { VICTORIA_CAFES } from "@/data/victoria-cafes";
 
@@ -119,11 +119,11 @@ export default function ComingSoonPage() {
             <p className="mx-auto mt-7 max-w-[64ch] text-[18px] leading-[1.45] md:text-[20px]">
               Victoria and the towns around it have some of the best cafés in the country, and our ambition is to see every one of them, from Sooke to Sidney, serving coffee without microplastics. This is the board we keep, and we tick a café off when it signs up to switch.
             </p>
-            <p className="mx-auto mt-4 max-w-[64ch] text-[15px] font-bold">
-              {crossed
-                ? `${NUMBER_WORDS[crossed] ?? crossed} of the ${VICTORIA_CAFES.length} cafés on the board have signed up to switch so far, and they are the ones framed in yellow.`
-                : `${NUMBER_WORDS[CAFES_SWITCHED] ?? CAFES_SWITCHED} cafés have signed up to switch so far, and we will tick them off here as soon as they say we can name them.`}
-            </p>
+            {crossed > 0 && (
+              <p className="mx-auto mt-4 max-w-[64ch] text-[15px] font-bold">
+                {NUMBER_WORDS[crossed] ?? crossed} of the {VICTORIA_CAFES.length} cafés on the board have signed up to switch so far, and they are the ones framed in yellow.
+              </p>
+            )}
           </div>
         </Reveal>
         <ul className="mt-10 grid grid-cols-3 border-l border-t-[3px] border-ink sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8" aria-label="Cafés in Greater Victoria on our board">
