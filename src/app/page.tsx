@@ -207,7 +207,9 @@ export default function ComingSoonPage() {
                   I think one day people will look back at what we used to drink out of the same way we look back at smoking on airplanes, and I want us to be on the right side of that.
                 </p>
               </div>
-              <p className="t-hand mt-7 text-[44px] leading-none">Sulli</p>
+              {/* Sulli's own signature (supplied 2026-12-23), cut out of its paper ground. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/media/sulli-signature.png" alt="Sulli's signature" width={270} height={191} className="mt-7 h-[84px] w-auto" />
               <p className="mt-2 text-[14px]">
                 <span className="font-bold">{sulli.name}</span>, {sulli.role} &middot;{" "}
                 <a href={`mailto:${site.email}`} className="underline underline-offset-4">{site.email}</a>
