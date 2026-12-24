@@ -121,16 +121,16 @@ export default function ComingSoonPage() {
             </p>
             <p className="mx-auto mt-4 max-w-[64ch] text-[15px] font-bold">
               {crossed
-                ? `${NUMBER_WORDS[crossed] ?? crossed} of the ${VICTORIA_CAFES.length} cafés on the board have signed up to switch so far, and they are the ones ticked in yellow.`
+                ? `${NUMBER_WORDS[crossed] ?? crossed} of the ${VICTORIA_CAFES.length} cafés on the board have signed up to switch so far, and they are the ones framed in yellow.`
                 : `${NUMBER_WORDS[CAFES_SWITCHED] ?? CAFES_SWITCHED} cafés have signed up to switch so far, and we will tick them off here as soon as they say we can name them.`}
             </p>
           </div>
         </Reveal>
         <ul className="mt-10 grid grid-cols-3 border-l border-t-[3px] border-ink sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8" aria-label="Cafés in Greater Victoria on our board">
           {VICTORIA_CAFES.map((c, i) => (
-            <li key={c.name} className={`relative flex aspect-[4/3] items-center justify-center border-b border-r border-ink px-1.5 pb-1 pt-5 text-center ${c.dark ? "bg-ink" : c.switched ? "bg-highlight" : "bg-[#ffffff]"}`}>
+            <li key={c.name} className={`relative flex aspect-[4/3] items-center justify-center border-b border-r border-ink px-1.5 pb-1 pt-5 text-center ${c.dark ? "bg-ink" : "bg-[#ffffff]"} ${c.switched ? "outline outline-[5px] -outline-offset-[5px] outline-highlight" : ""}`}>
               <span className={`tnum absolute left-1.5 top-1 text-[9px] ${c.dark ? "text-paper/70" : "text-stone"}`}>{String(i + 1).padStart(2, "0")}</span>
-              <span className={`absolute right-1.5 top-1.5 flex h-3 w-3 items-center justify-center border text-[10px] font-bold leading-none ${c.dark ? (c.switched ? "border-highlight bg-highlight text-ink" : "border-paper") : "border-ink"}`} aria-hidden="true">
+              <span className={`absolute right-1.5 top-1.5 flex h-3 w-3 items-center justify-center border text-[10px] font-bold leading-none ${c.dark ? (c.switched ? "border-highlight bg-highlight text-ink" : "border-paper") : c.switched ? "border-ink bg-highlight" : "border-ink"}`} aria-hidden="true">
                 {c.switched ? "✓" : ""}
               </span>
               {c.logo ? (
