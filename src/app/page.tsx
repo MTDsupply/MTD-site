@@ -45,6 +45,8 @@ export default function ComingSoonPage() {
         <h1 id="soon" className="t-hero mt-4 !text-[clamp(46px,12.2vw,172px)]">
           Coffee without <span className="hl hl-draw">microplastics.</span>
         </h1>
+        {/* The aside under the headline (user, 2026-12-23): no microplastics is the message, composting is the afterthought, kept small. */}
+        <p className="mt-5 text-[15px] leading-[1.4] text-stone md:mt-7 md:text-[18px]">(Oh yeah, it&rsquo;s also home compostable.)</p>
         <div className="mt-10 flex flex-1 items-end justify-center">
           <div className="w-full text-center">
             <p className="mx-auto max-w-[62ch] text-[18px] leading-[1.45] md:text-[21px]">
@@ -75,9 +77,6 @@ export default function ComingSoonPage() {
             </h2>
             <p className="mt-7 max-w-[46ch] text-[18px] leading-[1.5] md:text-[20px]">
               Most paper cups have a thin plastic lining to stop them leaking, and hot coffee loosens tiny bits of that plastic into your drink. We made a cup without that lining, so your coffee has no microplastics in it.
-            </p>
-            <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.5] text-stone md:text-[17px]">
-              (Oh yeah, it&rsquo;s also home compostable.)
             </p>
           </Reveal>
           <div className="w-full max-w-[300px] md:w-[280px]">
