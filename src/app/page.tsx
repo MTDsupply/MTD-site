@@ -81,7 +81,7 @@ export default function ComingSoonPage() {
           </Reveal>
           <div className="w-full max-w-[300px] md:w-[280px]">
             <DecomposeVideo mp4="/media/decompose.mp4" webm="/media/decompose.webm" poster="/media/decompose-poster.jpg" />
-            <p className="mt-3 text-[12.5px] leading-[1.5] text-stone">Our cup in soil, sped up. It needs a compost to do this, so please don&rsquo;t litter.</p>
+            <p className="mt-3 text-[12.5px] leading-[1.5] text-stone">Our cup breaking down in soil, sped up.</p>
           </div>
         </div>
         <Reveal className="mt-12 md:mt-16">
