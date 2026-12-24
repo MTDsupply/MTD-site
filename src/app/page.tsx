@@ -6,6 +6,8 @@ import { HeroSpecks } from "@/components/HeroSpecks";
 import { Wordmark } from "@/components/Wordmark";
 import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
+import { ClipRow } from "@/components/ClipRow";
+import { INTERVIEWS } from "@/data/clips";
 import { DecomposeVideo } from "@/components/DecomposeVideo";
 import { FOUNDERS, SURVEY, SURVEY_N } from "@/data/site";
 import { SOURCES } from "@/lib/learn";
@@ -151,6 +153,22 @@ export default function ComingSoonPage() {
         <p className="mt-4 max-w-[60ch] text-[14px] leading-[1.5] text-stone">
           If you run one of these cafés and want to sign up to switch, or would rather not be on the board, email <a href={`mailto:${site.email}`} className="font-bold underline underline-offset-4">{site.email}</a>.
         </p>
+      </section>
+
+      {/* The three street interviews from the Inner Harbour, before Sulli's note (user, 2026-12-23). */}
+      <section className="pb-14 md:pb-24" aria-labelledby="asked-h">
+        <Reveal>
+          <div className="text-center">
+            <p className="t-label">On the Inner Harbour</p>
+            <h2 id="asked-h" className="t-section mx-auto mt-7 max-w-[22ch] md:mt-10">We asked Victoria.</h2>
+            <p className="mx-auto mt-7 max-w-[60ch] text-[18px] leading-[1.45] md:text-[20px]">
+              We stood on the Inner Harbour and asked {SURVEY_N} people whether they would pay 15&cent; more for their coffee if the cup had no microplastics and composted at home, and {SURVEY[0][0]}% of them said yes. Here are three of them, so tap one to play and turn your sound on.
+            </p>
+          </div>
+        </Reveal>
+        <div className="mx-auto mt-10 max-w-[980px]">
+          <ClipRow items={INTERVIEWS} cols={3} label="Street interviews" />
+        </div>
       </section>
 
       {/* The closing: a message from Sulli, co-founder, in place of the two portraits that sat above the board (user, 2026-12-23).
