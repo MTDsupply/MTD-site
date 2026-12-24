@@ -46,7 +46,7 @@ export default function ComingSoonPage() {
           Coffee without <span className="hl hl-draw">microplastics.</span>
         </h1>
         {/* The aside under the headline (user, 2026-12-23): no microplastics is the message, composting is the afterthought, kept small. */}
-        <p className="mt-5 text-[15px] leading-[1.4] text-stone md:mt-7 md:text-[18px]">(Oh yeah, it&rsquo;s also home compostable.)</p>
+        <p className="mt-5 text-center text-[15px] leading-[1.4] text-stone md:mt-7 md:text-[18px]">(Oh yeah, it&rsquo;s also home compostable.)</p>
         <div className="mt-10 flex flex-1 items-end justify-center">
           <div className="w-full text-center">
             <p className="mx-auto max-w-[62ch] text-[18px] leading-[1.45] md:text-[21px]">
