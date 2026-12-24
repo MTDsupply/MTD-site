@@ -76,7 +76,7 @@ export default function ComingSoonPage() {
               There&rsquo;s plastic in your coffee.
             </h2>
             <p className="mt-7 max-w-[46ch] text-[18px] leading-[1.5] md:text-[20px]">
-              Most paper cups have a thin plastic lining to stop them leaking, and hot coffee loosens tiny bits of that plastic into your drink. We made a cup without that lining, so your coffee has no microplastics in it.
+              Most paper cups have a thin plastic lining to stop them leaking, and hot coffee leaches tiny bits of that plastic into your drink. We made a cup without that lining, so your coffee has no microplastics in it.
             </p>
           </Reveal>
           <div className="w-full max-w-[300px] md:w-[280px]">
